@@ -413,6 +413,7 @@ body:has(#album-dialog[open]){overflow:hidden}
 .photo-pin:is(:focus,:hover):after{border-top-color:#96391f}
 #tour-map .leaflet-control-zoom a{font-size:20px}
 @media(max-width:590px){#tour-map{min-height:409px}.photo-pin .pin-name{font-size:10px;padding:0 4px}}
+@media(max-width:390px){#tour-map .photo-pin{transform-origin:bottom center}.photo-pin .pin-pictures{margin-top:13px}#tour-map .pin-pictures img{height:27px;width:44px}#tour-map .pin-pictures img:not(:only-child){width:27px}.photo-pin .pin-pictures b{top:3px}.photo-pin .pin-name{font-size:9px}}
 </style>
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
@@ -1633,9 +1634,9 @@ const base='https://theodoriana.com/wp-content/uploads/2007/10/';
 const article='https://theodoriana.com/3022/';
 const pins=[
  {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0]},
- {label:'Αγία Παρασκευή',point:[39.4163,21.2672],ids:[1]},
- {label:'Πέτρινα κτίσματα',point:[39.4174,21.2624],ids:[2,3]},
- {label:'Αχελώος',point:[39.4184,21.2662],ids:[4]}
+ {label:'Αγία Παρασκευή',point:[39.41965,21.26192],ids:[1]},
+ {label:'Πέτρινα κτίσματα',point:[39.41789,21.26195],ids:[2,3]},
+ {label:'Αχελώος',point:[39.41776,21.2654],ids:[4]}
 ];
 const gallery=[
  ['Το Σκαρπάρι','skarpar-5'],['Αγία Παρασκευή','skaroar-4'],['Πέτρινη πρόσοψη','skarpar-2'],['Πέτρινο σπίτι','skarpar-3'],
@@ -1700,7 +1701,7 @@ function startMap(){
  const map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
  L.control.zoom({position:'bottomleft',zoomInTitle:'Μεγέθυνση',zoomOutTitle:'Σμίκρυνση'}).addTo(map);
  const bounds=pins.map(p=>p.point);
- const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[68,96],paddingBottomRight:[68,43],maxZoom:17,animate:false});
+ const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[55,94],paddingBottomRight:[55,35],maxZoom:17,animate:false});
  reset();by('reset-view').onclick=reset;
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=0,errors=0;
