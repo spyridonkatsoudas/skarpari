@@ -1654,7 +1654,7 @@ const by=id=>document.getElementById(id);
 const base='https://theodoriana.com/wp-content/uploads/2007/10/';
 const article='https://theodoriana.com/3022/';
 const pins=[
- {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0],offset:[47,-43]},
+ {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0],offset:[47,-36]},
  {label:'Αγία Παρασκευή',point:[39.41965,21.26192],ids:[1]},
  {label:'Πέτρινα κτίσματα',point:[39.41789,21.26195],ids:[2,3]},
  {label:'Αχελώος',point:[39.41776,21.2654],ids:[4]}
@@ -1666,7 +1666,7 @@ const gallery=[
 ].map(([title,file,yt,credit,place=0],id)=>({title,yt,credit,place,id,kind:yt?'video':'photo',thumb:yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':base+file+'-300x225.jpg',full:file?base+file+'.jpg':''}));
 const recent=[
  ['path','Στενό','Στο στενό με τα πέτρινα σπίτια',[39.41612855234166, 21.262851646982046],[-70,48]],
- ['stone','Κτίσμα','Πέτρινο κτίσμα με κεραμοσκεπή',[39.41684068679678, 21.262932398620954],[-39,-43]],
+ ['stone','Κτίσμα','Πέτρινο κτίσμα με κεραμοσκεπή',[39.41684068679678, 21.262932398620954],[-47,8]],
  ['balcony','Μπαλκόνι','Τα βουνά από το μπαλκόνι',[39.41604603866601, 21.26342090481249],[70,48]],
  ['garden','Κήπος','Από τον κήπο στην απέναντι πλαγιά',[39.41608907038135, 21.263318670295018],[0,56]],
 ].map(([file,label,title,point,offset])=>{
