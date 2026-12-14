@@ -164,33 +164,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 lg:h-24">
                 
-                <!-- Αυτοτελές Vector Έμβλημα Συλλόγου (SVG) -->
+                <!-- Επίσημο έμβλημα συλλόγου -->
                 <button type="button" onclick="switchPage('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-cream border border-forest/25 p-1 shadow-sm group-hover:scale-105 transition-transform duration-300">
-                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Έμβλημα Συλλόγου Σκαρπαρίου Άρτας">
-                            <defs>
-                                <path id="topArcNav" d="M 24,100 A 76,76 0 1,1 176,100" />
-                                <path id="bottomArcNav" d="M 176,104 A 76,76 0 1,1 24,104" />
-                            </defs>
-                            <circle cx="100" cy="100" r="95" fill="#F7F5EF" stroke="#123524" stroke-width="3.5"/>
-                            <circle cx="100" cy="100" r="89" fill="none" stroke="#B48829" stroke-width="1.2" stroke-dasharray="3 2"/>
-                            <circle cx="100" cy="100" r="64" fill="#E6ECE7" stroke="#123524" stroke-width="2"/>
-                            <path d="M42 115 L74 72 L102 104 L126 68 L158 115 Z" fill="#1C4D35" opacity="0.35"/>
-                            <path d="M52 115 L84 78 L112 108 L136 76 L154 115 Z" fill="#123524" opacity="0.55"/>
-                            <path d="M97 116 L97 92 M97 102 L87 93 M97 99 L107 90" stroke="#123524" stroke-width="3.2" stroke-linecap="round"/>
-                            <circle cx="97" cy="83" r="15" fill="#123524"/>
-                            <circle cx="86" cy="88" r="10" fill="#1C4D35"/>
-                            <circle cx="108" cy="88" r="10" fill="#1C4D35"/>
-                            <path d="M46 123 Q100 96 154 123 L154 134 L125 134 Q100 112 75 134 L46 134 Z" fill="#123524"/>
-                            <path d="M56 141 Q80 136 100 141 T144 141" fill="none" stroke="#265363" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M68 149 Q90 145 105 149 T134 149" fill="none" stroke="#265363" stroke-width="2" stroke-linecap="round"/>
-                            <text font-family="Georgia, serif" font-size="10.2" font-weight="bold" fill="#123524" letter-spacing="1.1">
-                                <textPath href="#topArcNav" startOffset="50%" text-anchor="middle">ΠΟΛΙΤΙΣΤΙΚΟΣ &amp; ΕΞΩΡΑΪΣΤΙΚΟΣ</textPath>
-                            </text>
-                            <text font-family="Georgia, serif" font-size="10.2" font-weight="bold" fill="#123524" letter-spacing="1.2">
-                                <textPath href="#bottomArcNav" startOffset="50%" text-anchor="middle">ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ</textPath>
-                            </text>
-                        </svg>
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-cream border border-forest/25 p-1 shadow-sm overflow-hidden group-hover:scale-105 transition-transform duration-300">
+                        <img src="assets/skarpari-logo.jpg" alt="Επίσημο έμβλημα Συλλόγου Σκαρπαρίου" class="w-full h-full object-cover">
                     </div>
                     <div class="flex flex-col">
                         <span class="font-serif font-bold text-forest text-base sm:text-lg lg:text-xl leading-tight tracking-tight">
@@ -286,69 +263,10 @@
 
                     <div class="relative z-10 p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                         
-                        <!-- Αριστερά: Μεγάλο Vector Έμβλημα Συλλόγου -->
+                        <!-- Αριστερά: Επίσημο έμβλημα συλλόγου -->
                         <div class="lg:col-span-5 flex flex-col items-center">
-                            <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-cream p-3 emblem-ring flex items-center justify-center relative">
-                                <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Επίσημο Έμβλημα Πολιτιστικού και Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας">
-                                    <defs>
-                                        <path id="heroTopArc" d="M 36,160 A 124,124 0 1,1 284,160" />
-                                        <path id="heroBottomArc" d="M 284,164 A 124,124 0 1,1 36,164" />
-                                        <radialGradient id="medallionBg" cx="50%" cy="40%" r="60%">
-                                            <stop offset="0%" stop-color="#FDFCFA"/>
-                                            <stop offset="100%" stop-color="#E6ECE7"/>
-                                        </radialGradient>
-                                        <clipPath id="centerClip">
-                                            <circle cx="160" cy="160" r="100"/>
-                                        </clipPath>
-                                    </defs>
-
-                                    <circle cx="160" cy="160" r="154" fill="#F7F5EF" stroke="#123524" stroke-width="4.5"/>
-                                    <circle cx="160" cy="160" r="147" fill="none" stroke="#B48829" stroke-width="1.5"/>
-                                    <circle cx="160" cy="160" r="106" fill="url(#medallionBg)" stroke="#123524" stroke-width="2.5"/>
-                                    <circle cx="160" cy="160" r="101" fill="none" stroke="#B48829" stroke-width="0.9" stroke-dasharray="4 3"/>
-
-                                    <g clip-path="url(#centerClip)">
-                                        <circle cx="212" cy="108" r="18" fill="#DFC582" opacity="0.55"/>
-                                        <path d="M55 182 L108 112 L152 162 L195 104 L265 182 Z" fill="#1C4D35" opacity="0.28"/>
-                                        <path d="M72 182 L124 124 L165 168 L208 118 L255 182 Z" fill="#123524" opacity="0.48"/>
-
-                                        <!-- Πετρόκτιστο Εκκλησάκι -->
-                                        <g transform="translate(186, 134)">
-                                            <rect x="4" y="16" width="28" height="22" fill="#FDFCFA" stroke="#123524" stroke-width="1.8"/>
-                                            <polygon points="0,16 18,4 36,16" fill="#B48829" stroke="#123524" stroke-width="1.6"/>
-                                            <path d="M18 0 L18 5 M15.5 2.5 L20.5 2.5" stroke="#123524" stroke-width="1.6" stroke-linecap="round"/>
-                                            <rect x="14" y="25" width="8" height="13" rx="4" fill="#123524"/>
-                                        </g>
-
-                                        <!-- Αιωνόβιος Πλάτανος -->
-                                        <g transform="translate(116, 114)">
-                                            <path d="M24 68 L24 36 M24 50 L10 38 M24 46 L38 35" stroke="#123524" stroke-width="4.2" stroke-linecap="round"/>
-                                            <circle cx="24" cy="24" r="21" fill="#123524"/>
-                                            <circle cx="10" cy="31" r="14" fill="#1C4D35"/>
-                                            <circle cx="38" cy="31" r="14" fill="#1C4D35"/>
-                                            <circle cx="24" cy="14" r="13" fill="#234C38"/>
-                                        </g>
-
-                                        <!-- Μονότοξο Πέτρινο Γεφύρι -->
-                                        <path d="M62 194 Q160 152 258 194 L258 214 L204 214 Q160 176 116 214 L62 214 Z" fill="#123524"/>
-                                        <path d="M114 212 Q160 172 206 212" fill="none" stroke="#DFC582" stroke-width="2" stroke-dasharray="5 4"/>
-
-                                        <!-- Κρυστάλλινα Νερά Ποταμού -->
-                                        <path d="M72 224 Q116 216 160 224 T248 224" fill="none" stroke="#265363" stroke-width="3.5" stroke-linecap="round"/>
-                                        <path d="M88 236 Q124 230 160 236 T232 236" fill="none" stroke="#387084" stroke-width="2.8" stroke-linecap="round"/>
-                                        <path d="M108 247 Q134 242 160 247 T212 247" fill="none" stroke="#265363" stroke-width="2.2" stroke-linecap="round"/>
-                                    </g>
-
-                                    <circle cx="34" cy="160" r="3.5" fill="#B48829"/>
-                                    <circle cx="286" cy="160" r="3.5" fill="#B48829"/>
-
-                                    <text font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#123524" letter-spacing="1.6">
-                                        <textPath href="#heroTopArc" startOffset="50%" text-anchor="middle">ΠΟΛΙΤΙΣΤΙΚΟΣ &amp; ΕΞΩΡΑΪΣΤΙΚΟΣ</textPath>
-                                    </text>
-                                    <text font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#123524" letter-spacing="1.8">
-                                        <textPath href="#heroBottomArc" startOffset="50%" text-anchor="middle">ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ ΑΡΤΑΣ</textPath>
-                                    </text>
-                                </svg>
+                            <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-3xl bg-cream p-3 emblem-ring flex items-center justify-center relative overflow-hidden">
+                                <img src="assets/skarpari-logo.jpg" alt="Επίσημο έμβλημα Πολιτιστικού και Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας" class="w-full h-full object-contain">
                             </div>
                             <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-forest/75">
                                 <span class="w-6 h-px bg-gold"></span>
@@ -388,6 +306,11 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Επίσημο λογότυπο Σκαρπαρίου Θεοδώριανων -->
+                <div class="mt-7 overflow-hidden rounded-2xl border border-forest/15 bg-cream-light shadow-md">
+                    <img src="assets/theodoron-logo.jpg" alt="Σκαρπάρι Θεοδώριανων - Εξωραϊστικός και Πολιτιστικός Σύλλογος" class="w-full h-auto object-cover">
                 </div>
 
                 <!-- 4 Σημεία Αναφοράς -->
@@ -985,15 +908,7 @@
                 <div class="md:col-span-5 space-y-4">
                     <div class="flex items-center gap-4">
                         <div class="w-16 h-16 rounded-full bg-cream p-1 shrink-0 shadow-md border border-gold/50">
-                            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="100" cy="100" r="95" fill="#F7F5EF" stroke="#123524" stroke-width="4"/>
-                                <circle cx="100" cy="100" r="88" fill="none" stroke="#B48829" stroke-width="1.5"/>
-                                <path d="M50 122 L84 78 L112 108 L136 76 L154 122 Z" fill="#123524" opacity="0.55"/>
-                                <path d="M97 122 L97 92" stroke="#123524" stroke-width="3.5" stroke-linecap="round"/>
-                                <circle cx="97" cy="83" r="16" fill="#123524"/>
-                                <path d="M46 128 Q100 100 154 128 L154 139 L125 139 Q100 116 75 139 L46 139 Z" fill="#123524"/>
-                                <path d="M62 147 Q86 142 100 147 T138 147" fill="none" stroke="#265363" stroke-width="2.8" stroke-linecap="round"/>
-                            </svg>
+                            <img src="assets/skarpari-logo.jpg" alt="Έμβλημα Σκαρπαρίου" class="w-full h-full rounded-full object-cover">
                         </div>
                         <h3 class="font-serif font-bold text-xl leading-snug">
                             Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας
