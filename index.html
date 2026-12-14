@@ -440,6 +440,63 @@ body:has(#album-dialog[open]){overflow:hidden}
 }
 @media(max-width:365px){.front-actions{gap:8px;font-size:12px}.front-actions a{padding:8px}}
 </style>
+<style>
+#families *{box-sizing:border-box}
+#families [hidden]{display:none!important}
+#parchment{position:relative;isolation:isolate;text-align:center;padding:34px 22px 24px;color:#422e1d;background:radial-gradient(ellipse at center,#fffbef 20%,#f6edd6 77%,#ead7ad);border:1px solid #b7975a;outline:3px double #b69860;outline-offset:-9px;box-shadow:0 6px 24px #462a1014}
+#treeStatus,#kinQuiz .kinIntro span,#kinCount{font:700 11px/1.6 var(--sans);letter-spacing:.14em;color:#884028;text-transform:uppercase}
+#parchment #familyTitle{font:600 clamp(25px,3vw,39px)/1.25 var(--serif);color:#293f30;margin:6px auto 26px;max-width:76%}
+#tree{position:relative;isolation:isolate}
+#tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+#tree .couple,#tree .young{display:flex;align-items:stretch;justify-content:center;gap:20px;position:relative}
+#tree .senior{max-width:388px;margin:auto}
+#tree .limbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:100px}
+#tree .young{margin-top:72px}
+#tree .kin{position:relative;flex:1;min-width:0;max-width:180px;border:1px solid #997142;outline:1px solid #d6b77c;outline-offset:-5px;padding:13px 6px;border-radius:48% / 38%;background:#fffaf0;color:#363c26;font:600 clamp(14px,1.42vw,18px)/1.25 var(--serif);box-shadow:0 4px 8px #612e1414;overflow-wrap:anywhere;min-height:77px;transition:background .18s}
+#tree .kin span{display:block;font:normal .85em/1.4 var(--serif)}
+#tree .senior .kin{font-size:clamp(16px,1.7vw,21px);background:#f4dfb6}
+#tree .kin:hover,#tree .kin[aria-pressed=true]{color:#fff7de;background:#204c3e}
+#tree .kin:focus-visible{outline:3px solid #ac4423;outline-offset:2px}
+#tree .couple:after{content:'⚭';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#933f25;font:24px/1 Georgia;pointer-events:none}
+#tree .young .kin{min-height:66px;background-color:#f1f0dc}
+#tree .young .kin:is(:hover,[aria-pressed=true]){background:#204c3e}
+#relation{margin:28px auto 0;border-top:1px solid #b99c6b;padding:15px 4px 0;font:14px/1.7 var(--sans);max-width:850px}
+#relation strong{display:block;font:600 19px/1.4 var(--serif);color:#863a25}
+#kinQuiz{background:#143f35;color:#fff9e9;padding:clamp(20px,3vw,35px);margin:18px 0 24px;border-radius:8px;scroll-margin-top:110px}
+#kinQuiz .kinIntro{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
+#kinQuiz .kinIntro>div{flex:1 1 260px}
+#kinQuiz h3{margin:4px 0;color:inherit;font:600 29px/1.25 var(--serif)}
+#kinQuiz .kinIntro span,#kinCount{color:#f4ce8d}
+#kinQuiz label{margin:0;min-width:0;flex:1 1 300px;font-size:14px}
+#kinRole{display:block;width:100%;margin-top:6px;background:#fffaf0;color:#143f35;border:0;border-radius:5px;height:46px;padding:0 8px;font-size:16px}
+#kinQuiz button{min-height:46px;background:#f1ce90;border:1px solid transparent;color:#243623;border-radius:6px}
+#kinQuiz button:hover{background:#ffe5b8}
+#kinGame{margin-top:24px;padding-top:20px;border-top:1px solid #ffffff50}
+#kinAsk{font:600 23px/1.4 var(--serif);margin:12px 0 18px;outline:none}
+#kinAnswers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#kinAnswers button{background:#fff9ee;color:#173c31;overflow-wrap:anywhere}
+#kinAnswers button:enabled:hover{background:#ecd3a5}
+#kinAnswers button:disabled{cursor:default}
+#kinAnswers button.good{background:#c9e6bd}
+#kinAnswers button.bad{background:#f6c4ac}
+#kinFeedback:not(:empty){padding:15px 0}
+#families input{margin-top:5px}
+@media(max-width:910px){
+#parchment{padding:26px 15px 20px}
+#tree{max-width:460px;margin:auto}
+#tree .limbs{grid-template-columns:1fr;margin:52px 0 0 25px;gap:55px}
+#tree .young{margin-top:44px}
+#tree .kin{font-size:16px;min-height:66px}
+#tree .young .kin{min-height:60px}
+#tree .couple,#tree .young{gap:17px}
+#tree .senior{max-width:100%}
+#kinQuiz .kinIntro{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#kinAnswers{grid-template-columns:1fr}
+#treeStatus{letter-spacing:.05em}
+}
+@media(max-width:390px){#tree .kin{font-size:14px}#tree .limbs{margin-left:17px}}
+
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
 
@@ -527,23 +584,30 @@ body:has(#album-dialog[open]){overflow:hidden}
 <article><h3>Μόνιμοι κάτοικοι</h3><div class="numbers"><div>2001<strong>18</strong><sup><a href="#p4">[4]</a></sup></div><div>2011<strong>10</strong><sup><a href="#p3">[3]</a></sup></div><div>2021<strong>16</strong><sup><a href="#p2">[2]</a></sup></div></div>Στις απογραφές το χωριό μας καταγράφεται ως «Σκαρπάριον», στην Κοινότητα Θεοδωριάνων του Δήμου Κεντρικών Τζουμέρκων. <sup><a href="#p1">[1]</a></sup><sup><a href="#p2">[2]</a></sup></article></div><details><summary>Τα χειμαδιά και το βοϊδολίβαδο</summary><p>Για αρκετές οικογένειες από τα Θεοδώριανα ο χρόνος μοιραζόταν ανάμεσα στο βουνό και το ποτάμι. Όταν βάραινε ο χειμώνας, κατέβαζαν τα μεγάλα ζώα χαμηλότερα, στο πιο ήπιο κλίμα του Σκαρπαρίου. Από εκείνη την εποχή έμεινε στη μνήμη των κατοίκων μια λέξη που λέει πολλά για τη χρήση του τόπου, το «βοϊδολίβαδο». <sup><a href="#p6">[6]</a></sup><sup><a href="#p7">[7]</a></sup></p></details><details><summary>Πηγές και πέστροφες</summary><p>Ο Βαγγέλης Μπουργάνης, μιλώντας στο αρχείο Istorima, θυμάται πού έβρισκαν πέστροφες όταν ήταν παιδιά. Στο Σκαρπάρι κατέβαιναν εκεί όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Στην αφήγησή του χωρούν και τα χέλια που ζούσαν ανάμεσα στα χαλίκια του ποταμού. <sup><a href="#p13">[13]</a></sup></p></details><details><summary>Η Λισιά και τα παλιά περάσματα</summary><p>Στις 15 Σεπτεμβρίου 1976 η εφημερίδα «Τα Θεοδώριανα» έβαλε στην πρώτη της σελίδα μια φωτογραφία από το Σκαρπάρι. Πάνω από τον Γκούρα διακρίνεται μια ξύλινη πεζογέφυρα. Η λεζάντα τη λέει «Λισιά». Όταν φούσκωναν τα νερά και το πέρασμα προς τα Θεοδώριανα δυσκόλευε, οι κάτοικοι είχαν άλλο δρόμο. Από τη Σκάλα του Κουρλίγκα πήγαιναν προς τα Κάψαλα και το Αθαμάνιο. <sup><a href="#p8">[8]</a></sup><sup><a href="#p6">[6]</a></sup></p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το μικρό πανηγύρι στην αυλή της Αγίας Παρασκευής είναι από τις εικόνες που κατέγραψε ο Δημήτρης Στεργιούλης το 2007. Λίγο παραπέρα, κοντά στο σμίξιμο των δύο ποταμών, περιγράφει το καφενείο κάτω από τα πλατάνια. Για τους ταξιδιώτες του δρόμου Άρτας–Τρικάλων η στάση εκεί συνδέθηκε με τη φρέσκια πέστροφα. <sup><a href="#p6">[6]</a></sup><sup><a href="#p18">[18]</a></sup><sup><a href="#p19">[19]</a></sup></p></details><details><summary>Τοπωνύμια και μονοπάτια</summary><p>Τα Καραχαλέικα είναι μια μικρή ομάδα σπιτιών στην απόληξη του φαραγγιού της Αγίας Τριάδας. Η παλιά διαδρομή από το Σκαρπάρι προς τον Ξέρακα και τα Θεοδώριανα πέρασε και στις καταγραφές της Terra Pindus. Οι αναφορές σε προσήμανση αφορούν την εποχή της καταγραφής. Ελέγξτε την κατάσταση της διαδρομής πριν ξεκινήσετε. <sup><a href="#p6">[6]</a></sup><sup><a href="#p15">[15]</a></sup><sup><a href="#p16">[16]</a></sup></p><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=54&amp;l=el" target="_blank" rel="noopener">Φωτογραφίες της διαδρομής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Αρχές 16ου αιώνα · Πιθανή αναφορά</b><p>Η Αναστασία Γ. Καρρά προτείνει την ταύτιση του μεζρά İskrapar με το Σκαρπάρι. Η ερμηνεία αυτή αφήνει ανοιχτό το πότε άρχισε η μόνιμη κατοίκηση.<sup><a href="#p11">[11]</a></sup></p></div><div><b>Γύρω στο 1865 · Προφορική παράδοση</b><p>Στην τοπική διήγηση που κατέγραψε ο Δημήτρης Στεργιούλης ο Γιώργος Μακρής συνδέεται με το τοπωνύμιο «ο βρος του Μακρή». Ο ίδιος συγγραφέας μεταφέρει και την ονομασία «Κλεφτοχώρι».<sup><a href="#p6">[6]</a></sup></p></div><div><b>1940 · Διοικητική αναγνώριση</b><p>Η ΕΕΤΑΑ καταγράφει την αναγνώριση του Σκαρπαρίου και την προσάρτησή του στην Κοινότητα Θεοδωριάνων. Η ημερομηνία αφορά τη διοικητική καταγραφή. Η Κοινότητα Θεοδωριάνων είχε ήδη συσταθεί το 1912. <sup><a href="#p1">[1]</a></sup></p></div><div><b>1965–1986 · Τηλέφωνο, δρόμος και ρεύμα</b><p>Ο Στεργιούλης χρονολογεί το πρώτο χειροκίνητο τηλέφωνο στο 1965, την οδική σύνδεση με τα Θεοδώριανα στο 1985 και την ηλεκτροδότηση στο 1986. Η φωτογραφία του 1976 και η ανάμνηση για το τηλέφωνο στο μαγαζί φωτίζουν την περίοδο. Για τις ακριβείς ημερομηνίες η βασική πηγή παραμένει το αφιέρωμα. Η διάνοιξη του άξονα Άρτας–Τρικάλων έγινε σε στάδια. <sup><a href="#p6">[6]</a></sup><sup><a href="#p8">[8]</a></sup><sup><a href="#p9">[9]</a></sup><sup><a href="#p10">[10]</a></sup></p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Η «Ορεινή» διηγείται πώς μια ανώνυμη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα το φθινόπωρο. Την άνοιξη εμφανίστηκαν φύλλα και λουλούδια.<sup><a href="#p10">[10]</a></sup></p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.<sup><a href="#p1">[1]</a></sup></p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
 <span class="tag">03　/　ΟΙΚΟΓΕΝΕΙΑΚΗ ΜΝΗΜΗ</span>
 <h2>Οι οικογένειες του Σκαρπαρίου</h2>
-<p>Πώς θα έμοιαζε ένα γενεαλογικό δέντρο για κάθε οικογένεια του χωριού; Στο παράδειγμα βλέπετε ένα ζευγάρι, τα δύο παιδιά του και τέσσερα εγγόνια. Επιλέξτε ένα όνομα για να δείτε τις συγγένειες.</p>
-<div class="treebox">
-<div id="treeStatus" style="text-align:center;color:#efd7a7">Υπόδειγμα με φανταστικά πρόσωπα</div>
-<h3 id="familyTitle">Οικογένεια Δρυάδη</h3>
+<h2>Οι οικογένειες του Σκαρπαρίου</h2>
+<p>Ακολουθήστε τα κλαδιά από τους παππούδες ως τα εγγόνια. Πατήστε ένα όνομα για να δείτε τις συγγένειες ή <a href="#kinQuiz">παίξτε το κουίζ</a> από τη θέση του.</p>
+<div id="parchment">
+<div id="treeStatus"></div>
+<h3 id="familyTitle"></h3>
 <div id="tree"></div>
-<div class="note" aria-live="polite" id="relation"></div>
+<div aria-live="polite" id="relation"></div>
+</div>
+<div id="kinQuiz" aria-labelledby="kinHead" role="region">
+<div class="kinIntro"><div><span>ΚΟΥΙΖ ΣΥΓΓΕΝΕΙΑΣ</span><h3 id="kinHead">Ποιος είναι ποιος;</h3></div>
+<label>Ποιο πρόσωπο είσαι;<select id="kinRole"></select></label>
+<button id="kinStart" type="button">Παίξε το κουίζ</button></div>
+<div id="kinGame" hidden><div id="kinCount"></div><h4 tabindex="-1" id="kinAsk"></h4><div id="kinAnswers"></div><div role="status" id="kinFeedback"></div><button id="kinNext" hidden>Συνέχεια</button></div>
 </div>
 <details id="editTree"><summary>Δοκιμάστε το με τη δική σας οικογένεια</summary>
-<p>Αλλάξτε τα ονόματα και τα προαιρετικά έτη στο ίδιο σχήμα τριών γενεών. Αφήστε κενές τις θέσεις που δεν χρειάζεστε. Το προσχέδιο μένει μόνο στην ανοιχτή σελίδα και χάνεται με την ανανέωση. Μπορείτε να το κατεβάσετε ως αρχείο κειμένου.</p>
+<p>Συμπληρώστε τα ονόματα και τα προαιρετικά έτη στο ίδιο σχήμα τριών γενεών. Αφήστε κενές τις θέσεις που δεν χρειάζεστε. Το προσχέδιο μένει μόνο στην ανοιχτή σελίδα και χάνεται με την ανανέωση. Μπορείτε να το κατεβάσετε ως αρχείο κειμένου.</p>
 <form id="familyForm" autocomplete="off">
-<label>Όνομα οικογένειας<input id="surname" maxlength="60" placeholder="π.χ. Οικογένεια Δρυάδη" required></label>
+<label>Όνομα οικογένειας<input id="surname" maxlength="60" placeholder="π.χ. Οικογένεια Παππά" required></label>
 <div id="relatives" class="pair"></div>
 <button>Προβολή δέντρου</button> <button class="light" type="button" id="restore">Επαναφορά παραδείγματος</button>
 </form>
 </details>
 <button id="saveTree">Λήψη δέντρου σε TXT</button>
-<p>Για το δημόσιο αρχείο προτείνουμε ξεχωριστή σελίδα ανά οικογένεια, με πηγές και έλεγχο από την ίδια. Για ζώντα πρόσωπα ζητάμε πρώτα τη συγκατάθεσή τους. Στα δημόσια παραδείγματα παραλείπουμε στοιχεία ανηλίκων.</p>
+<p>Για το δημόσιο αρχείο προτείνουμε ξεχωριστή σελίδα ανά οικογένεια, με πηγές και έλεγχο από την ίδια. Για ζώντα πρόσωπα ζητάμε πρώτα τη συγκατάθεσή τους. Το πιλοτικό δέντρο βασίζεται σε στοιχεία της οικογένειας. Οι επιλογές και το σκορ του κουίζ δεν αποθηκεύονται.</p>
 </section>
 <section id="archive"><span class="tag">04　/　ΨΗΦΙΑΚΟ ΑΡΧΕΙΟ</span><h2>Οι άνθρωποι και οι φωνές του χωριού</h2><div class="pair"><article><h3>Το τηλέφωνο στο μαγαζί</h3>«Εδώ Σκαρπάρι, εδώ Μπάρμπα Κώστας, λέγετε». Έτσι θυμούνται οι δικοί του τον Κωνσταντίνο Κουτσούκη να σηκώνει το τηλέφωνο στο μαγαζί του. Σε αποχαιρετιστήριο κείμενο που δημοσίευσαν «Τα Θεοδώριανα» μετά τον θάνατό του το 1996, η φωνή αυτή σώζεται μαζί με τις αναμνήσεις από τη φιλοξενία του. <sup><a href="#p9">[9]</a></sup></article><article><h3>Το σχολείο και το κλαρίνο</h3>Εργασία του Ιωάννη Κρανίδη στο Πανεπιστήμιο Ιωαννίνων αναφέρει σχολείο στο Σκαρπάρι που είχε σταματήσει να λειτουργεί κατά τη συγγραφή, καθώς και την ενορία της Αγίας Παρασκευής. Στην ίδια εργασία ο Βαγγέλης Κουτσοκόστας καταγράφεται ως κλαρινίστας από το Σκαρπάρι που έπαιζε στο πανηγύρι των Θεοδωριάνων.<sup><a href="#p12">[12]</a></sup></article></div><h3 style="margin-top:32px">Από το αρχείο</h3><div class="tiles"><article><h3>1976 · Η Λισιά</h3>Η ξύλινη πεζογέφυρα στο πρωτοσέλιδο της εφημερίδας «Τα Θεοδώριανα».<p><a href="https://ehm-admin.repository.gr/files/original/2bcb06b536bb1d23d3b1c05c41d708c7f96d864f.pdf#page=1" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>2007 · Το χωριό</h3>Ο Δημήτρης Στεργιούλης φωτογραφίζει τον οικισμό, την εκκλησία και τους ανθρώπους του.<p><a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>Ο Άσπρος</h3>Βίντεο από τις όχθες του Αχελώου στο Σκαρπάρι.<p><a href="photos/river.mp4" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>Μαρτυρία</h3>Ο Βαγγέλης Μπουργάνης θυμάται τα παιδικά του χρόνια και το ψάρεμα στην πηγή.<p><a href="https://archive.istorima.org/interviews/EL-19269" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>Τα σπίτια μας</h3>Η «Ορεινή» καταγράφει 26 κατοικίες στο Σκαρπάρι στην απογραφή του 2011.<p><a href="https://theodoriana.com/wp-content/uploads/2007/03/28.pdf#page=8" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>Παλιές στράτες</h3>Η Terra Pindus καταγράφει τη σύνδεση του χωριού με τα Θεοδώριανα και το Αυτί.<p><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=123&amp;l=el" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article></div><details><summary>Περιβάλλον και δημόσια έργα</summary><h3>Ύδρευση</h3><p>Το 2007 αναφέρονταν δυσκολίες υδροδότησης. Υπάρχει δημοτική διακήρυξη για εξωτερικό δίκτυο, υδρομάστευση και προσβάσεις. Σε κείμενο του 2019 ο Δημήτριος Σφώρος αναφέρει δεξαμενή και 1.500 μέτρα νέου δικτύου. Οι πηγές έχουν διαφορετικό χαρακτήρα και δεν αρκούν για να συνδεθούν όλες οι παρεμβάσεις με μία σύμβαση ή να περιγραφεί η σημερινή κατάσταση. <sup><a href="#p6">[6]</a></sup><sup><a href="#p20">[20]</a></sup><sup><a href="#p21">[21]</a></sup></p><h3>Ρέμα Σκαρπάρι · Δεκέμβριος 2025</h3><p>Για το έργο 0,31 MW, το EpirusPost στις 5 Δεκεμβρίου 2025 αναφέρει αρνητικές θέσεις του τοπικού και του δημοτικού συμβουλίου. Στις 12 Δεκεμβρίου η αρμόδια επιτροπή της Περιφέρειας Ηπείρου γνωμοδότησε θετικά επί της μελέτης περιβαλλοντικών επιπτώσεων. Η ΕΡΤ συνοψίζει και τις επισημάνσεις για τη θερινή λειτουργία και την απομάκρυνση κατασκευών. <sup><a href="#p22">[22]</a></sup><sup><a href="#p23">[23]</a></sup><sup><a href="#p24">[24]</a></sup></p><p>Οι παραπάνω γνωμοδοτήσεις αφορούν τη μελέτη με ΠΕΤ 2509010621. Η καταγραφή δεν επιβεβαιώνει τελική αδειοδότηση ή κατασκευή.</p></details></section><section id="ideas"><span class="tag">05　/　ΙΔΕΕΣ ΠΡΟΣ ΣΥΖΗΤΗΣΗ</span><h2>Πώς μπορούμε να εμπλουτίσουμε το αρχείο;</h2><p>Οι παρακάτω ιδέες είναι ανοιχτές για συζήτηση με τον Σύλλογο. Δεν έχουν οριστεί ημερομηνίες.</p><div class="tiles"><article><h3>Μία οικογένεια, ένα δέντρο</h3>Ένα μέλος κάθε οικογένειας συγκεντρώνει τις συγγένειες, καταγράφει τις πηγές και ελέγχει τις άδειες πριν από τη δημοσίευση.</article><article><h3>Τότε και σήμερα</h3>Να βρούμε το σημείο της Λισιάς και να το φωτογραφίσουμε από τη γωνία της λήψης του 1976.</article><article><h3>Οι φωνές των παλιών</h3>Με άδεια των αφηγητών, να ηχογραφήσουμε ιστορίες για το σχολείο, το πρώτο τηλέφωνο και το πανηγύρι.</article><article><h3>Χάρτης τοπωνυμίων</h3>Μια κοινή βόλτα για να σημειώσουμε τα Καραχαλέικα, τις πηγές και τις παλιές ονομασίες των περασμάτων.</article><article><h3>Το τραπέζι της γιορτής</h3>Να συγκεντρώσουμε συνταγές και αναμνήσεις από τις οικογένειες που ετοίμαζαν το πανηγύρι.</article><article><h3>Τα δέντρα στον δρόμο</h3>Ποιος έχει φωτογραφίες από τα ζωγραφισμένα δέντρα πριν και μετά την άνοιξη του 2009;</article></div><p>Για μια φωτογραφία σημειώστε τον δημιουργό, τον τόπο, τη χρονολογία και ποιος επιτρέπει τη δημοσίευση. Παραδώστε το υλικό στην Προσωρινή Διοικούσα Επιτροπή.</p><button onclick="switchPage('contact')">Ετοιμάστε μια πρόταση</button></section><section id="sources"><span class="tag">06　/　ΤΕΚΜΗΡΙΩΣΗ</span><h2>Πηγές και αναγνώσματα</h2><details><summary>Εμφάνιση πηγών και συνδέσμων</summary><ol><li id="p1"><a href="https://eetaa.gr/eetaa/metaboles/dkmet_details.php?id=2470" target="_blank" rel="noopener">ΕΕΤΑΑ • Διοικητικές μεταβολές Κοινότητας Θεοδωριάνων <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p2"><a href="https://www.statistics.gr/documents/20181/17286366/FEK-2024-Tefxos-B-02090.pdf#page=1" target="_blank" rel="noopener">ΕΛΣΤΑΤ • ΦΕΚ Β΄ 2090/7.4.2024 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p3"><a href="https://www.statistics.gr/documents/20181/1210503/FEK_monimos_rev.pdf/125204a0-726f-46fe-a141-302d9e7a38dc#page=1" target="_blank" rel="noopener">ΕΛΣΤΑΤ • Αναθεωρημένα αποτελέσματα 2011 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p4"><a href="https://mirc.ntua.gr/foundation/db/epirus_db/4%20Arta/4_k1_K_Theodorianwn/4_k1_K_Theodorianwn.htm" target="_blank" rel="noopener">ΕΜΠ • Βάση δεδομένων Ηπείρου <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p5"><a href="https://theodoriana.com/wp-content/uploads/2007/03/28.pdf#page=8" target="_blank" rel="noopener">Ορεινή • Άνοιξη–Καλοκαίρι 2011, σ. 8 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p6"><a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">Δημήτρης Στεργιούλης • Σκαρπάρι, 11.10.2007 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p7"><a href="https://theodoriana.com/wp-content/uploads/2007/03/%CE%A6%CE%A5%CE%9B%CE%9B%CE%9F-20.pdf#page=5" target="_blank" rel="noopener">Ορεινή • Φύλλο 20, σ. 5 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p8"><a href="https://ehm-admin.repository.gr/files/original/2bcb06b536bb1d23d3b1c05c41d708c7f96d864f.pdf#page=1" target="_blank" rel="noopener">Τα Θεοδώριανα • Φύλλο 57, 15.9.1976 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p9"><a href="https://ehm-admin.repository.gr/files/original/ae73821f70f0c09af84d5bff870f8ed9629b037f.pdf#page=2" target="_blank" rel="noopener">Τα Θεοδώριανα • Μνήμη Κωνσταντίνου Κουτσούκη <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p10"><a href="https://theodoriana.com/wp-content/uploads/2007/03/oreini-24.pdf#page=2" target="_blank" rel="noopener">Ορεινή • Φύλλο 24, 2009 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p11"><a href="https://doxesdespotatou.com/wp-content/uploads/2024/03/%CE%9F%CE%B8%CF%89%CE%BC%CE%B1%CE%BD%CE%B9%CE%BA%CF%8C-%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B9%CF%87%CE%BF-TD367.pdf#page=19" target="_blank" rel="noopener">Αναστασία Γ. Καρρά • Ο Καζάς της Άρτας <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p12"><a href="https://olympias.lib.uoi.gr/jspui/bitstream/123456789/39646/1/%CE%9A%CE%A1%CE%91%CE%9D%CE%99%CE%94%CE%97%CE%A3%20%CE%99%CE%A9%CE%91%CE%9D%CE%9D%CE%97%CE%A3%20-%20%CE%9C%CE%9F%CE%A5%CE%A3%CE%99%CE%9A%CE%A9%CE%9D%20%CE%A3%CE%A0%CE%9F%CE%A5%CE%94%CE%A9%CE%9D.pdf#page=63" target="_blank" rel="noopener">Ιωάννης Κρανίδης • Πανεπιστήμιο Ιωαννίνων, Μουσικές Σπουδές <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p13"><a href="https://archive.istorima.org/interviews/EL-19269" target="_blank" rel="noopener">Istorima • Συνέντευξη EL-19269 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p14"><a href="photos/river.mp4" target="_blank" rel="noopener">Αχελώος στο Σκαρπάρι • Βίντεο <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p15"><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=54&amp;l=el" target="_blank" rel="noopener">Terra Pindus • Σταυρός – Ξέρακας – Σκαρπάρι <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p16"><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=123&amp;l=el" target="_blank" rel="noopener">Terra Pindus • Σκαρπάρι – Θεοδώριανα – Αυτί <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p17"><a href="https://epirusexplorer.com/el/tzoumerka-el/theodoriana/" target="_blank" rel="noopener">Epirus Explorer • Θεοδώριανα <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p18"><a href="https://theodoriana.com/ass/" target="_blank" rel="noopener">Οι Ορεινοί • Ταβέρνες και καφενεία <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p19"><a href="https://www.travel.gr/experiences/travel/theodoriana-i-elliniki-proteyoysa-to/" target="_blank" rel="noopener">Travel.gr • Θεοδώριανα <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p20"><a href="https://www.dhmosktzoumerkwn.gr/enhmerwsh/proskliseis-prokirykseis.html?start=624" target="_blank" rel="noopener">Δήμος Κεντρικών Τζουμέρκων • Προκηρύξεις <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p21"><a href="https://theodoriana.com/sforos-dimitrios-ypopsifios-proedros-topikis-koinotitas-theodorianon/" target="_blank" rel="noopener">Δημήτριος Σφώρος • Απολογισμός υποψηφίου <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p22"><a href="https://www.epiruspost.gr/dimotiko-symvoylio-kentrikon-tzoyme/" target="_blank" rel="noopener">EpirusPost • 5.12.2025 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p23"><a href="https://php.gov.gr/wp-content/uploads/2025/12/%CF%80%CF%81%CE%B1%CE%BA%CF%84%CE%B9%CE%BA%CF%8C-%CE%BC%CE%B5-%CE%B1%CE%B4%CE%B1-9%CF%873%CE%B67%CE%BB9-%CE%B3%CF%85%CE%B2.pdf#page=31" target="_blank" rel="noopener">Περιφέρεια Ηπείρου • Πρακτικό 11, 12.12.2025 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p24"><a href="https://www.ertnews.gr/perifereiakoi-stathmoi/ioanina/arnitiki-gnomodotisi-gia-to-myie-mouzaki-kai-thetiki-gia-to-skarpari-apo-tin-perifereia-ipeirou/" target="_blank" rel="noopener">ΕΡΤ • Μουζάκι και Σκαρπάρι <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p25"><a href="https://ixotisartas.gr/%CE%B1%CF%80%CE%BF%CF%86%CE%AC%CF%83%CE%B5%CE%B9%CF%82-%CF%80%CE%B5%CF%81%CE%B9%CF%86%CE%B5%CF%81%CE%B5%CE%B9%CE%B1%CE%BA%CE%AE%CF%82-%CE%B5%CF%80%CE%B9%CF%84%CF%81%CE%BF%CF%80%CE%AE%CF%82-%CF%84-4/" target="_blank" rel="noopener">Ηχώ της Άρτας • 23.7.2026 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p26"><a href="https://mapcarta.com/12853044" target="_blank" rel="noopener">Mapcarta • Skarpari <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p27"><a href="https://theodoriana.com/2014-07-12-07-22-232/" target="_blank" rel="noopener">Οι Ορεινοί • Γενικά <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li></ol></details><a href="#memory">↑ Επιστροφή στο μενού του χωριού</a></section></div>
 
@@ -1598,45 +1662,151 @@ document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => 
 <script>
 (()=>{
 const get=id=>document.getElementById(id);
-const sample=['Αντώνης','Ελένη','Άννα','Νίκος','Ίριδα','Πέτρος','Δάφνη','Μάνος'];
-const roles=['Γονέας Α','Γονέας Β','Παιδί Α','Παιδί Β','Παιδί του Α · 1','Παιδί του Α · 2','Παιδί του Β · 1','Παιδί του Β · 2'];
-const parentIds=[[],[],[0,1],[0,1],[2],[2],[3],[3]];
-let names,years;
-roles.forEach((role,i)=>{
- const label=document.createElement('label');
- label.textContent=role;
- label.innerHTML+='<input aria-label="'+role+'" id="who'+i+'" maxlength="32" placeholder="Όνομα"><input aria-label="Έτος γέννησης · '+role+'" type="number" min="1" max="'+new Date().getFullYear()+'" id="year'+i+'" placeholder="Έτος γέννησης">';
- get('relatives').append(label)
-});
-function describe(i){
- const parents=parentIds[i].map(j=>names[j]).filter(Boolean);
- const kids=names.filter((name,j)=>name&&parentIds[j].includes(i));
- return [names[i]||'Κενή θέση',years[i],parents.length?'Γονείς στο δέντρο: '+parents.join(', '):'',kids.length?'Παιδιά: '+kids.join(', '):''].filter(Boolean).join(' · ')
+const sample=['Αθανάσιος Κουτσούκη','Νίκη Κουτσούκη','Ευθυμία','Χαρίλαος Κατσούδας','Βασίλης','Ευθυμία Λάλα','Άννα','Αθανάσιος Βαρέλη','Σπυρίδων Κατσούδας','Αθανάσιος Κουτσούκη','Ελεονώρα','Βασιλική Βαρέλη','Νίκη'];
+const roles=['Γονέας Α','Γονέας Β','Παιδί Α','Σύζυγος παιδιού Α','Παιδί Β','Σύζυγος παιδιού Β','Παιδί Γ','Σύζυγος παιδιού Γ','Παιδί ζευγαριού Α','Παιδί ζευγαριού Β · 1','Παιδί ζευγαριού Β · 2','Παιδί ζευγαριού Γ · 1','Παιδί ζευγαριού Γ · 2'];
+const groups=[[0,1],[2,3],[4,5],[6,7]],offspring=[[2,4,6],[8],[9,10],[11,12]];
+const ids=roles.map((_,i)=>i),parents=ids.map(i=>groups[offspring.findIndex(k=>k.includes(i))]||[]);
+const mate=i=>groups.find(g=>g.includes(i))?.find(k=>k!==i);
+const children=i=>ids.filter(j=>parents[j].includes(i));
+const siblings=i=>ids.filter(j=>i!==j&&parents[j].some(k=>parents[i].includes(k)));
+function kin(i){
+ const p=parents[i],kids=children(i),s=siblings(i),partner=mate(i),uncles=p.flatMap(siblings);
+ return {'Γονείς':p,'Σύζυγος':[partner],'Παιδιά':kids,'Αδέλφια':s,'Παππούδες':[...new Set(p.flatMap(j=>parents[j]))],'Εγγόνια':kids.flatMap(children),'Θείοι και θείες':uncles.concat(uncles.map(mate)),'Ανίψια':s.concat(partner===undefined?[]:siblings(partner)).flatMap(children),'Πρώτα ξαδέλφια':uncles.flatMap(children),'Πεθερικά':parents[partner]||[],'Σύζυγοι παιδιών':kids.map(mate)};
 }
-function draw(demo){
- get('treeStatus').textContent=demo?'Υπόδειγμα με φανταστικά πρόσωπα':'Ιδιωτικό προσχέδιο στη συσκευή σας';
- get('familyTitle').textContent=demo?'Οικογένεια Δρυάδη':get('surname').value.trim();
- names=demo?sample:roles.map((_,i)=>get('who'+i).value.trim());
- years=demo?[1924,1929,1950,1954,1974,1979,1981,1985]:roles.map((_,i)=>names[i]?get('year'+i).value:'');
- const tree=get('tree');
- tree.innerHTML='<div class="row root"></div><div class="row down"></div><div class="row"><div class="branch row"></div><div class="branch row"></div></div>';
- names.forEach((name,i)=>{
- const wrap=document.createElement('div'),b=document.createElement('button'),year=document.createElement('span');
- b.className='person';b.textContent=name||'—';year.textContent=years[i]||'';
- b.append(year);b.setAttribute('aria-label',roles[i]+' · '+describe(i));b.setAttribute('aria-pressed','false');
- b.onclick=()=>{tree.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));get('relation').textContent=roles[i]+' · '+describe(i)};
- wrap.append(b);tree.querySelectorAll('.root,.down,.branch')[Math.floor(i/2)].append(wrap)
+let names,years,demo;
+const label=i=>names[i]+(names.filter(n=>n===names[i]).length>1?' · '+(demo?(i===0?'παππούς':'εγγονός'):roles[i]):'');
+const describe=i=>[label(i),years[i],...Object.entries(kin(i)).map(([r,list])=>{
+ const people=list.filter(j=>names[j]).map(label);return people.length?r+' — '+people.join(', '):'';
+})].filter(Boolean).join(' · ');
+roles.forEach((role,i)=>{
+ const el=document.createElement('label');
+ el.textContent=role;
+ el.innerHTML+='<input aria-label="'+role+'" id="who'+i+'" maxlength="40" placeholder="Όνομα"><input aria-label="Έτος γέννησης · '+role+'" type="number" min="1" max="'+new Date().getFullYear()+'" id="year'+i+'" placeholder="Έτος γέννησης">';
+ get('relatives').append(el)
+});
+const tree=get('tree'),pick=get('kinRole'),game=get('kinGame');
+function choose(i){
+ tree.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+ const title=document.createElement('strong');title.textContent=[label(i),years[i]].filter(Boolean).join(' · ');
+ get('relation').replaceChildren(title,document.createTextNode(describe(i).split(' · ').slice(title.textContent.split(' · ').length).join(' · ')));
+ pick.value=String(i);game.hidden=true;get('kinStart').disabled=questions(i).length===0;
+ get('kinStart').textContent=get('kinStart').disabled?'Χρειάζονται συγγενείς':'Παίξε το κουίζ';
+}
+pick.onchange=()=>choose(+pick.value);
+function draw(isDemo){
+ demo=isDemo;
+ names=demo?sample:ids.map(i=>get('who'+i).value.trim());
+ years=ids.map(i=>!demo&&names[i]?get('year'+i).value:'');
+ get('treeStatus').textContent=demo?'Σκαρπάρι  ✦  Τρεις γενιές':'Ιδιωτικό προσχέδιο';
+ get('familyTitle').textContent=demo?'Οικογένεια Κουτσούκη':get('surname').value.trim();
+ tree.innerHTML='<svg aria-hidden="true"></svg><div class="couple senior"></div><div class="limbs"></div>';
+ pick.replaceChildren();
+ function populate(el,list){
+ list.forEach(i=>{
+ const b=document.createElement('button');b.type='button';b.dataset.i=i;b.className='kin';
+ const words=(names[i]||'—').split(/\s+/);b.textContent=words.shift();
+ const rest=document.createElement('span');rest.textContent=[words.join(' '),years[i]].filter(Boolean).join(' · ');b.append(rest);
+ b.disabled=!names[i];b.setAttribute('aria-label',names[i]?label(i):roles[i]);b.onclick=()=>choose(i);el.append(b)
+ })
+ }
+ populate(tree.querySelector('.senior'),groups[0]);
+ for(let j=1;j<=3;j++){
+ const limb=document.createElement('div');limb.innerHTML='<div class="couple"></div><div class="young"></div>';
+ populate(limb.firstChild,groups[j]);populate(limb.lastChild,offspring[j]);tree.querySelector('.limbs').append(limb)
+ }
+ ids.filter(i=>names[i]).forEach(i=>pick.add(new Option(label(i),i)));
+ choose(names.findIndex(Boolean));requestAnimationFrame(branches)
+}
+function branches(){
+ const box=tree.getBoundingClientRect();if(!box.width)return;
+ const mid=el=>{const r=el.getBoundingClientRect();return [r.left-box.left+r.width/2,r.top-box.top+r.height/2]};
+ const root=mid(tree.querySelector('.senior')),mobile=matchMedia('(max-width:910px)').matches;
+ let art='<defs><g id="olive"><path d="M0 0Q15 -15 44 -13" fill="none" stroke="#766134" stroke-width="1.5"/><path fill="#506741" d="M6 -5Q7 -22 22 -28Q20 -11 6 -5M24 -12Q34 -26 49 -24Q42 -13 24 -12"/><path fill="#859057" d="M14 -9Q32 -8 36 4Q20 5 14 -9M36 -13Q49 -20 61 -12Q48 -6 36 -13"/><circle cx="10" cy="-2" r="3.5" fill="#9b432d"/><circle cx="20" cy="-14" r="3" fill="#bf773c"/></g></defs>';
+ function stem(d,w){art+='<path d="'+d+'" stroke="#745130" stroke-width="'+w+'" fill="none" stroke-linecap="round"/><path d="'+d+'" stroke="#c49d59" stroke-width="'+w*.33+'" fill="none"/>'}
+ function leaves(x,y,a,k=1){art+='<use href="#olive" transform="translate('+x+' '+y+') rotate('+a+') scale('+k+' '+Math.abs(k)+')"/>'}
+ const [x,y]=root,t=tree.querySelector('.senior').offsetHeight+35;
+ stem('M'+x+' '+(y+12)+' Q'+(x-8)+' '+(t-22)+' '+x+' '+t,5);
+ leaves(x,t-9,0,.7);leaves(x,t-9,0,-.7);
+ const couples=[...tree.querySelectorAll('.limbs .couple')];
+ if(mobile){
+ const end=mid(couples[2])[1];
+ stem('M'+x+' '+t+' C'+(x-36)+' '+(t+25)+' 9 '+(t-32)+' 9 '+(t+30)+' S0 '+(end-65)+' 9 '+end,4)
+ }
+ couples.forEach((el,j)=>{
+ const [a,b]=mid(el),[u,v]=mid(el.firstChild),bottom=b+el.offsetHeight/2;
+ if(mobile){
+ const z=b-el.offsetHeight/2-19;
+ stem('M9 '+z+' C32 '+(z-16)+' '+u+' '+(z-6)+' '+u+' '+(v-8),3);
+ leaves(15,z,-5,.56)
+ }else{
+ stem('M'+x+' '+t+' C'+(x+(u-x)*.29)+' '+(t+65)+' '+u+' '+(t-30)+' '+u+' '+(v-10),4);
+ leaves(u,v-el.offsetHeight/2-13,0,j===2?-.83:.83);
+ }
+ const fork=bottom+(mobile?17:28);
+ stem('M'+a+' '+(b+10)+' Q'+(a+6)+' '+bottom+' '+a+' '+fork,3);
+ [...el.nextElementSibling.children].forEach(child=>{
+ const [cx,cy]=mid(child);
+ stem('M'+a+' '+fork+' C'+a+' '+(fork+13)+' '+cx+' '+(fork-6)+' '+cx+' '+cy,2.7)
  });
- tree.querySelectorAll('button')[names.findIndex(Boolean)<0?0:names.findIndex(Boolean)].click()
+ leaves(a,fork,8,mobile?.48:.76);leaves(a,fork,-8,mobile?-.48:-.76)
+ });
+ if(!mobile){leaves(7,50,-14,1.35);leaves(box.width-7,50,14,-1.35)}
+ tree.querySelector('svg').innerHTML=art;
+}
+new ResizeObserver(branches).observe(tree);
+const answers=['Γονείς','Σύζυγος','Παιδιά','Αδέλφια','Παππούδες','Εγγόνια','Θείοι και θείες','Ανίψια','Πρώτα ξαδέλφια','Πεθερικά','Σύζυγοι παιδιών'];
+function relationText(r,j){
+ if(!demo)return r;
+ const female=[1,2,5,6,10,11,12].includes(j);
+ const words=female?['Μητέρα','Σύζυγος','Κόρη','Αδελφή','Γιαγιά','Εγγονή','Θεία','Ανιψιά','Πρώτη ξαδέλφη','Πεθερά','Νύφη']:['Πατέρας','Σύζυγος','Γιος','Αδελφός','Παππούς','Εγγονός','Θείος','Ανιψιός','Πρώτος ξάδελφος','Πεθερός','Γαμπρός'];
+ return words[answers.indexOf(r)]+' μου'
+}
+const shuffle=items=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function questions(i){
+ const sets=Object.entries(kin(i)).map(([r,js])=>shuffle(js.filter(j=>names[j])).map(j=>({j,r})));
+ const pool=[];while(sets.some(s=>s.length))shuffle(sets).forEach(s=>{if(s.length)pool.push(s.pop())});
+ return pool.slice(0,5)
+}
+let deck,num,score,player;
+const ask=get('kinAsk'),feedback=get('kinFeedback'),choices=get('kinAnswers'),next=get('kinNext');
+function play(){
+ player=+pick.value;deck=questions(player);num=score=0;game.hidden=false;get('kinStart').textContent='Από την αρχή';round()
+}
+get('kinStart').onclick=play;
+function round(){
+ choices.replaceChildren();feedback.textContent='';next.hidden=true;
+ const done=num===deck.length;
+ get('kinCount').textContent=done?'Ολοκλήρωσες το κουίζ':'Ερώτηση '+(num+1)+' / '+deck.length+'  ·  Σκορ '+score;
+ if(done){
+ ask.textContent=score+' / '+deck.length+' σωστές απαντήσεις';
+ feedback.textContent=score===deck.length?'Μπράβο! Γνωρίζεις καλά την οικογένεια.':'Δες ξανά τα κλαδιά ή διάλεξε άλλο πρόσωπο.';
+ next.textContent='Παίξε ξανά';next.hidden=false;next.onclick=play;
+ }else{
+ const {j,r}=deck[num];
+ ask.textContent=label(j)+(demo?' — Τι συγγένεια έχετε;':' — Σε ποια ομάδα συγγενών σου ανήκει αυτό το πρόσωπο;');
+ shuffle([r,...shuffle(answers.filter(x=>x!==r)).slice(0,2)]).forEach(a=>{
+ const b=document.createElement('button');b.textContent=relationText(a,j);
+ b.onclick=()=>{
+ if(b.disabled)return;
+ const correct=a===r;if(correct)score++;
+ [...choices.children].forEach(c=>{c.disabled=true;if(c.textContent===relationText(r,j))c.classList.add('good')});
+ if(!correct)b.classList.add('bad');
+ feedback.textContent=correct?'Σωστά! '+relationText(r,j)+'.':'Η σωστή επιλογή είναι «'+relationText(r,j)+'».';
+ next.textContent=num+1===deck.length?'Δες το σκορ':'Επόμενη ερώτηση';next.hidden=false;
+ next.onclick=()=>{num++;round()};next.focus({preventScroll:true})
+ };choices.append(b)
+ })
+ }
+ ask.focus({preventScroll:true});get('kinQuiz').scrollIntoView({block:'nearest'})
 }
 draw(true);
 function focusTree(){get('editTree').open=false;get('families').scrollIntoView()}
-get('familyForm').onsubmit=e=>{e.preventDefault();draw(false);focusTree()};
+get('familyForm').onsubmit=e=>{e.preventDefault();if(!ids.some(i=>get('who'+i).value.trim())){get('who0').focus();get('who0').placeholder='Γράψτε τουλάχιστον ένα όνομα';return}draw(false);focusTree()};
 get('restore').onclick=()=>{get('familyForm').reset();draw(true);focusTree()};
 function download(filename,content){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-get('saveTree').onclick=()=>download('oikogeneia.txt',[get('familyTitle').textContent,get('treeStatus').textContent,...roles.map((r,i)=>r+' — '+describe(i))].join('\n'));
+get('saveTree').onclick=()=>download('oikogeneia.txt',[get('familyTitle').textContent,get('treeStatus').textContent,...ids.filter(i=>names[i]).map(i=>roles[i]+' — '+describe(i))].join('\n'));
 get('association-form').onsubmit=e=>{
  e.preventDefault();
  if(!e.target.reportValidity())return;
