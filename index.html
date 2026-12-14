@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="el" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας</title>
+    <meta name="description" content="Επίσημος διαδικτυακός τόπος του Πολιτιστικού & Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας. Ιστορία, Ανακοίνωση Ιδρυτικής Συνέλευσης 6/12/2026, Προσωρινό Δ.Σ. και Πρόγραμμα Δράσεων 2027.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts with full Greek Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#123524',
+                            light: '#1C4D35',
+                            dark: '#0A2116',
+                            muted: '#234C38',
+                        },
+                        river: {
+                            DEFAULT: '#265363',
+                            light: '#387084',
+                            dark: '#183742',
+                        },
+                        cream: {
+                            DEFAULT: '#F7F5EF',
+                            dark: '#ECE7DA',
+                            light: '#FDFCFA',
+                        },
+                        sage: {
+                            DEFAULT: '#E6ECE7',
+                            dark: '#D2DDD4',
+                        },
+                        gold: {
+                            DEFAULT: '#B48829',
+                            light: '#DFC582',
+                            dark: '#8E691B',
+                        },
+                        charcoal: '#18221C',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"EB Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Εκλεπτυσμένη χαρακτική & εκδοτική αισθητική */
+        body {
+            background-color: #F7F5EF;
+            color: #18221C;
+            background-image: 
+                radial-gradient(rgba(18, 53, 36, 0.04) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(253, 252, 250, 0.6), rgba(247, 245, 239, 0.95));
+            background-size: 24px 24px, 100% 100%;
+        }
+
+        .heritage-frame {
+            border: 1.5px solid #123524;
+            box-shadow: 0 20px 45px -15px rgba(18, 53, 36, 0.14), 6px 6px 0px rgba(180, 136, 41, 0.22);
+        }
+
+        .heritage-card {
+            background-color: #FDFCFA;
+            border: 1px solid rgba(18, 53, 36, 0.14);
+            box-shadow: 0 4px 20px -4px rgba(18, 53, 36, 0.06);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .heritage-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(18, 53, 36, 0.38);
+            box-shadow: 0 18px 32px -8px rgba(18, 53, 36, 0.13);
+        }
+
+        .emblem-ring {
+            box-shadow: 
+                0 0 0 6px #FDFCFA,
+                0 0 0 8px rgba(18, 53, 36, 0.2),
+                0 18px 36px -10px rgba(18, 53, 36, 0.22);
+        }
+
+        .page-nav-btn.active {
+            background-color: #123524;
+            color: #FDFCFA;
+            box-shadow: 0 4px 12px rgba(18, 53, 36, 0.2);
+        }
+
+        .tab-btn.active {
+            background-color: #123524;
+            color: #FDFCFA;
+            border-color: #123524;
+            box-shadow: 0 6px 16px -4px rgba(18, 53, 36, 0.25);
+        }
+
+        .filter-btn.active {
+            background-color: #123524;
+            color: #FDFCFA;
+            border-color: #123524;
+        }
+        .cat-btn.active {
+            background-color: #265363;
+            color: #FDFCFA;
+            border-color: #265363;
+        }
+
+        .page-section {
+            animation: fadeInPage 0.35s ease-out;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printable-announcement, #printable-announcement * { visibility: visible; }
+            #printable-announcement {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 1.5px solid #123524 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
+
+    <!-- ΕΠΑΝΩ ΜΠΑΡΑ ΕΝΗΜΕΡΩΣΗΣ -->
+    <div class="bg-forest-dark text-cream-light text-xs py-2 px-4 border-b border-gold/30 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
+                <span class="tracking-wide text-cream/90">Επίσημος Διαδικτυακός Τόπος &bull; <strong>Σκαρπάρι Άρτας, Ήπειρος</strong></span>
+            </div>
+            <div class="flex items-center gap-4 text-cream/85">
+                <button type="button" onclick="switchPage('announcements')" class="hover:text-gold-light transition-colors flex items-center gap-1 font-medium">
+                    <span>Ιδρυτική Συνέλευση 6/12/2026</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ΚΥΡΙΑ ΠΛΟΗΓΗΣΗ -->
+    <header class="sticky top-0 z-40 bg-cream-light/95 backdrop-blur-md border-b border-forest/15 shadow-xs transition-all no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 lg:h-24">
+                
+                <!-- Αυτοτελές Vector Έμβλημα Συλλόγου (SVG) -->
+                <button type="button" onclick="switchPage('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-cream border border-forest/25 p-1 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Έμβλημα Συλλόγου Σκαρπαρίου Άρτας">
+                            <defs>
+                                <path id="topArcNav" d="M 24,100 A 76,76 0 1,1 176,100" />
+                                <path id="bottomArcNav" d="M 176,104 A 76,76 0 1,1 24,104" />
+                            </defs>
+                            <circle cx="100" cy="100" r="95" fill="#F7F5EF" stroke="#123524" stroke-width="3.5"/>
+                            <circle cx="100" cy="100" r="89" fill="none" stroke="#B48829" stroke-width="1.2" stroke-dasharray="3 2"/>
+                            <circle cx="100" cy="100" r="64" fill="#E6ECE7" stroke="#123524" stroke-width="2"/>
+                            <path d="M42 115 L74 72 L102 104 L126 68 L158 115 Z" fill="#1C4D35" opacity="0.35"/>
+                            <path d="M52 115 L84 78 L112 108 L136 76 L154 115 Z" fill="#123524" opacity="0.55"/>
+                            <path d="M97 116 L97 92 M97 102 L87 93 M97 99 L107 90" stroke="#123524" stroke-width="3.2" stroke-linecap="round"/>
+                            <circle cx="97" cy="83" r="15" fill="#123524"/>
+                            <circle cx="86" cy="88" r="10" fill="#1C4D35"/>
+                            <circle cx="108" cy="88" r="10" fill="#1C4D35"/>
+                            <path d="M46 123 Q100 96 154 123 L154 134 L125 134 Q100 112 75 134 L46 134 Z" fill="#123524"/>
+                            <path d="M56 141 Q80 136 100 141 T144 141" fill="none" stroke="#265363" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M68 149 Q90 145 105 149 T134 149" fill="none" stroke="#265363" stroke-width="2" stroke-linecap="round"/>
+                            <text font-family="Georgia, serif" font-size="10.2" font-weight="bold" fill="#123524" letter-spacing="1.1">
+                                <textPath href="#topArcNav" startOffset="50%" text-anchor="middle">ΠΟΛΙΤΙΣΤΙΚΟΣ &amp; ΕΞΩΡΑΪΣΤΙΚΟΣ</textPath>
+                            </text>
+                            <text font-family="Georgia, serif" font-size="10.2" font-weight="bold" fill="#123524" letter-spacing="1.2">
+                                <textPath href="#bottomArcNav" startOffset="50%" text-anchor="middle">ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ</textPath>
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-forest text-base sm:text-lg lg:text-xl leading-tight tracking-tight">
+                            Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος
+                        </span>
+                        <span class="font-sans font-semibold text-gold-dark text-xs sm:text-sm tracking-widest uppercase mt-0.5">
+                            Σκαρπαρίου Άρτας
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center gap-1" aria-label="Κύρια Πλοήγηση">
+                    <button type="button" onclick="switchPage('home')" data-page="home" class="page-nav-btn active px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all">
+                        Αρχική &amp; Το Χωριό
+                    </button>
+                    <button type="button" onclick="switchPage('announcements')" data-page="announcements" class="page-nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all flex items-center gap-2">
+                        <span>Ανακοινώσεις</span>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold/20 text-gold-dark border border-gold/30">6/12/2026</span>
+                    </button>
+                    <button type="button" onclick="switchPage('board')" data-page="board" class="page-nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all">
+                        Προσωρινό Δ.Σ.
+                    </button>
+                    <button type="button" onclick="switchPage('events2027')" data-page="events2027" class="page-nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all">
+                        Δράσεις 2027
+                    </button>
+                    <button type="button" onclick="switchPage('contact')" data-page="contact" class="page-nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all">
+                        Επικοινωνία
+                    </button>
+                </nav>
+
+                <!-- Saved Reminders & Mobile Menu Button -->
+                <div class="flex items-center gap-2.5">
+                    <button id="saved-drawer-btn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-sage/80 hover:bg-sage-dark text-forest text-xs sm:text-sm font-semibold border border-forest/15 transition-all" title="Οι αποθηκευμένες υπενθυμίσεις σας">
+                        <i data-lucide="bookmark" class="w-4 h-4 text-forest"></i>
+                        <span class="hidden sm:inline">Υπενθυμίσεις</span>
+                        <span id="saved-count-badge" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-forest text-cream-light text-[11px] font-bold">0</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" class="xl:hidden p-2.5 rounded-xl text-forest hover:bg-forest/10 focus:outline-none" aria-label="Άνοιγμα μενού">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-cream-light border-b-2 border-forest/20 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <button type="button" onclick="switchPage('home')" data-page="home" class="page-nav-btn active w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                Αρχική &amp; Το Χωριό
+            </button>
+            <button type="button" onclick="switchPage('announcements')" data-page="announcements" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold flex items-center justify-between transition-colors">
+                <span>Ανακοίνωση Ιδρυτικής Συνέλευσης</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-dark">6/12/2026</span>
+            </button>
+            <button type="button" onclick="switchPage('board')" data-page="board" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                Προσωρινό Δ.Σ. (Διοικούσα Επιτροπή)
+            </button>
+            <button type="button" onclick="switchPage('events2027')" data-page="events2027" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                Δράσεις Καλοκαίρι 2027
+            </button>
+            <button type="button" onclick="switchPage('contact')" data-page="contact" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors">
+                Επικοινωνία &amp; Εγγραφή
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== ΣΕΛΙΔΑ 1: ΑΡΧΙΚΗ & ΤΟ ΧΩΡΙΟ ==================== -->
+    <main id="page-home" class="page-section flex-1">
+        <section class="pt-8 pb-12 sm:pt-12 sm:pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="heritage-frame rounded-3xl bg-cream-light relative overflow-hidden">
+                    
+                    <!-- Χαρακτικό Φόντο Τοπίου Ηπείρου (SVG) -->
+                    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden opacity-25">
+                        <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#E6ECE7" stop-opacity="0.7"/>
+                                    <stop offset="100%" stop-color="#FDFCFA" stop-opacity="0.1"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="1200" height="600" fill="url(#skyFade)"/>
+                            <path d="M-50 420 L180 180 L360 320 L580 140 L820 340 L1050 170 L1260 390 L1260 600 L-50 600 Z" fill="#123524" opacity="0.12"/>
+                            <path d="M-50 470 L240 240 L480 390 L740 210 L990 380 L1260 250 L1260 600 L-50 600 Z" fill="#265363" opacity="0.14"/>
+                            <g stroke="#123524" stroke-width="1.2" opacity="0.22" fill="none">
+                                <path d="M120 250 L195 285 M140 230 L215 265 M520 195 L610 245 M545 175 L635 225"/>
+                                <path d="M0 510 Q300 470 600 510 T1200 510"/>
+                                <path d="M0 535 Q300 495 600 535 T1200 535"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="relative z-10 p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        
+                        <!-- Αριστερά: Μεγάλο Vector Έμβλημα Συλλόγου -->
+                        <div class="lg:col-span-5 flex flex-col items-center">
+                            <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-cream p-3 emblem-ring flex items-center justify-center relative">
+                                <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Επίσημο Έμβλημα Πολιτιστικού και Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας">
+                                    <defs>
+                                        <path id="heroTopArc" d="M 36,160 A 124,124 0 1,1 284,160" />
+                                        <path id="heroBottomArc" d="M 284,164 A 124,124 0 1,1 36,164" />
+                                        <radialGradient id="medallionBg" cx="50%" cy="40%" r="60%">
+                                            <stop offset="0%" stop-color="#FDFCFA"/>
+                                            <stop offset="100%" stop-color="#E6ECE7"/>
+                                        </radialGradient>
+                                        <clipPath id="centerClip">
+                                            <circle cx="160" cy="160" r="100"/>
+                                        </clipPath>
+                                    </defs>
+
+                                    <circle cx="160" cy="160" r="154" fill="#F7F5EF" stroke="#123524" stroke-width="4.5"/>
+                                    <circle cx="160" cy="160" r="147" fill="none" stroke="#B48829" stroke-width="1.5"/>
+                                    <circle cx="160" cy="160" r="106" fill="url(#medallionBg)" stroke="#123524" stroke-width="2.5"/>
+                                    <circle cx="160" cy="160" r="101" fill="none" stroke="#B48829" stroke-width="0.9" stroke-dasharray="4 3"/>
+
+                                    <g clip-path="url(#centerClip)">
+                                        <circle cx="212" cy="108" r="18" fill="#DFC582" opacity="0.55"/>
+                                        <path d="M55 182 L108 112 L152 162 L195 104 L265 182 Z" fill="#1C4D35" opacity="0.28"/>
+                                        <path d="M72 182 L124 124 L165 168 L208 118 L255 182 Z" fill="#123524" opacity="0.48"/>
+
+                                        <!-- Πετρόκτιστο Εκκλησάκι -->
+                                        <g transform="translate(186, 134)">
+                                            <rect x="4" y="16" width="28" height="22" fill="#FDFCFA" stroke="#123524" stroke-width="1.8"/>
+                                            <polygon points="0,16 18,4 36,16" fill="#B48829" stroke="#123524" stroke-width="1.6"/>
+                                            <path d="M18 0 L18 5 M15.5 2.5 L20.5 2.5" stroke="#123524" stroke-width="1.6" stroke-linecap="round"/>
+                                            <rect x="14" y="25" width="8" height="13" rx="4" fill="#123524"/>
+                                        </g>
+
+                                        <!-- Αιωνόβιος Πλάτανος -->
+                                        <g transform="translate(116, 114)">
+                                            <path d="M24 68 L24 36 M24 50 L10 38 M24 46 L38 35" stroke="#123524" stroke-width="4.2" stroke-linecap="round"/>
+                                            <circle cx="24" cy="24" r="21" fill="#123524"/>
+                                            <circle cx="10" cy="31" r="14" fill="#1C4D35"/>
+                                            <circle cx="38" cy="31" r="14" fill="#1C4D35"/>
+                                            <circle cx="24" cy="14" r="13" fill="#234C38"/>
+                                        </g>
+
+                                        <!-- Μονότοξο Πέτρινο Γεφύρι -->
+                                        <path d="M62 194 Q160 152 258 194 L258 214 L204 214 Q160 176 116 214 L62 214 Z" fill="#123524"/>
+                                        <path d="M114 212 Q160 172 206 212" fill="none" stroke="#DFC582" stroke-width="2" stroke-dasharray="5 4"/>
+
+                                        <!-- Κρυστάλλινα Νερά Ποταμού -->
+                                        <path d="M72 224 Q116 216 160 224 T248 224" fill="none" stroke="#265363" stroke-width="3.5" stroke-linecap="round"/>
+                                        <path d="M88 236 Q124 230 160 236 T232 236" fill="none" stroke="#387084" stroke-width="2.8" stroke-linecap="round"/>
+                                        <path d="M108 247 Q134 242 160 247 T212 247" fill="none" stroke="#265363" stroke-width="2.2" stroke-linecap="round"/>
+                                    </g>
+
+                                    <circle cx="34" cy="160" r="3.5" fill="#B48829"/>
+                                    <circle cx="286" cy="160" r="3.5" fill="#B48829"/>
+
+                                    <text font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#123524" letter-spacing="1.6">
+                                        <textPath href="#heroTopArc" startOffset="50%" text-anchor="middle">ΠΟΛΙΤΙΣΤΙΚΟΣ &amp; ΕΞΩΡΑΪΣΤΙΚΟΣ</textPath>
+                                    </text>
+                                    <text font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#123524" letter-spacing="1.8">
+                                        <textPath href="#heroBottomArc" startOffset="50%" text-anchor="middle">ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ ΑΡΤΑΣ</textPath>
+                                    </text>
+                                </svg>
+                            </div>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-forest/75">
+                                <span class="w-6 h-px bg-gold"></span>
+                                <span>Έτος Ίδρυσης 2026</span>
+                                <span class="w-6 h-px bg-gold"></span>
+                            </span>
+                        </div>
+
+                        <!-- Δεξιά: Τίτλος, Περιγραφή & Κύριες Ενέργειες -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage border border-forest/20 text-forest text-xs font-bold tracking-wider uppercase">
+                                <i data-lucide="compass" class="w-4 h-4 text-gold-dark"></i>
+                                <span>Σκαρπάρι Άρτας &bull; Ήπειρος</span>
+                            </div>
+
+                            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-forest leading-[1.12] tracking-tight">
+                                Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                                Καλώς ήρθατε στον επίσημο διαδικτυακό τόπο του χωριού μας. Ένας αυθεντικός ορεινός οικισμός αγκαλιασμένος από κρυστάλλινα νερά, τον αιωνόβιο πλάτανο, το πέτρινο γεφύρι και το εκκλησάκι μας — ενωμένος πλέον κάτω από έναν κοινό συλλογικό σκοπό.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                                <button type="button" onclick="switchPage('announcements')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-sm shadow-md hover:shadow-lg transition-all">
+                                    <i data-lucide="scroll-text" class="w-4 h-4 text-gold-light"></i>
+                                    <span>Ανακοίνωση 6/12/2026</span>
+                                </button>
+                                <button type="button" onclick="switchPage('board')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-river hover:bg-river-dark text-cream-light font-semibold text-sm shadow-md hover:shadow-lg transition-all">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                    <span>Προσωρινό Δ.Σ.</span>
+                                </button>
+                                <button type="button" onclick="switchPage('events2027')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cream-light hover:bg-sage text-forest border-2 border-forest font-semibold text-sm transition-all">
+                                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                                    <span>Δράσεις 2027</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Σημεία Αναφοράς -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
+                    <div class="heritage-card rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-forest text-gold-light flex items-center justify-center shrink-0 shadow-xs">
+                            <i data-lucide="mountain-snow" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-river">Γεωγραφία</span>
+                            <span class="font-serif font-bold text-forest text-lg">Ορεινή Ήπειρος</span>
+                        </div>
+                    </div>
+
+                    <div class="heritage-card rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-forest text-gold-light flex items-center justify-center shrink-0 shadow-xs">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-river">Συλλογικότητα</span>
+                            <span class="font-serif font-bold text-forest text-lg">Ενεργοί Κάτοικοι</span>
+                        </div>
+                    </div>
+
+                    <div class="heritage-card rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-river text-cream-light flex items-center justify-center shrink-0 shadow-xs">
+                            <i data-lucide="waves" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-river">Πηγές &amp; Ποτάμι</span>
+                            <span class="font-serif font-bold text-forest text-lg">Κρυστάλλινα Νερά</span>
+                        </div>
+                    </div>
+
+                    <div class="heritage-card rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold text-cream-light flex items-center justify-center shrink-0 shadow-xs">
+                            <i data-lucide="landmark" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-river">Ορόσημο</span>
+                            <span class="font-serif font-bold text-forest text-lg">Εκκλησάκι &amp; Πλάτανος</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ενότητα: Ο Τόπος μας (Tabs) -->
+        <section class="py-14 sm:py-20 bg-cream-light border-y border-forest/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center space-y-3">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase text-gold-dark bg-gold/10 border border-gold/25 px-4 py-1.5 rounded-full">
+                        Η Ταυτότητα του Τόπου
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">
+                        Το Χωριό Σκαρπάρι Άρτας
+                    </h2>
+                    <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                        Πέτρα, νερό, ζωντανή παράδοση και ηπειρώτικη φιλοξενία στα ορεινά της Άρτας.
+                    </p>
+                </div>
+
+                <!-- 4 Διαδραστικές Καρτέλες -->
+                <div class="mt-10">
+                    <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" role="tablist">
+                        <button type="button" class="tab-btn active px-5 py-3 rounded-xl border border-forest/20 text-forest font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all" data-tab="istoria">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span>Ιστορία &amp; Παράδοση</span>
+                        </button>
+                        <button type="button" class="tab-btn px-5 py-3 rounded-xl border border-forest/20 text-forest font-semibold text-xs sm:text-sm flex items-center gap-2 hover:border-forest transition-all" data-tab="fysi">
+                            <i data-lucide="trees" class="w-4 h-4"></i>
+                            <span>Φύση &amp; Πηγές</span>
+                        </button>
+                        <button type="button" class="tab-btn px-5 py-3 rounded-xl border border-forest/20 text-forest font-semibold text-xs sm:text-sm flex items-center gap-2 hover:border-forest transition-all" data-tab="architektoniki">
+                            <i data-lucide="landmark" class="w-4 h-4"></i>
+                            <span>Αρχιτεκτονική &amp; Πέτρα</span>
+                        </button>
+                        <button type="button" class="tab-btn px-5 py-3 rounded-xl border border-forest/20 text-forest font-semibold text-xs sm:text-sm flex items-center gap-2 hover:border-forest transition-all" data-tab="gastronomia">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                            <span>Γαστρονομία &amp; Έθιμα</span>
+                        </button>
+                    </div>
+
+                    <!-- Tab 1 -->
+                    <div id="tab-istoria" class="tab-panel heritage-card rounded-3xl p-6 sm:p-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div class="text-xs font-bold uppercase tracking-wider text-gold-dark">Κληρονομιά &amp; Συνοχή</div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">
+                                    Ζωντανή Μνήμη &amp; Συλλογική Πορεία
+                                </h3>
+                                <p class="text-charcoal/85 leading-relaxed text-sm sm:text-base">
+                                    Το Σκαρπάρι Άρτας κουβαλά μια μακρά ιστορία δεμένη με την ηπειρώτικη παράδοση, την αλληλεγγύη και την αγάπη των ανθρώπων του για τη γενέθλια γη. Στο κέντρο του οικισμού δεσπόζει ο αιωνόβιος πλάτανος και το πετρόκτιστο εκκλησάκι μας, σημεία αναφοράς για κάθε γενιά Σκαρπαριωτών.
+                                </p>
+                                <p class="text-charcoal/85 leading-relaxed text-sm sm:text-base">
+                                    Με την ίδρυση του <strong>Πολιτιστικού &amp; Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας</strong> τον Δεκέμβριο του 2026, ανοίγει ένα νέο κεφάλαιο συνεργασίας, εξωραϊσμού και πολιτιστικής δημιουργίας για το παρόν και το μέλλον του χωριού.
+                                </p>
+                            </div>
+                            <div class="lg:col-span-5 grid grid-cols-1 gap-3.5">
+                                <div class="p-4 rounded-2xl bg-sage/70 border border-forest/15 flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-forest text-cream-light flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="church" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-serif font-bold text-forest text-lg block">Το Εκκλησάκι του Χωριού</span>
+                                        <span class="text-xs text-charcoal/80">Πνευματικό και ιστορικό κέντρο συγκέντρωσης των κατοίκων</span>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-sage/70 border border-forest/15 flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-forest text-cream-light flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="trees" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-serif font-bold text-forest text-lg block">Ο Αιωνόβιος Πλάτανος</span>
+                                        <span class="text-xs text-charcoal/80">Το φυσικό σαλόνι του Σκαρπαρίου, μάρτυρας γιορτών και ανταμωμάτων</span>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-sage/70 border border-forest/15 flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-gold text-cream-light flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="award" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-serif font-bold text-forest text-lg block">Ιδρυτική Συνέλευση 2026</span>
+                                        <span class="text-xs text-charcoal/80">Η επίσημη σύσταση του Συλλόγου μας στις 6 Δεκεμβρίου 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2 -->
+                    <div id="tab-fysi" class="tab-panel hidden heritage-card rounded-3xl p-6 sm:p-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div class="text-xs font-bold uppercase tracking-wider text-river">Ορεινό Οικοσύστημα</div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">
+                                    Ποτάμια, Πηγές &amp; Καταπράσινες Πλαγιές
+                                </h3>
+                                <p class="text-charcoal/85 leading-relaxed text-sm sm:text-base">
+                                    Η φύση γύρω από το Σκαρπάρι Άρτας ξεχωρίζει για την άγρια ομορφιά της. Τα πεντακάθαρα νερά του ποταμού, οι δροσερές πηγές και τα αιωνόβια πλατάνια δημιουργούν ένα μοναδικό ορεινό καταφύγιο δροσιάς και ηρεμίας.
+                                </p>
+                                <p class="text-charcoal/85 leading-relaxed text-sm sm:text-base">
+                                    Τα παλιά μονοπάτια που διασχίζουν τις κατάφυτες πλαγιές προσφέρουν μοναδικές διαδρομές πεζοπορίας, ενώ η φροντίδα των πηγών και των κοινόχρηστων χώρων αποτελεί βασική προτεραιότητα του Συλλόγου μας.
+                                </p>
+                            </div>
+                            <div class="lg:col-span-5">
+                                <div class="p-6 rounded-2xl bg-sage/70 border border-forest/15 space-y-4">
+                                    <h4 class="font-serif font-bold text-forest text-lg flex items-center gap-2">
+                                        <i data-lucide="compass" class="w-5 h-5 text-river"></i>
+                                        <span>Φυσικός Πλούτος Σκαρπαρίου</span>
+                                    </h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3.5 py-1.5 rounded-xl bg-river/15 text-river text-xs font-bold">Κρυστάλλινο Ποτάμι</span>
+                                        <span class="px-3.5 py-1.5 rounded-xl bg-river/15 text-river text-xs font-bold">Πέτρινες Βρύσες &amp; Πηγές</span>
+                                        <span class="px-3.5 py-1.5 rounded-xl bg-forest/15 text-forest text-xs font-bold">Αιωνόβια Πλατάνια</span>
+                                        <span class="px-3.5 py-1.5 rounded-xl bg-forest/15 text-forest text-xs font-bold">Ορεινά Μονοπάτια</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3 -->
+                    <div id="tab-architektoniki" class="tab-panel hidden heritage-card rounded-3xl p-6 sm:p-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div class="text-xs font-bold uppercase tracking-wider text-gold-dark">Ηπειρώτικοι Μαστόροι</div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">
+                                    Η Τέχνη της Ηπειρώτικης Πέτρας
+                                </h3>
+                                <p class="text-charcoal/85 leading-relaxed text-sm sm:text-base">
+                                    Η παραδοσιακή αρχιτεκτονική του Σκαρπαρίου Άρτας αποτυπώνει τη σοφία των παλαιών Ηπειρωτών μαστόρων. Πετρόκτιστα σπίτια, λιθόστρωτα καλντερίμια, πεζούλες και το χαρακτηριστικό μονότοξο πέτρινο γεφύρι συνθέτουν ένα αρμονικό σύνολο δεμένο με το φυσικό ανάγλυφο.
+                                </p>
+                                <p class="text-charcoal/85 leading-relaxed text-sm sm:text-base">
+                                    Κάθε πέτρα κουβαλά μνήμες και τεχνική αρτιότητα που αξίζει να διαφυλαχθεί και να αναδειχθεί μέσα από τις εξωραϊστικές δράσεις του Συλλόγου.
+                                </p>
+                            </div>
+                            <div class="lg:col-span-5">
+                                <div class="p-6 rounded-2xl bg-sage/70 border border-forest/15 space-y-3 text-sm text-charcoal/85">
+                                    <div class="flex items-center gap-2 font-serif font-bold text-forest text-lg">
+                                        <i data-lucide="hammer" class="w-5 h-5 text-gold-dark"></i>
+                                        <span>Στοιχεία Παραδοσιακής Δόμησης</span>
+                                    </div>
+                                    <p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest"></span> Μονότοξο πέτρινο γεφύρι πάνω από το ποτάμι</p>
+                                    <p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest"></span> Πετρόκτιστο εκκλησάκι με παραδοσιακή στέγη</p>
+                                    <p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest"></span> Πέτρινες βρύσες και λιθόστρωτα μονοπάτια</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4 -->
+                    <div id="tab-gastronomia" class="tab-panel hidden heritage-card rounded-3xl p-6 sm:p-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <div class="text-xs font-bold uppercase tracking-wider text-gold-dark">Φιλοξενία &amp; Γεύση</div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">
+                                    Παραδοσιακό Πανηγύρι &amp; Ηπειρώτικες Γεύσεις
+                                </h3>
+                                <p class="text-charcoal/85 leading-relaxed text-sm sm:text-base">
+                                    Οι χειροποίητες ηπειρώτικες πίτες, τα αγνά κτηνοτροφικά προϊόντα, το ορεινό μέλι και η ζεστή φιλοξενία αποτελούν αναπόσπαστο κομμάτι της ταυτότητας του Σκαρπαρίου Άρτας. Το καλοκαιρινό πανηγύρι με το παραδοσιακό κλαρίνο κάτω από τον πλάτανο ενώνει κατοίκους και επισκέπτες σε έναν μεγάλο κύκλο χαράς.
+                                </p>
+                            </div>
+                            <div class="lg:col-span-5">
+                                <div class="p-6 rounded-2xl bg-sage/70 border border-forest/15 space-y-3 text-sm text-charcoal/85">
+                                    <div class="flex items-center gap-2 font-serif font-bold text-forest text-lg">
+                                        <i data-lucide="music" class="w-5 h-5 text-gold-dark"></i>
+                                        <span>Ζωντανά Έθιμα</span>
+                                    </div>
+                                    <p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest"></span> Παραδοσιακό πανηγύρι με ζωντανή ηπειρώτικη μουσική</p>
+                                    <p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest"></span> Βραδιές τοπικής γαστρονομίας με σπιτικές πίτες</p>
+                                    <p class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-forest"></span> Αντάμωμα των απανταχού Σκαρπαριωτών</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 Κάρτες Προεπισκόπησης Ενοτήτων -->
+        <section class="py-14 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="heritage-card rounded-3xl p-7 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-forest/10 text-forest flex items-center justify-center">
+                                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-gold-dark block">6 Δεκεμβρίου 2026</span>
+                            <h3 class="font-serif text-2xl font-bold text-forest">Ιδρυτική Συνέλευση</h3>
+                            <p class="text-sm text-charcoal/80 leading-relaxed">
+                                Δείτε την επίσημη ανακοίνωση για την έγκριση του Καταστατικού, την υπογραφή της Ιδρυτικής Πράξης και τα πρώτα βήματα του Συλλόγου μας.
+                            </p>
+                        </div>
+                        <button type="button" onclick="switchPage('announcements')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-gold-dark transition-colors">
+                            <span>Ανάγνωση Εγγράφου</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="heritage-card rounded-3xl p-7 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-river/10 text-river flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-river block">Διοικούσα Επιτροπή</span>
+                            <h3 class="font-serif text-2xl font-bold text-forest">Προσωρινό Δ.Σ.</h3>
+                            <p class="text-sm text-charcoal/80 leading-relaxed">
+                                Γνωρίστε τα πέντε μέλη της Προσωρινής Διοικούσας Επιτροπής που ανέλαβαν την οργάνωση και εκπροσώπηση του Συλλόγου.
+                            </p>
+                        </div>
+                        <button type="button" onclick="switchPage('board')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-river hover:text-forest transition-colors">
+                            <span>Προβολή Μελών Δ.Σ.</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="heritage-card rounded-3xl p-7 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gold/15 text-gold-dark flex items-center justify-center">
+                                <i data-lucide="sun" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-gold-dark block">Ιούλιος – Αύγουστος 2027</span>
+                            <h3 class="font-serif text-2xl font-bold text-forest">Πρόγραμμα Καλοκαιριού</h3>
+                            <p class="text-sm text-charcoal/80 leading-relaxed">
+                                Εθελοντικός εξωραϊσμός μονοπατιών, παραδοσιακό γλέντι στον πλάτανο, πεζοπορία στις πηγές και το ετήσιο αντάμωμα Σκαρπαριωτών.
+                            </p>
+                        </div>
+                        <button type="button" onclick="switchPage('events2027')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-dark hover:text-forest transition-colors">
+                            <span>Εξερεύνηση Δράσεων</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ΣΕΛΙΔΑ 2: ΑΝΑΚΟΙΝΩΣΕΙΣ (ΙΔΡΥΤΙΚΗ ΣΥΝΕΛΕΥΣΗ 6/12/2026) ==================== -->
+    <section id="page-announcements" class="page-section hidden flex-1 py-12 sm:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8 no-print">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-dark bg-gold/10 border border-gold/25 px-3.5 py-1 rounded-full">
+                        Επίσημο Αρχείο Συλλόγου
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">
+                        Ανακοινώσεις
+                    </h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="copy-announcement-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream-light hover:bg-sage border border-forest/25 text-forest font-semibold text-xs sm:text-sm transition-colors shadow-2xs">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Αντιγραφή Κειμένου</span>
+                    </button>
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-xs sm:text-sm transition-colors shadow-sm">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Εκτύπωση / PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <article id="printable-announcement" class="heritage-frame rounded-3xl bg-cream-light overflow-hidden">
+                <div class="bg-forest text-cream-light px-6 py-8 sm:px-12 sm:py-10 text-center border-b-4 border-gold relative overflow-hidden">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forest-dark/60 border border-gold/40 text-gold-light text-xs font-bold tracking-widest uppercase mb-3">
+                        Ανακοίνωση Ιδρυτικής Συνέλευσης &bull; 6 Δεκεμβρίου 2026
+                    </div>
+                    <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wide leading-snug">
+                        ΠΟΛΙΤΙΣΤΙΚΟΣ &amp; ΕΞΩΡΑΪΣΤΙΚΟΣ ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ ΑΡΤΑΣ
+                    </h1>
+                </div>
+
+                <div class="p-6 sm:p-12 space-y-6 text-charcoal leading-relaxed">
+                    <p class="font-serif font-bold text-xl sm:text-2xl text-forest">
+                        Αγαπητά ιδρυτικά μέλη,
+                    </p>
+
+                    <p class="text-sm sm:text-base">
+                        Με μεγάλη χαρά και ενθουσιασμό σας ενημερώνουμε ότι η Ιδρυτική Συνέλευση του συλλόγου <strong class="text-forest">«ΠΟΛΙΤΙΣΤΙΚΟΣ &amp; ΕΞΩΡΑΪΣΤΙΚΟΣ ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ ΑΡΤΑΣ»</strong>, που πραγματοποιήθηκε στις <strong>6/12/2026</strong>, στους Αγίους Αναργύρους Άρτας, ολοκληρώθηκε με απόλυτη επιτυχία!
+                    </p>
+
+                    <p class="text-sm sm:text-base">
+                        Με την ένθερμη παρουσία και συμμετοχή όλων μας, κάναμε το πρώτο ουσιαστικό βήμα για να δώσουμε νέα πνοή στον τόπο μας. Κατά τη διάρκεια της συνέλευσης:
+                    </p>
+
+                    <div class="rounded-2xl bg-cream border-l-4 border-forest p-5 sm:p-8 space-y-4 shadow-2xs">
+                        <ul class="space-y-4 text-sm sm:text-base">
+                            <li class="flex items-start gap-3">
+                                <span class="w-2 h-2 rounded-full bg-forest mt-2.5 shrink-0"></span>
+                                <span>Συζητήθηκε και εγκρίθηκε ομόφωνα το <strong>Καταστατικό του Συλλόγου</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-2 h-2 rounded-full bg-forest mt-2.5 shrink-0"></span>
+                                <span>Υπογράφηκε η <strong>Ιδρυτική Πράξη</strong> από όλα τα ιδρυτικά μέλη.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-2 h-2 rounded-full bg-forest mt-2.5 shrink-0"></span>
+                                <div class="w-full">
+                                    <span>Συγκροτήθηκε η προσωρινή Διοικούσα Επιτροπή:</span>
+                                    
+                                    <div class="mt-4 rounded-2xl bg-[#FBF8EE] border border-gold/40 border-l-4 border-l-gold p-5 sm:p-6">
+                                        <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-gold/25">
+                                            <h3 class="font-serif font-bold text-gold-dark text-lg sm:text-xl">
+                                                Προσωρινή Διοικούσα Επιτροπή
+                                            </h3>
+                                            <button type="button" onclick="switchPage('board')" class="text-xs font-bold text-forest hover:text-gold-dark transition-colors flex items-center gap-1 no-print">
+                                                <span>Βιογραφικά Μελών</span>
+                                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </div>
+
+                                        <div class="divide-y divide-gold/15 text-sm sm:text-base">
+                                            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1">
+                                                <span class="sm:col-span-4 font-bold text-forest">Πρόεδρος:</span>
+                                                <span class="sm:col-span-8"><strong>ΚΟΥΤΣΟΥΚΗΣ Βασίλειος</strong> του Αθανασίου</span>
+                                            </div>
+                                            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1">
+                                                <span class="sm:col-span-4 font-bold text-forest">Αντιπρόεδρος:</span>
+                                                <span class="sm:col-span-8"><strong>ΜΑΚΡΗΣ Σωτήριος</strong> του Ανδρέα</span>
+                                            </div>
+                                            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1">
+                                                <span class="sm:col-span-4 font-bold text-forest">Γενικός Γραμματέας:</span>
+                                                <span class="sm:col-span-8"><strong>ΚΑΤΣΟΥΔΑΣ Σπυρίδων</strong> του Χαριλάου</span>
+                                            </div>
+                                            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1">
+                                                <span class="sm:col-span-4 font-bold text-forest">Ταμίας:</span>
+                                                <span class="sm:col-span-8"><strong>ΚΟΥΤΣΟΥΚΗ Ευθυμία</strong> του Αθανασίου</span>
+                                            </div>
+                                            <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1">
+                                                <span class="sm:col-span-4 font-bold text-forest">Μέλος:</span>
+                                                <span class="sm:col-span-8"><strong>ΚΟΝΙΑΡΗ Κυριακή</strong> του Σπυρίδωνος</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-2 h-2 rounded-full bg-forest mt-2.5 shrink-0"></span>
+                                <span>Συγκεντρώθηκαν χρήματα για την κάλυψη των πρώτων αναγκαίων εξόδων σύστασης (αμοιβή δικηγόρου, παράβολα, δημοσιεύσεις κ.λπ.).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-2 h-2 rounded-full bg-forest mt-2.5 shrink-0"></span>
+                                <span>Συζητήθηκαν θέματα και κατατέθηκαν προτάσεις που αφορούν τις μελλοντικές δράσεις του συλλόγου.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-sage/80 border border-forest/15 text-sm sm:text-base text-charcoal">
+                        Με το πέρας της συνέλευσης, η συνάντηση συνεχίστηκε σε κοντινό κέντρο στους Αγίους Αναργύρους σε ιδιαίτερα θερμό κλίμα.
+                    </div>
+
+                    <div class="pt-4 text-right">
+                        <p class="text-sm text-charcoal/80">Με εκτίμηση,</p>
+                        <p class="font-serif font-bold text-lg sm:text-xl text-forest mt-0.5">
+                            Η Προσωρινή Διοικούσα Επιτροπή
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== ΣΕΛΙΔΑ 3: ΠΡΟΣΩΡΙΝΟ ΔΙΟΙΚΗΤΙΚΟ ΣΥΜΒΟΥΛΙΟ ==================== -->
+    <section id="page-board" class="page-section hidden flex-1 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div class="max-w-2xl">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-dark bg-gold/10 border border-gold/25 px-3.5 py-1 rounded-full mb-2">
+                        Ιδρυτική Συνέλευση 6 Δεκεμβρίου 2026
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">
+                        Προσωρινό Διοικητικό Συμβούλιο
+                    </h2>
+                    <p class="text-sm sm:text-base text-charcoal/80 mt-2 leading-relaxed">
+                        Η πενταμελής Προσωρινή Διοικούσα Επιτροπή που συγκροτήθηκε ομόφωνα κατά την Ιδρυτική Συνέλευση του Πολιτιστικού &amp; Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας.
+                    </p>
+                </div>
+
+                <button type="button" id="toggle-edit-bios-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream-light hover:bg-sage border border-forest/25 text-forest font-semibold text-xs sm:text-sm transition-colors self-start md:self-auto shadow-2xs">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                    <span id="edit-bios-label">Επεξεργασία Βιογραφικών</span>
+                </button>
+            </div>
+
+            <div id="board-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <div class="mt-10 p-6 rounded-2xl bg-sage/75 border border-forest/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-sm text-charcoal/85">
+                    <i data-lucide="info" class="w-5 h-5 text-forest shrink-0"></i>
+                    <span>Μπορείτε να προσαρμόσετε ή να εμπλουτίσετε τα σύντομα βιογραφικά των μελών πατώντας «Επεξεργασία Βιογραφικών». Οι αλλαγές αποθηκεύονται αυτόματα στον φυλλομετρητή σας.</span>
+                </div>
+                <button type="button" onclick="switchPage('announcements')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-forest text-cream-light text-xs sm:text-sm font-semibold hover:bg-forest-light transition-colors shrink-0">
+                    <span>Ανακοίνωση Ιδρυτικής Συνέλευσης</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ΣΕΛΙΔΑ 4: ΠΡΟΓΡΑΜΜΑ ΔΡΑΣΕΩΝ — ΚΑΛΟΚΑΙΡΙ 2027 ==================== -->
+    <section id="page-events2027" class="page-section hidden flex-1 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-3">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase text-gold-dark bg-gold/10 border border-gold/25 px-4 py-1.5 rounded-full">
+                    <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                    <span>Πρόγραμμα Εκδηλώσεων</span>
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">
+                    Πρόγραμμα Δράσεων — Καλοκαίρι 2027
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                    Οι προγραμματισμένες πολιτιστικές, περιβαλλοντικές και πεζοπορικές δράσεις του Συλλόγου για τον Ιούλιο και τον Αύγουστο του 2027 στο Σκαρπάρι Άρτας.
+                </p>
+            </div>
+
+            <div class="mt-8 bg-cream-light rounded-2xl p-5 sm:p-6 border border-forest/15 shadow-xs space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-charcoal/70 mr-1">Μήνας:</span>
+                        <button type="button" class="filter-btn active px-4 py-2 rounded-xl border border-forest/20 text-forest text-xs sm:text-sm font-semibold transition-all" data-month="all">
+                            Όλες (6)
+                        </button>
+                        <button type="button" class="filter-btn px-4 py-2 rounded-xl border border-forest/20 text-forest text-xs sm:text-sm font-semibold hover:border-forest transition-all" data-month="july">
+                            Ιούλιος 2027
+                        </button>
+                        <button type="button" class="filter-btn px-4 py-2 rounded-xl border border-forest/20 text-forest text-xs sm:text-sm font-semibold hover:border-forest transition-all" data-month="august">
+                            Αύγουστος 2027
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-charcoal/70 mr-1">Κατηγορία:</span>
+                        <button type="button" class="cat-btn active px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold transition-all" data-category="all">
+                            Όλες
+                        </button>
+                        <button type="button" class="cat-btn px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold hover:border-river transition-all" data-category="culture">
+                            Πολιτισμός &amp; Αντάμωμα
+                        </button>
+                        <button type="button" class="cat-btn px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold hover:border-river transition-all" data-category="environment">
+                            Εξωραϊσμός &amp; Φύση
+                        </button>
+                        <button type="button" class="cat-btn px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold hover:border-river transition-all" data-category="sports">
+                            Πεζοπορία
+                        </button>
+                        <button type="button" class="cat-btn px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold hover:border-river transition-all" data-category="youth">
+                            Παιδικά &amp; Παράδοση
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"></div>
+
+            <div id="no-events-msg" class="hidden text-center py-12 bg-cream-light rounded-2xl border border-forest/15 mt-8">
+                <i data-lucide="calendar-x" class="w-10 h-10 text-river mx-auto mb-3"></i>
+                <p class="font-serif font-bold text-forest text-xl">Δεν βρέθηκαν δράσεις με αυτόν τον συνδυασμό φίλτρων.</p>
+                <button type="button" id="reset-filters-btn" class="mt-4 px-5 py-2.5 rounded-xl bg-forest text-cream-light text-sm font-semibold hover:bg-forest-light transition-colors">
+                    Εμφάνιση όλων των δράσεων
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ΣΕΛΙΔΑ 5: ΕΓΓΡΑΦΗ & ΕΠΙΚΟΙΝΩΝΙΑ ==================== -->
+    <section id="page-contact" class="page-section hidden flex-1 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold-dark bg-gold/10 border border-gold/25 px-3.5 py-1 rounded-full">
+                        Συμμετοχή &amp; Επικοινωνία
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest leading-tight">
+                        Επικοινωνήστε με τον Σύλλογό μας
+                    </h2>
+                    <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+                        Ο Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας απευθύνεται σε όλους τους κατοίκους, τους καταγόμενους και τους φίλους του χωριού. Εγγραφείτε ως μέλος ή καταθέστε τις προτάσεις σας στην Προσωρινή Διοικούσα Επιτροπή.
+                    </p>
+
+                    <div class="space-y-3.5 pt-2">
+                        <div class="p-4 rounded-2xl bg-cream-light border border-forest/15 flex items-start gap-3.5 shadow-2xs">
+                            <div class="w-10 h-10 rounded-xl bg-forest/10 text-forest flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-forest text-base">Έδρα &amp; Οικισμός</h3>
+                                <p class="text-xs sm:text-sm text-charcoal/80 mt-0.5">Σκαρπάρι Άρτας, Ήπειρος</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cream-light border border-forest/15 flex items-start gap-3.5 shadow-2xs">
+                            <div class="w-10 h-10 rounded-xl bg-river/10 text-river flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-forest text-base">Ηλεκτρονική Αλληλογραφία</h3>
+                                <p class="text-xs sm:text-sm text-charcoal/80 mt-0.5">syllogos.skarpariou@example.gr</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="heritage-frame rounded-3xl bg-cream-light p-6 sm:p-10">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest">
+                            Φόρμα Εγγραφής Μέλους ή Πρότασης Δράσης
+                        </h3>
+                        <p class="text-sm text-charcoal/80 mt-1.5 mb-6">
+                            Συμπληρώστε τα στοιχεία σας για επικοινωνία με την Προσωρινή Διοικούσα Επιτροπή.
+                        </p>
+
+                        <form id="association-form" class="space-y-4" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="member-name" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Ονοματεπώνυμο *</label>
+                                    <input type="text" id="member-name" required placeholder="π.χ. Γεώργιος Παπαδόπουλος" class="w-full px-4 py-3 rounded-xl bg-cream border border-forest/20 text-charcoal text-sm focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10">
+                                </div>
+                                <div>
+                                    <label for="member-contact" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Τηλέφωνο ή Email *</label>
+                                    <input type="text" id="member-contact" required placeholder="π.χ. 69XXXXXXXX ή email" class="w-full px-4 py-3 rounded-xl bg-cream border border-forest/20 text-charcoal text-sm focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="request-type" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Θέμα Επικοινωνίας</label>
+                                <select id="request-type" class="w-full px-4 py-3 rounded-xl bg-cream border border-forest/20 text-charcoal text-sm focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10">
+                                    <option value="Εγγραφή Νέου Μέλους">Εγγραφή Νέου Μέλους στον Σύλλογο</option>
+                                    <option value="Πρόταση Δράσης Καλοκαίρι 2027">Πρόταση Δράσης για το Καλοκαίρι 2027</option>
+                                    <option value="Εθελοντική Συμμετοχή">Εθελοντική Συμμετοχή στις Ομάδες Εργασίας</option>
+                                    <option value="Επικοινωνία με Προσωρινή Διοικούσα Επιτροπή">Επικοινωνία με την Προσωρινή Διοικούσα Επιτροπή</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="member-message" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Μήνυμα / Πρόταση</label>
+                                <textarea id="member-message" rows="4" placeholder="Γράψτε εδώ το μήνυμα ή την πρότασή σας..." class="w-full px-4 py-3 rounded-xl bg-cream border border-forest/20 text-charcoal text-sm focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-sm sm:text-base shadow-md transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Αποστολή στον Σύλλογο</span>
+                            </button>
+
+                            <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-forest text-cream-light pt-14 pb-8 mt-auto border-t-4 border-gold no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-cream/15 items-start">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-cream p-1 shrink-0 shadow-md border border-gold/50">
+                            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="100" r="95" fill="#F7F5EF" stroke="#123524" stroke-width="4"/>
+                                <circle cx="100" cy="100" r="88" fill="none" stroke="#B48829" stroke-width="1.5"/>
+                                <path d="M50 122 L84 78 L112 108 L136 76 L154 122 Z" fill="#123524" opacity="0.55"/>
+                                <path d="M97 122 L97 92" stroke="#123524" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="97" cy="83" r="16" fill="#123524"/>
+                                <path d="M46 128 Q100 100 154 128 L154 139 L125 139 Q100 116 75 139 L46 139 Z" fill="#123524"/>
+                                <path d="M62 147 Q86 142 100 147 T138 147" fill="none" stroke="#265363" stroke-width="2.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl leading-snug">
+                            Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας
+                        </h3>
+                    </div>
+                    <p class="text-sm text-cream/80 leading-relaxed">
+                        Σκαρπάρι Άρτας, Ήπειρος. Διαφυλάσσουμε την παράδοση, προστατεύουμε το φυσικό περιβάλλον και ενώνουμε τους ανθρώπους του τόπου μας.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-serif font-bold text-lg text-gold-light">Πλοήγηση</h4>
+                    <ul class="space-y-2 text-sm text-cream/80">
+                        <li><button type="button" onclick="switchPage('home')" class="hover:text-white transition-colors">Αρχική &amp; Το Χωριό</button></li>
+                        <li><button type="button" onclick="switchPage('announcements')" class="hover:text-white transition-colors">Ανακοίνωση 6/12/2026</button></li>
+                        <li><button type="button" onclick="switchPage('board')" class="hover:text-white transition-colors">Προσωρινό Δ.Σ.</button></li>
+                        <li><button type="button" onclick="switchPage('events2027')" class="hover:text-white transition-colors">Δράσεις Καλοκαίρι 2027</button></li>
+                        <li><button type="button" onclick="switchPage('contact')" class="hover:text-white transition-colors">Επικοινωνία &amp; Εγγραφή</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3.5">
+                    <h4 class="font-serif font-bold text-lg text-gold-light">Σύνδεση &amp; Ενημέρωση</h4>
+                    <p class="text-sm text-cream/80 leading-relaxed">
+                        Ακολουθήστε τις δράσεις και τις ανακοινώσεις του Συλλόγου μας για το Σκαρπάρι Άρτας.
+                    </p>
+                    <div class="pt-1">
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream text-forest hover:bg-gold-light hover:text-forest-dark font-bold text-xs transition-colors shadow-sm">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                            <span>Σελίδα Συλλόγου στο Facebook</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/70">
+                <p>&copy; 2026–2027 Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας.</p>
+                <p>Σκαρπάρι Άρτας &bull; Ήπειρος</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL ΥΠΕΝΘΥΜΙΣΗΣ ==================== -->
+    <div id="interest-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/65 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-cream-light border-2 border-forest rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" id="close-modal-btn" class="absolute top-4 right-4 p-2 rounded-xl text-charcoal/70 hover:bg-forest/10 hover:text-forest" aria-label="Κλείσιμο παραθύρου">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage text-forest text-xs font-bold mb-3">
+                <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                <span>Αποθήκευση Υπενθύμισης</span>
+            </div>
+
+            <h3 id="modal-title" class="font-serif font-bold text-2xl text-forest leading-snug">Τίτλος Δράσης</h3>
+            <p id="modal-meta" class="text-xs font-semibold text-river mt-1.5"></p>
+            <p id="modal-desc" class="text-sm text-charcoal/80 mt-3 leading-relaxed"></p>
+
+            <form id="modal-rsvp-form" class="mt-5 space-y-3.5">
+                <input type="hidden" id="modal-event-id">
+                <div>
+                    <label for="rsvp-name" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1">Το όνομά σας (προαιρετικό)</label>
+                    <input type="text" id="rsvp-name" placeholder="π.χ. Μαρία Κωνσταντίνου" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:outline-none focus:border-forest">
+                </div>
+                <div>
+                    <label for="rsvp-guests" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1">Εκτιμώμενα άτομα</label>
+                    <select id="rsvp-guests" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:outline-none focus:border-forest">
+                        <option value="1 άτομο">1 άτομο</option>
+                        <option value="2 άτομα">2 άτομα</option>
+                        <option value="Οικογένεια / Παρέα (3-5 άτομα)">Οικογένεια / Παρέα (3-5 άτομα)</option>
+                        <option value="Μεγάλη παρέα (5+ άτομα)">Μεγάλη παρέα (5+ άτομα)</option>
+                    </select>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-sm transition-colors">
+                        <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+                        <span>Αποθήκευση</span>
+                    </button>
+                    <button type="button" id="copy-event-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-cream hover:bg-sage border border-forest/25 text-forest font-semibold text-sm transition-colors">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Αντιγραφή</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER ΥΠΕΝΘΥΜΙΣΕΩΝ ==================== -->
+    <div id="saved-drawer" class="fixed inset-0 z-50 hidden justify-end bg-charcoal/55 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-label="Οι αποθηκευμένες υπενθυμίσεις σας">
+        <div class="bg-cream-light w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl border-l-2 border-forest">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-forest/15">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="bookmark" class="w-5 h-5 text-forest"></i>
+                        <h3 class="font-serif font-bold text-xl text-forest">Οι Υπενθυμίσεις μου — 2027</h3>
+                    </div>
+                    <button type="button" id="close-drawer-btn" class="p-2 rounded-xl text-charcoal/70 hover:bg-forest/10 hover:text-forest" aria-label="Κλείσιμο λίστας">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div id="saved-list-container" class="mt-5 space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="pt-4 border-t border-forest/15">
+                <button type="button" id="copy-all-saved-btn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-sm transition-colors">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>Αντιγραφή Προγράμματος για Κοινοποίηση</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3.5 rounded-xl bg-forest text-cream-light shadow-xl border border-gold/40 text-sm font-medium max-w-sm no-print">
+        <i data-lucide="check-circle" class="w-5 h-5 text-gold-light shrink-0"></i>
+        <span id="toast-message">Η ενέργεια ολοκληρώθηκε!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const defaultBoardMembers = [
+            {
+                id: 'board-1',
+                role: 'Πρόεδρος',
+                name: 'ΚΟΥΤΣΟΥΚΗΣ Βασίλειος',
+                fatherName: 'του Αθανασίου',
+                initials: 'ΚΒ',
+                bio: 'Με βαθιές ρίζες στο Σκαρπάρι Άρτας και αδιάλειπτη αγάπη για τον τόπο καταγωγής του, ανέλαβε την προεδρία της Προσωρινής Διοικούσας Επιτροπής με όραμα να ενώσει όλους τους απανταχού Σκαρπαριώτες και να αναδείξει την ιστορία, τις υποδομές και την πολιτιστική κληρονομιά του χωριού.'
+            },
+            {
+                id: 'board-2',
+                role: 'Αντιπρόεδρος',
+                name: 'ΜΑΚΡΗΣ Σωτήριος',
+                fatherName: 'του Ανδρέα',
+                initials: 'ΜΣ',
+                bio: 'Ενεργό μέλος της τοπικής κοινωνίας με έμπρακτο ενδιαφέρον για τα κοινά και την προστασία του φυσικού περιβάλλοντος της περιοχής. Συμβάλλει καθοριστικά στον συντονισμό των εξωραϊστικών παρεμβάσεων, των μονοπατιών και των καλοκαιρινών δράσεων του Συλλόγου.'
+            },
+            {
+                id: 'board-3',
+                role: 'Γενικός Γραμματέας',
+                name: 'ΚΑΤΣΟΥΔΑΣ Σπυρίδων',
+                fatherName: 'του Χαριλάου',
+                initials: 'ΚΣ',
+                bio: 'Υπεύθυνος για την οργανωτική συγκρότηση, την τήρηση των πρακτικών και την επικοινωνία του Συλλόγου. Με μεθοδικότητα και αφοσίωση φροντίζει για τις διαδικασίες σύστασης, την ενημέρωση των μελών και τον προγραμματισμό των πολιτιστικών πρωτοβουλιών.'
+            },
+            {
+                id: 'board-4',
+                role: 'Ταμίας',
+                name: 'ΚΟΥΤΣΟΥΚΗ Ευθυμία',
+                fatherName: 'του Αθανασίου',
+                initials: 'ΚΕ',
+                bio: 'Με αίσθημα ευθύνης και διαφάνειας διαχειρίζεται τους πόρους του Συλλόγου από τα πρώτα βήματα της σύστασής του, στηρίζοντας κάθε προσπάθεια που στοχεύει στην ανάπτυξη, τη φιλοξενία και τη ζωντάνια του Σκαρπαρίου Άρτας.'
+            },
+            {
+                id: 'board-5',
+                role: 'Μέλος',
+                name: 'ΚΟΝΙΑΡΗ Κυριακή',
+                fatherName: 'του Σπυρίδωνος',
+                initials: 'ΚΚ',
+                bio: 'Με αγάπη για τα ηπειρώτικα έθιμα, τη λαογραφία και τη συμμετοχή της νέας γενιάς, συμμετέχει ενεργά στον σχεδιασμό των πολιτιστικών εκδηλώσεων, των παιδικών εργαστηρίων και των παραδοσιακών ανταμωμάτων του χωριού.'
+            }
+        ];
+
+        let boardMembers = JSON.parse(localStorage.getItem('skarpari_board_bios_v2') || 'null') || defaultBoardMembers;
+        let isEditingBios = false;
+
+        const events2027 = [
+            {
+                id: 'ev-1',
+                dateDisplay: '18 Ιουλίου 2027',
+                day: '18',
+                monthLabel: 'ΙΟΥΛ 2027',
+                month: 'july',
+                category: 'environment',
+                categoryLabel: 'Εξωραϊσμός & Φύση',
+                title: 'Εξωραϊσμός & Καθαρισμός Μονοπατιών',
+                time: '09:30',
+                location: 'Κεντρική Πλατεία / Πλάτανος Σκαρπαρίου',
+                description: 'Συλλογική εθελοντική δράση κατοίκων και φίλων για τον καθαρισμό των παραδοσιακών μονοπατιών, την περιποίηση των πέτρινων βρυσών και τον ευπρεπισμό των κοινόχρηστων χώρων του χωριού.'
+            },
+            {
+                id: 'ev-2',
+                dateDisplay: '26 Ιουλίου 2027',
+                day: '26',
+                monthLabel: 'ΙΟΥΛ 2027',
+                month: 'july',
+                category: 'culture',
+                categoryLabel: 'Πολιτισμός & Αντάμωμα',
+                title: 'Βραδιά Ηπειρώτικης Μουσικής & Παραδοσιακό Γλέντι',
+                time: '21:00',
+                location: 'Κεντρική Πλατεία Σκαρπαρίου',
+                description: 'Μεγάλη καλοκαιρινή γιορτή κάτω από τον αιωνόβιο πλάτανο με παραδοσιακή ηπειρώτικη ορχήστρα, κλαρίνο, τοπικά εδέσματα και χορό για όλο το χωριό.'
+            },
+            {
+                id: 'ev-3',
+                dateDisplay: '3 Αυγούστου 2027',
+                day: '03',
+                monthLabel: 'ΑΥΓ 2027',
+                month: 'august',
+                category: 'sports',
+                categoryLabel: 'Πεζοπορία',
+                title: 'Πεζοπορία στις Πηγές & τον Πλάτανο',
+                time: '08:30',
+                location: 'Αφετηρία: Εκκλησάκι Σκαρπαρίου',
+                description: 'Πρωινή πεζοπορική διαδρομή κατάλληλη για όλες τις ηλικίες, ακολουθώντας τη ροή του ποταμού, τις πέτρινες βρύσες και το πέτρινο γεφύρι.'
+            },
+            {
+                id: 'ev-4',
+                dateDisplay: '9 Αυγούστου 2027',
+                day: '09',
+                monthLabel: 'ΑΥΓ 2027',
+                month: 'august',
+                category: 'youth',
+                categoryLabel: 'Παιδικά & Παράδοση',
+                title: 'Παιδικό Εργαστήρι Παράδοσης & Δημιουργίας',
+                time: '19:00',
+                location: 'Πλατεία Χωριού',
+                description: 'Δημιουργικό εργαστήρι ζωγραφικής, αφήγησης παραμυθιών και γνωριμίας με τα ηπειρώτικα έθιμα και την πέτρα για τους μικρούς φίλους του Σκαρπαρίου.'
+            },
+            {
+                id: 'ev-5',
+                dateDisplay: '14 Αυγούστου 2027',
+                day: '14',
+                monthLabel: 'ΑΥΓ 2027',
+                month: 'august',
+                category: 'culture',
+                categoryLabel: 'Πολιτισμός & Αντάμωμα',
+                title: 'Αντάμωμα Σκαρπαριωτών 2027',
+                time: '20:30',
+                location: 'Πλατεία Χωριού',
+                description: 'Το ετήσιο αντάμωμα των απανταχού Σκαρπαριωτών με χειροποίητες ηπειρώτικες πίτες, τοπικά κεράσματα, αναμνήσεις και ζεστή φιλοξενία.'
+            },
+            {
+                id: 'ev-6',
+                dateDisplay: '21 Αυγούστου 2027',
+                day: '21',
+                monthLabel: 'ΑΥΓ 2027',
+                month: 'august',
+                category: 'environment',
+                categoryLabel: 'Εξωραϊσμός & Φύση',
+                title: 'Εθελοντική Δενδροφύτευση & Συντήρηση Βρύσης',
+                time: '10:00',
+                location: 'Πέτρινη Βρύση & Όχθη Ποταμού',
+                description: 'Περιβαλλοντική πρωτοβουλία φροντίδας της πέτρινης βρύσης, φύτευσης τοπικών ειδών και προστασίας της παρόχθιας βλάστησης του χωριού μας.'
+            }
+        ];
+
+        let activeMonth = 'all';
+        let activeCategory = 'all';
+        let savedInterests = JSON.parse(localStorage.getItem('skarpari_2027_saved') || '[]');
+
+        const categoryBadgeStyles = {
+            culture: 'bg-gold/15 text-gold-dark border border-gold/25',
+            environment: 'bg-forest/10 text-forest border border-forest/20',
+            sports: 'bg-river/15 text-river border border-river/20',
+            youth: 'bg-emerald-900/10 text-emerald-950 border border-emerald-900/20'
+        };
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            const targetSection = document.getElementById(`page-${pageId}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.page-nav-btn').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Αντιγράφηκε στο πρόχειρο!');
+            } catch (err) {
+                showToast('Δεν ήταν δυνατή η αντιγραφή.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function renderBoardMembers() {
+            const grid = document.getElementById('board-grid');
+            if (!grid) return;
+
+            grid.innerHTML = boardMembers.map((member, index) => {
+                const isPresident = index === 0;
+                return `
+                    <article class="heritage-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between ${isPresident ? 'md:col-span-2 lg:col-span-1 border-forest/35 bg-gradient-to-b from-cream-light to-sage/30' : ''}">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-14 h-14 rounded-2xl bg-forest text-cream-light font-serif font-bold text-xl flex items-center justify-center shrink-0 border-2 border-gold shadow-sm">
+                                    ${member.initials}
+                                </div>
+                                <div>
+                                    <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-gold/15 text-gold-dark border border-gold/25 mb-1">
+                                        ${member.role}
+                                    </span>
+                                    <h3 class="font-serif font-bold text-xl text-charcoal leading-tight">
+                                        ${member.name}
+                                    </h3>
+                                    <p class="text-xs font-medium text-river mt-0.5">
+                                        ${member.fatherName}
+                                    </p>
+                                </div>
+                            </div>
+
+                            ${isEditingBios ? `
+                                <div class="mt-3">
+                                    <label class="block text-[11px] font-bold uppercase text-forest mb-1">Σύντομο Βιογραφικό:</label>
+                                    <textarea onchange="updateMemberBio('${member.id}', this.value)" rows="5" class="w-full p-3 rounded-xl bg-cream border border-forest/25 text-sm text-charcoal leading-relaxed focus:outline-none focus:border-forest">${member.bio}</textarea>
+                                </div>
+                            ` : `
+                                <p class="text-sm text-charcoal/85 leading-relaxed pt-4 border-t border-forest/10">
+                                    ${member.bio}
+                                </p>
+                            `}
+                        </div>
+
+                        <div class="mt-6 pt-3.5 border-t border-forest/10 flex items-center justify-between text-[11px] font-semibold text-forest/70">
+                            <span>Προσωρινή Διοικούσα Επιτροπή</span>
+                            <span>6/12/2026</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function updateMemberBio(memberId, newBio) {
+            const idx = boardMembers.findIndex(m => m.id === memberId);
+            if (idx > -1) {
+                boardMembers[idx].bio = newBio.trim();
+                localStorage.setItem('skarpari_board_bios_v2', JSON.stringify(boardMembers));
+                showToast('Το βιογραφικό ενημερώθηκε!');
+            }
+        }
+
+        function updateSavedUI() {
+            localStorage.setItem('skarpari_2027_saved', JSON.stringify(savedInterests));
+            document.getElementById('saved-count-badge').textContent = savedInterests.length;
+            renderSavedDrawer();
+            renderEvents();
+        }
+
+        function renderEvents() {
+            const grid = document.getElementById('events-grid');
+            const noMsg = document.getElementById('no-events-msg');
+
+            const filtered = events2027.filter(ev => {
+                const matchMonth = activeMonth === 'all' || ev.month === activeMonth;
+                const matchCat = activeCategory === 'all' || ev.category === activeCategory;
+                return matchMonth && matchCat;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noMsg.classList.remove('hidden');
+                return;
+            }
+
+            noMsg.classList.add('hidden');
+            grid.innerHTML = filtered.map(ev => {
+                const isSaved = savedInterests.some(item => item.id === ev.id);
+                const badgeClass = categoryBadgeStyles[ev.category] || 'bg-forest/10 text-forest';
+
+                return `
+                    <article class="heritage-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-5">
+                                <div class="px-4 py-2 rounded-2xl bg-forest text-cream-light text-center shrink-0 shadow-xs border-b-2 border-gold">
+                                    <span class="block font-serif font-bold text-2xl leading-none">${ev.day}</span>
+                                    <span class="block text-[10px] font-bold tracking-wider uppercase mt-1 text-gold-light">${ev.monthLabel}</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass}">
+                                    ${ev.categoryLabel}
+                                </span>
+                            </div>
+
+                            <h3 class="font-serif font-bold text-xl text-forest leading-snug mb-2.5">
+                                ${ev.title}
+                            </h3>
+                            <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+                                ${ev.description}
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="space-y-2 pt-3.5 border-t border-forest/10 text-xs font-medium text-charcoal/80 mb-5">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="clock" class="w-4 h-4 text-river shrink-0"></i>
+                                    <span>Ώρα έναρξης: <strong>${ev.time}</strong></span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-forest shrink-0"></i>
+                                    <span>${ev.location}</span>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="openInterestModal('${ev.id}')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all ${
+                                isSaved 
+                                ? 'bg-river text-cream-light hover:bg-river-dark shadow-xs' 
+                                : 'bg-cream hover:bg-forest text-forest hover:text-cream-light border border-forest/25'
+                            }">
+                                <i data-lucide="${isSaved ? 'bookmark-check' : 'bell-plus'}" class="w-4 h-4"></i>
+                                <span>${isSaved ? 'Αποθηκευμένη Υπενθύμιση' : 'Αποθήκευση Υπενθύμισης'}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function openInterestModal(eventId) {
+            const ev = events2027.find(item => item.id === eventId);
+            if (!ev) return;
+
+            document.getElementById('modal-event-id').value = ev.id;
+            document.getElementById('modal-title').textContent = ev.title;
+            document.getElementById('modal-meta').textContent = `${ev.dateDisplay} | Ώρα ${ev.time} | ${ev.location}`;
+            document.getElementById('modal-desc').textContent = ev.description;
+
+            const existing = savedInterests.find(item => item.id === ev.id);
+            document.getElementById('rsvp-name').value = existing ? existing.name : '';
+            if (existing && existing.guests) {
+                document.getElementById('rsvp-guests').value = existing.guests;
+            }
+
+            const modal = document.getElementById('interest-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInterestModal() {
+            const modal = document.getElementById('interest-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderSavedDrawer() {
+            const container = document.getElementById('saved-list-container');
+            if (savedInterests.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-cream rounded-2xl border border-forest/15">
+                        <i data-lucide="calendar-heart" class="w-10 h-10 text-river mx-auto mb-3"></i>
+                        <p class="font-serif font-bold text-forest text-lg">Δεν έχετε προσθέσει ακόμη υπενθυμίσεις</p>
+                        <p class="text-xs text-charcoal/75 mt-1">Μεταβείτε στις Δράσεις Καλοκαίρι 2027 και πατήστε «Αποθήκευση Υπενθύμισης».</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = savedInterests.map(item => `
+                <div class="p-4 rounded-2xl bg-cream border border-forest/15 flex items-start justify-between gap-3">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold text-gold-dark uppercase">${item.dateDisplay} | ${item.time}</span>
+                        <h4 class="font-serif font-bold text-base text-charcoal mt-0.5">${item.title}</h4>
+                        <p class="text-xs text-charcoal/75 mt-1">${item.location}</p>
+                        <p class="text-[11px] font-semibold text-river mt-1">Συμμετοχή: ${item.guests}${item.name ? ` (${item.name})` : ''}</p>
+                    </div>
+                    <button type="button" onclick="removeSavedEvent('${item.id}')" class="p-1.5 rounded-lg text-charcoal/60 hover:text-forest hover:bg-forest/10" title="Αφαίρεση">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function removeSavedEvent(id) {
+            savedInterests = savedInterests.filter(item => item.id !== id);
+            updateSavedUI();
+            showToast('Η υπενθύμιση αφαιρέθηκε από τη λίστα σας.');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderBoardMembers();
+            renderEvents();
+            renderSavedDrawer();
+            document.getElementById('saved-count-badge').textContent = savedInterests.length;
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.tab;
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    tabPanels.forEach(panel => {
+                        panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+                    });
+                });
+            });
+
+            document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => {
+                isEditingBios = !isEditingBios;
+                document.getElementById('edit-bios-label').textContent = isEditingBios ? 'Ολοκλήρωση Επεξεργασίας' : 'Επεξεργασία Βιογραφικών';
+                renderBoardMembers();
+            });
+
+            document.getElementById('copy-announcement-btn').addEventListener('click', () => {
+                const text = `ΑΝΑΚΟΙΝΩΣΗ ΙΔΡΥΤΙΚΗΣ ΣΥΝΕΛΕΥΣΗΣ • 6 ΔΕΚΕΜΒΡΙΟΥ 2026
+ΠΟΛΙΤΙΣΤΙΚΟΣ & ΕΞΩΡΑΪΣΤΙΚΟΣ ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ ΑΡΤΑΣ
+
+Αγαπητά ιδρυτικά μέλη,
+Με μεγάλη χαρά και ενθουσιασμό σας ενημερώνουμε ότι η Ιδρυτική Συνέλευση του συλλόγου «ΠΟΛΙΤΙΣΤΙΚΟΣ & ΕΞΩΡΑΪΣΤΙΚΟΣ ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ ΑΡΤΑΣ», που πραγματοποιήθηκε στις 6/12/2026, στους Αγίους Αναργύρους Άρτας, ολοκληρώθηκε με απόλυτη επιτυχία!
+
+Με την ένθερμη παρουσία και συμμετοχή όλων μας, κάναμε το πρώτο ουσιαστικό βήμα για να δώσουμε νέα πνοή στον τόπο μας. Κατά τη διάρκεια της συνέλευσης:
+- Συζητήθηκε και εγκρίθηκε ομόφωνα το Καταστατικό του Συλλόγου.
+- Υπογράφηκε η Ιδρυτική Πράξη από όλα τα ιδρυτικά μέλη.
+- Συγκροτήθηκε η προσωρινή Διοικούσα Επιτροπή:
+  - Πρόεδρος: ΚΟΥΤΣΟΥΚΗΣ Βασίλειος του Αθανασίου
+  - Αντιπρόεδρος: ΜΑΚΡΗΣ Σωτήριος του Ανδρέα
+  - Γενικός Γραμματέας: ΚΑΤΣΟΥΔΑΣ Σπυρίδων του Χαριλάου
+  - Ταμίας: ΚΟΥΤΣΟΥΚΗ Ευθυμία του Αθανασίου
+  - Μέλος: ΚΟΝΙΑΡΗ Κυριακή του Σπυρίδωνος
+- Συγκεντρώθηκαν χρήματα για την κάλυψη των πρώτων αναγκαίων εξόδων σύστασης (αμοιβή δικηγόρου, παράβολα, δημοσιεύσεις κ.λπ.).
+- Συζητήθηκαν θέματα και κατατέθηκαν προτάσεις που αφορούν τις μελλοντικές δράσεις του συλλόγου.
+
+Με το πέρας της συνέλευσης, η συνάντηση συνεχίστηκε σε κοντινό κέντρο στους Αγίους Αναργύρους σε ιδιαίτερα θερμό κλίμα.
+
+Με εκτίμηση,
+Η Προσωρινή Διοικούσα Επιτροπή`;
+                copyToClipboard(text);
+            });
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeMonth = btn.dataset.month;
+                    renderEvents();
+                });
+            });
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCategory = btn.dataset.category;
+                    renderEvents();
+                });
+            });
+
+            document.getElementById('reset-filters-btn').addEventListener('click', () => {
+                activeMonth = 'all';
+                activeCategory = 'all';
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.month === 'all'));
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.category === 'all'));
+                renderEvents();
+            });
+
+            document.getElementById('modal-rsvp-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('modal-event-id').value;
+                const ev = events2027.find(item => item.id === id);
+                if (!ev) return;
+
+                const name = document.getElementById('rsvp-name').value.trim();
+                const guests = document.getElementById('rsvp-guests').value;
+
+                const existingIndex = savedInterests.findIndex(item => item.id === id);
+                const record = { id: ev.id, title: ev.title, dateDisplay: ev.dateDisplay, time: ev.time, location: ev.location, name, guests };
+
+                if (existingIndex > -1) {
+                    savedInterests[existingIndex] = record;
+                } else {
+                    savedInterests.push(record);
+                }
+
+                updateSavedUI();
+                closeInterestModal();
+                showToast(`Η δράση «${ev.title}» προστέθηκε στις υπενθυμίσεις σας!`);
+            });
+
+            document.getElementById('copy-event-btn').addEventListener('click', () => {
+                const id = document.getElementById('modal-event-id').value;
+                const ev = events2027.find(item => item.id === id);
+                if (!ev) return;
+                copyToClipboard(`Πολιτιστικός & Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας
+Δράση Καλοκαίρι 2027: ${ev.title}
+Ημερομηνία: ${ev.dateDisplay} (${ev.time})
+Τοποθεσία: ${ev.location}`);
+            });
+
+            document.getElementById('close-modal-btn').addEventListener('click', closeInterestModal);
+            document.getElementById('interest-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'interest-modal') closeInterestModal();
+            });
+
+            const drawer = document.getElementById('saved-drawer');
+            document.getElementById('saved-drawer-btn').addEventListener('click', () => {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            });
+            document.getElementById('close-drawer-btn').addEventListener('click', () => {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            });
+            drawer.addEventListener('click', (e) => {
+                if (e.target.id === 'saved-drawer') {
+                    drawer.classList.add('hidden');
+                    drawer.classList.remove('flex');
+                }
+            });
+
+            document.getElementById('copy-all-saved-btn').addEventListener('click', () => {
+                if (savedInterests.length === 0) {
+                    showToast('Η λίστα υπενθυμίσεων είναι κενή.');
+                    return;
+                }
+                const lines = savedInterests.map((item, idx) => `${idx + 1}. ${item.dateDisplay} (${item.time}) - ${item.title} [${item.location}]`);
+                copyToClipboard(`Οι επιλεγμένες δράσεις μου — Καλοκαίρι 2027 (Σκαρπάρι Άρτας):\n\n${lines.join('\n')}`);
+            });
+
+            document.getElementById('association-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('member-name').value.trim();
+                const contact = document.getElementById('member-contact').value.trim();
+                const reqType = document.getElementById('request-type').value;
+                const feedback = document.getElementById('form-feedback');
+
+                if (!name || !contact) {
+                    feedback.className = 'p-4 rounded-xl text-sm font-medium bg-gold/15 text-charcoal border border-gold/40';
+                    feedback.textContent = 'Παρακαλούμε συμπληρώστε το ονοματεπώνυμο και ένα στοιχείο επικοινωνίας.';
+                    feedback.classList.remove('hidden');
+                    return;
+                }
+
+                feedback.className = 'p-4 rounded-xl text-sm font-medium bg-sage text-forest border border-forest/30';
+                feedback.textContent = `Ευχαριστούμε θερμά, ${name}! Το μήνυμά σας (${reqType}) καταχωρήθηκε για την Προσωρινή Διοικούσα Επιτροπή του Πολιτιστικού & Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας.`;
+                feedback.classList.remove('hidden');
+                e.target.reset();
+                showToast('Το μήνυμα καταχωρήθηκε με επιτυχία!');
+            });
+        });
+    </script>
+</body>
+</html>
