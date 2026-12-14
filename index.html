@@ -575,6 +575,54 @@ body:has(#album-dialog[open]){overflow:hidden}
 @media(max-width:880px){.memory nav a:nth-child(4){grid-column:1/-1;flex-direction:row;border:0;background:#eee7d4;border-radius:6px}}
 @media(max-width:740px){#wd-options,#wd-list{grid-template-columns:1fr}#wd-options button{min-height:48px;padding:8px 10px;font-size:15px}#wd-options{gap:8px}#word-card h3{margin:15px 0}#wd-next{width:100%}}
 </style>
+<style>
+/* A soft wipe on the village photograph, with a simple clip fallback. */
+@keyframes village-wipe{
+ from{opacity:.15;clip-path:inset(0 100% 0 0)}
+ to{opacity:1;clip-path:inset(0)}
+}
+@keyframes village-light{
+ from{opacity:.25;-webkit-mask-position:100% 0;mask-position:100% 0}
+ to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}
+}
+@keyframes village-rise{
+ from{opacity:0;transform:translateY(14px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes village-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes album-light{from{opacity:0}to{opacity:1}}
+@media screen and (prefers-reduced-motion:no-preference){
+ #page-home{animation:none}
+ .cover-frame.photo-ready{animation:village-wipe 1.15s cubic-bezier(.33,.06,.24,1) backwards}
+ @supports (mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent)){
+  .cover-frame.photo-ready{
+   -webkit-mask-image:linear-gradient(to right,#000 42%,transparent 58%);
+   mask-image:linear-gradient(to right,#000 42%,transparent 58%);
+   -webkit-mask-size:240% 100%;mask-size:240% 100%;
+   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+   animation-name:village-light
+  }
+ }
+ .vista .intro>*{animation:village-rise .62s cubic-bezier(.21,.64,.27,1) backwards}
+ .vista #front-title{animation-delay:70ms}
+ .vista .subtitle{animation-delay:140ms}
+ .vista .rule{animation:village-rule .65s ease-out .21s backwards;transform-origin:left}
+ .vista .lede{animation-delay:230ms}
+ .vista .front-actions{animation-delay:300ms}
+ .vista .cover-tools{animation-delay:360ms}
+ #memory .village-entry{animation:village-rise .5s ease-out var(--entry-delay,0ms) backwards}
+ #album-dialog[open]::backdrop,#media-stage .album-ready{animation:album-light .32s ease-out}
+ .vista .intro>*:focus-within,#memory .village-entry:focus-within,.cover-frame.photo-ready:focus-within{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+ .front-actions a,.cover-tools button,#familyMenu button,#wd-options button,#kinAnswers button{transition:transform .2s ease,background-color .2s ease,color .2s ease}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:880px){
+ .vista .rule{transform-origin:center}
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .front-actions a:hover,.cover-tools button:hover,#familyMenu button:hover,#wd-options button:enabled:hover,#kinAnswers button:enabled:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){*::before,*::after,*::backdrop{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
 
@@ -609,7 +657,7 @@ body:has(#album-dialog[open]){overflow:hidden}
 <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k1="0" k2="1.55" k3="-0.55" k4="0"/>
 </filter></defs></svg>
 <figure class="cover-frame">
-<button type="button" aria-label="Άνοιγμα φωτογραφίας του Σκαρπαρίου" id="view-cover"><img fetchpriority="high" id="cover" width="600" height="450" src="https://theodoriana.com/wp-content/uploads/2007/10/skarpar-5.jpg" alt="Το Σκαρπάρι στην πλαγιά πάνω από τον Αχελώο, φωτογραφία του Δημήτρη Στεργιούλη"></button>
+<button type="button" aria-label="Άνοιγμα φωτογραφίας του Σκαρπαρίου" id="view-cover"><img fetchpriority="high" id="cover" onload="this.closest('figure').classList.add('photo-ready')" width="600" height="450" src="https://theodoriana.com/wp-content/uploads/2007/10/skarpar-5.jpg" alt="Το Σκαρπάρι στην πλαγιά πάνω από τον Αχελώο, φωτογραφία του Δημήτρη Στεργιούλη"></button>
 <a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">© Δ. Στεργιούλης · 2007</a></figure>
 <div class="intro">
 <div class="county"><span></span>ΚΕΝΤΡΙΚΑ ΤΖΟΥΜΕΡΚΑ　·　ΗΠΕΙΡΟΣ</div>
@@ -2033,6 +2081,7 @@ function show(){
  }else{
  const pic=new Image();pic.alt=item.title;
  pic.onerror=()=>{if(!pic.isConnected)return;if(pic.getAttribute('src')!==item.thumb)pic.src=item.thumb;else stage.replaceChildren('Ανοίξτε τη φωτογραφία στην πηγή παρακάτω.')};
+ pic.onload=()=>pic.classList.add('album-ready');
  pic.src=item.full;stage.append(pic)
  }
  by('next-item').disabled=by('back-item').disabled=sequence.length===1;
@@ -2241,6 +2290,32 @@ function show(){
 }
 next.onclick=()=>{if(index===round.length)start();else{index++;show()}title.focus({preventScroll:true});by('count').scrollIntoView({block:'nearest'})};
 start();
+})();
+</script>
+<script>
+(()=>{
+ if(!('IntersectionObserver' in window)||!window.matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+ const observer=new IntersectionObserver(entries=>{
+  const groups=new Map();
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const node=entry.target;
+   observer.unobserve(node);
+   if(entry.boundingClientRect.top<0||node.matches(':focus-within'))continue;
+   const parent=node.parentElement;
+   const index=groups.get(parent)||0;
+   groups.set(parent,index+1);
+   node.style.setProperty('--entry-delay',Math.min(index,3)*65+'ms');
+   node.classList.add('village-entry');
+   node.addEventListener('animationend',function done(e){
+    if(e.target!==node)return;
+    node.classList.remove('village-entry');
+    node.style.removeProperty('--entry-delay');
+    node.removeEventListener('animationend',done)
+   })
+  }
+ },{threshold:0,rootMargin:'0px 0px -24px 0px'});
+ document.querySelectorAll('#weather,#memory>section:not(#weather)>h2,#tour .map-frame,#tour .album,#village .pair>*,#history .line>div,#familyMenu,#parchment,#kinQuiz,#word-card,#archive article,#ideas article').forEach(node=>observer.observe(node))
 })();
 </script>
 </body></html>
