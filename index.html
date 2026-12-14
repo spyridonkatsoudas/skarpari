@@ -385,11 +385,6 @@ footer{border-top-color:#a67d4d!important}
 .memory .byline{font-size:13px;max-width:none;color:#506054}
 #tour-map a{color:#174a47;text-decoration:none}
 #tour-map .leaflet-control-attribution{font-size:10px}
-#tour-map .spot{background:none;border:none}
-.spot div{position:relative;text-align:center;padding:8px 0;background:#133e34;color:white;font:600 13px/1.5 var(--sans);border:2px solid #fff;border-radius:6px;box-shadow:0 3px 9px #102f2955}
-.spot div:after{content:'';position:absolute;bottom:-9px;left:calc(50% - 8px);border:8px solid transparent;border-top-color:inherit;border-bottom:0}
-.spot .village-pin,.spot div:hover{background:#973d26}
-.spot em{font:500 11px var(--sans);display:block}
 #album-dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;width:min(890px,94vw);max-height:93dvh;overflow:auto;background:#112f29;color:#fff;border-radius:10px}
 #album-dialog::backdrop{background:#031510dd}
 body:has(#album-dialog[open]){overflow:hidden}
@@ -407,6 +402,17 @@ body:has(#album-dialog[open]){overflow:hidden}
 @media(max-width:980px){.tour-grid{grid-template-columns:1fr}#tour-map{min-height:335px}#choices{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:880px){.vista .engraving{left:auto;margin-top:24px;aspect-ratio:1.6}.vista .engraving:after{background:linear-gradient(to top,#08251e88,transparent 30%)}.vista .intro{margin:auto;width:94%}#front-title{font-size:clamp(53px,13vw,96px)}.vista .lede{max-width:min(95%,38em)}.cover-strip{bottom:12px;right:12px}.cover-strip a,.cover-strip button{font-size:11px;padding:8px 10px;min-height:38px}}
 @media(max-width:590px){#choices{grid-template-columns:1fr 1fr}.album{padding:10px}.map-bar{flex-wrap:wrap;font-size:12px}.map-bar button,.filter-media button{font-size:12px;padding:10px}.view-foot{padding:12px 8px}.viewer button{width:38px;height:38px}.cover-strip{gap:4px;right:6px}.cover-strip button,.cover-strip a{padding:7px;gap:5px}}
+#tour-map .photo-pin{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 2px 3px #16261666);background:none;border:0}
+.photo-pin .pin-pictures{display:flex;gap:2px;position:relative;padding:3px;border-radius:8px 8px 0 0;background:#fff9ed}
+#tour-map .pin-pictures img{display:block;width:60px;height:40px;object-fit:cover;border-radius:5px 5px 0 0}
+#tour-map .pin-pictures img:not(:only-child){width:38px}
+.photo-pin .pin-pictures b{position:absolute;inset:10px auto auto 50%;transform:translateX(-50%);background:#193329d9;border-radius:50%;color:white;font-size:12px;padding:4px 7px}
+.photo-pin .pin-name{background:#123c33;border-radius:5px;color:white;font:600 11px/20px var(--sans);white-space:nowrap;padding:0 6px}
+.photo-pin:after{content:'';border:8px solid transparent;border-top-color:#123c33;border-bottom:none}
+.photo-pin:is(:focus,:hover) .pin-name{background:#96391f}
+.photo-pin:is(:focus,:hover):after{border-top-color:#96391f}
+#tour-map .leaflet-control-zoom a{font-size:20px}
+@media(max-width:590px){#tour-map{min-height:409px}.photo-pin .pin-name{font-size:10px;padding:0 4px}}
 </style>
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
@@ -462,11 +468,11 @@ body:has(#album-dialog[open]){overflow:hidden}
 <section id="tour" aria-labelledby="tour-heading">
 <span class="tag">ΦΩΤΟΓΡΑΦΙΕΣ &amp; ΒΙΝΤΕΟ</span>
 <h2 id="tour-heading">Το Σκαρπάρι στον χάρτη</h2>
-<p>Πατήστε μια πινέζα ή επιλέξτε από το λεύκωμα. Τα σημεία δείχνουν τους οικισμούς, όχι τις ακριβείς θέσεις λήψης.</p>
+<p>Πατήστε τις μικρογραφίες πάνω στον χάρτη για να δείτε το Σκαρπάρι. Οι πινέζες δείχνουν κατά προσέγγιση τις περιοχές που απεικονίζονται. Οι δύο φωτογραφίες των πέτρινων κτισμάτων μοιράζονται μία πινέζα, καθώς δεν γνωρίζουμε τις ακριβείς τους θέσεις.</p>
 <div class="tour-grid">
 <div class="map-frame">
-<div id="tour-map" aria-label="Διαδραστικός χάρτης Σκαρπαρίου και Θεοδωριάνων"></div>
-<div class="map-bar"><button type="button" id="reset-view">Και οι δύο οικισμοί</button><a href="https://www.google.com/maps/search/?api=1&amp;query=39.41608,21.26350" target="_blank" rel="noopener">Άνοιγμα στους Χάρτες</a></div>
+<div id="tour-map" aria-label="Διαδραστικός χάρτης Σκαρπαρίου"></div>
+<div class="map-bar"><button type="button" id="reset-view">Όλες οι πινέζες</button><a href="https://www.google.com/maps/search/?api=1&amp;query=39.41608,21.26350" target="_blank" rel="noopener">Άνοιγμα στους Χάρτες</a></div>
 </div>
 <div class="album">
 <div class="filter-media" aria-label="Είδος υλικού"><button data-kind="all" aria-pressed="true">Όλα</button><button data-kind="photo" aria-pressed="false">Φωτογραφίες</button><button data-kind="video" aria-pressed="false">Βίντεο</button></div>
@@ -1625,7 +1631,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 const by=id=>document.getElementById(id);
 const base='https://theodoriana.com/wp-content/uploads/2007/10/';
 const article='https://theodoriana.com/3022/';
-const places=[['Σκαρπάρι',39.41608,21.2635],['Θεοδώριανα',39.43563,21.21003]];
+const pins=[
+ {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0]},
+ {label:'Αγία Παρασκευή',point:[39.4163,21.2672],ids:[1]},
+ {label:'Πέτρινα κτίσματα',point:[39.4174,21.2624],ids:[2,3]},
+ {label:'Αχελώος',point:[39.4184,21.2662],ids:[4]}
+];
 const gallery=[
  ['Το Σκαρπάρι','skarpar-5'],['Αγία Παρασκευή','skaroar-4'],['Πέτρινη πρόσοψη','skarpar-2'],['Πέτρινο σπίτι','skarpar-3'],
  ['Αχελώος · Σκαρπάρι',null,'GJp40HXygHA','dsterg12 · Αύγουστος 2011',0],
@@ -1635,7 +1646,7 @@ const dialog=by('album-dialog'),stage=by('media-stage');
 let sequence=gallery,idx=0;
 function show(){
  const item=sequence[idx];
- by('album-count').textContent=places[item.place][0]+'　·　'+(idx+1)+' / '+sequence.length;
+ by('album-count').textContent=(item.place?'Θεοδώριανα':'Σκαρπάρι')+'　·　'+(idx+1)+' / '+sequence.length;
  by('album-title').textContent=item.title;
  const source=by('media-source');
  source.href=item.yt?'https://www.youtube.com/watch?v='+item.yt:article;
@@ -1681,29 +1692,35 @@ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>display(b.data
 display('all');
 const box=by('tour-map');
 function fallback(){
- box.innerHTML='<iframe title="Χάρτης Σκαρπαρίου" src="https://www.openstreetmap.org/export/embed.html?bbox=21.183%2C39.397%2C21.281%2C39.457&amp;layer=mapnik&amp;marker=39.41608%2C21.2635"></iframe>';
+ box.innerHTML='<iframe title="Χάρτης Σκαρπαρίου" src="https://www.openstreetmap.org/export/embed.html?bbox=21.258%2C39.412%2C21.271%2C39.422&amp;layer=mapnik&amp;marker=39.41608%2C21.2635"></iframe>';
  by('reset-view').textContent='Λεύκωμα';by('reset-view').onclick=()=>openSet(gallery)
 }
 function startMap(){
  if(!window.L){fallback();return}
  const map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
  L.control.zoom({position:'bottomleft',zoomInTitle:'Μεγέθυνση',zoomOutTitle:'Σμίκρυνση'}).addTo(map);
- const bounds=places.map(p=>p.slice(1));
- const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[76,85],paddingBottomRight:[76,50],maxZoom:14,animate:false});
+ const bounds=pins.map(p=>p.point);
+ const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[68,96],paddingBottomRight:[68,43],maxZoom:17,animate:false});
  reset();by('reset-view').onclick=reset;
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=0,errors=0;
  tiles.on('tileload',()=>ok++).on('tileerror',()=>errors++).once('load',()=>{
  if(!ok&&errors){tiles.remove();L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map)}
  }).addTo(map);
- places.forEach(([name,lat,lon],i)=>{
- const set=gallery.filter(x=>x.place===i);
- const icon=L.divIcon({className:'spot',iconSize:[122,58],iconAnchor:[61,58],html:'<div class="'+(i?'':'village-pin')+'">'+name+'<em>'+(i?'Βίντεο':'Φωτογραφίες · Βίντεο')+'</em></div>'});
- const m=L.marker([lat,lon],{icon,title:name,keyboard:true}).addTo(map);
- m.getElement().setAttribute('aria-label',name+' · άνοιγμα λευκώματος');
+ pins.forEach(({label,point,ids})=>{
+ const set=ids.map(i=>gallery[i]);
+ const icon=L.divIcon({className:'photo-pin',iconSize:[100,74],iconAnchor:[50,74],
+ html:'<span class="pin-pictures">'+set.map(x=>'<img alt="" src="'+x.thumb+'">').join('')+(set[0].yt?'<b>▶</b>':'')+'</span><span class="pin-name">'+label+'</span>'});
+ const m=L.marker(point,{icon,title:label+' · ενδεικτική περιοχή',keyboard:true}).addTo(map);
+ m.getElement().setAttribute('aria-label',label+' · '+(set[0].yt?'βίντεο':set.length===1?'φωτογραφία':'δύο φωτογραφίες'));
  m.on('click',()=>openSet(set))
  });
- new ResizeObserver(()=>{if(box.clientWidth){map.invalidateSize({pan:false});reset()}}).observe(box)
+ let lastWidth=box.clientWidth;
+ new ResizeObserver(()=>{
+ if(!box.clientWidth)return;
+ map.invalidateSize({pan:false});
+ if(Math.abs(box.clientWidth-lastWidth)>70){lastWidth=box.clientWidth;reset()}
+ }).observe(box)
 }
 const lib=document.createElement('script');lib.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
 lib.onload=startMap;lib.onerror=fallback;document.head.append(lib);
