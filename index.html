@@ -351,6 +351,62 @@ footer{border-top-color:#a67d4d!important}
 
 <meta name="theme-color" content="#123c33">
 <link rel="icon" href="assets/skarpari-logo.jpg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+.vista .engraving{left:39%;background:#264637}
+.vista .engraving:after{background:linear-gradient(to right,#f8eed8 0%,rgba(248,238,216,.7) 7%,transparent 31%),linear-gradient(to top,#071f246b,transparent 26%)}
+#cover{position:absolute;width:100%;height:100%;object-fit:cover;object-position:55% 50%;inset:0}
+.vista .intro{margin-left:5%;width:41%}
+#front-title{font-size:clamp(72px,7.3vw,135px)}
+.vista .lede{max-width:min(27em,33vw)}
+.cover-strip{position:absolute;right:4%;bottom:26px;display:flex;align-items:center;gap:8px;color:#fff;z-index:2}
+.cover-strip button,.cover-strip a{background:#102b27e6;font:600 13px/1.5 var(--sans);min-height:44px;padding:12px 15px;border-radius:6px;display:flex;align-items:center;gap:9px}
+.cover-strip svg{width:18px;height:18px}
+.cover-strip button:hover,.cover-strip a:hover{background:#953e28}
+#tour{position:relative;isolation:isolate}
+.tour-grid{display:grid;grid-template-columns:1.32fr 1fr;gap:24px;margin-top:24px}
+.map-frame,.album{background:#fffcf4;border:1px solid var(--hair);border-radius:10px;overflow:hidden}
+.map-frame{display:flex;flex-direction:column}
+#tour-map{min-height:385px;flex:1;background:#e3e7d8;z-index:0;font:14px var(--sans)}
+#tour-map iframe{width:100%;height:100%;position:absolute;inset:0;border:0}
+.map-bar,.filter-media,.view-head,.view-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.map-bar{padding:10px 14px;font:600 13px var(--sans)}
+.map-bar button{font-size:13px;padding:10px 12px}
+.album{padding:16px}
+.filter-media{justify-content:flex-start;gap:6px;margin-bottom:14px}
+.filter-media button{background:#ecebdc;color:var(--fir);font-size:14px;padding:9px 13px}
+.filter-media button:is([aria-pressed=true],:hover){background:var(--fir);color:white}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#choices button{position:relative;padding:0;min-height:118px;overflow:hidden;background:#1f463a;display:flex;align-items:end;text-align:left;isolation:isolate}
+#choices img,#choices button:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
+#choices button:before{content:'';background:linear-gradient(transparent 20%,#08241ecc);z-index:-1}
+#choices button:hover img{transform:scale(1.055)}
+#choices span{padding:9px 11px;font-size:14px;text-shadow:0 1px 5px #000}
+#choices b{position:absolute;top:7px;left:8px;background:#142f29db;font:bold 11px/1.6 var(--sans);padding:3px 7px;border-radius:4px}
+.memory .byline{font-size:13px;max-width:none;color:#506054}
+#tour-map a{color:#174a47;text-decoration:none}
+#tour-map .leaflet-control-attribution{font-size:10px}
+#tour-map .spot{background:none;border:none}
+.spot div{position:relative;text-align:center;padding:8px 0;background:#133e34;color:white;font:600 13px/1.5 var(--sans);border:2px solid #fff;border-radius:6px;box-shadow:0 3px 9px #102f2955}
+.spot div:after{content:'';position:absolute;bottom:-9px;left:calc(50% - 8px);border:8px solid transparent;border-top-color:inherit;border-bottom:0}
+.spot .selected,.spot div:hover{background:#973d26}
+.spot em{font:500 11px var(--sans);display:block}
+#album-dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;width:min(890px,94vw);max-height:93dvh;overflow:auto;background:#112f29;color:#fff;border-radius:10px}
+#album-dialog::backdrop{background:#031510dd}
+body:has(#album-dialog[open]){overflow:hidden}
+.view-head,.view-foot{padding:10px 16px}
+.view-head{font:600 14px var(--sans);color:#f0d7a8}
+.view-foot{padding-block:20px;text-align:center}
+.viewer button{border:1px solid #fff6;background:transparent;color:white;font:24px/1 var(--sans);width:44px;height:44px;padding:0;flex-shrink:0}
+#album-title{margin:0 0 5px;color:#fff;font-size:clamp(17px,2vw,24px)}
+.viewer #media-source{color:#ecd7a8;font:13px var(--sans)}
+#media-stage{display:grid;place-items:center;background:#061a17;min-height:150px}
+#media-stage img{width:100%;height:min(58dvh,68vw);object-fit:contain}
+#media-stage iframe{border:0;width:100%;aspect-ratio:16/9;max-height:60dvh}
+@media(min-width:881px) and (max-width:1139px){.vista .intro{margin-left:4%;width:45%}.vista .engraving{left:42%}.vista .lede{max-width:37vw}.front-actions{gap:12px;font-size:13px}.front-actions a{padding:12px}}
+@media(max-width:980px){.tour-grid{grid-template-columns:1fr}#tour-map{min-height:335px}#choices{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:880px){.vista .engraving{left:auto;margin-top:24px;aspect-ratio:1.6}.vista .engraving:after{background:linear-gradient(to top,#08251e88,transparent 30%)}.vista .intro{margin:auto;width:94%}#front-title{font-size:clamp(53px,13vw,96px)}.vista .lede{max-width:min(95%,38em)}.cover-strip{bottom:12px;right:12px}.cover-strip a,.cover-strip button{font-size:11px;padding:8px 10px;min-height:38px}}
+@media(max-width:590px){#choices{grid-template-columns:1fr 1fr}.album{padding:10px}.map-bar{flex-wrap:wrap;font-size:12px}.map-bar button,.filter-media button{font-size:12px;padding:10px}.view-foot{padding:12px 8px}.viewer button{width:38px;height:38px}.cover-strip{gap:4px;right:6px}.cover-strip button,.cover-strip a{padding:7px;gap:5px}}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
 
@@ -364,7 +420,7 @@ footer{border-top-color:#a67d4d!important}
 <button data-page="home" class="page-nav-btn active" onclick="switchPage('home')">Αρχική</button>
 <details id="explore"><summary>Το χωριό <i data-lucide="chevron-down"></i></summary>
 <div>
-<a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#archive">Ψηφιακό αρχείο</a><a href="#ideas">Προτάσεις</a><a href="#sources">Πηγές</a>
+<a href="#tour">Χάρτης &amp; πολυμέσα</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#archive">Ψηφιακό αρχείο</a><a href="#ideas">Προτάσεις</a><a href="#sources">Πηγές</a>
 </div></details>
 <button data-page="announcements" class="page-nav-btn" onclick="switchPage('announcements')">Ανακοινώσεις</button>
 <button data-page="board" class="page-nav-btn" onclick="switchPage('board')">Διοίκηση</button>
@@ -380,121 +436,18 @@ footer{border-top-color:#a67d4d!important}
 <main id="page-home" class="page-section flex-1">
 <section class="vista" aria-labelledby="front-title">
 <div class="engraving">
-<svg role="img" aria-label="Εικονογράφηση εμπνευσμένη από τα Τζουμέρκα, την Αγία Παρασκευή και τον Αχελώο" id="landscape" viewBox="0 0 1100 680" preserveAspectRatio="xMaxYMax slice"></svg>
+<img fetchpriority="high" id="cover" src="https://theodoriana.com/wp-content/uploads/2007/10/skarpar-5.jpg" alt="Το Σκαρπάρι στην πλαγιά πάνω από τον Αχελώο, φωτογραφία του Δημήτρη Στεργιούλη">
 </div>
+<div class="cover-strip"><a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">© Δ. Στεργιούλης · 2007</a><button id="photo-open"><i data-lucide="images"></i>Φωτογραφίες</button><button id="video-open"><i data-lucide="play"></i>Βίντεο</button></div>
 <div class="intro">
 <div class="county"><span></span>ΚΕΝΤΡΙΚΑ ΤΖΟΥΜΕΡΚΑ　·　ΗΠΕΙΡΟΣ</div>
 <h1 id="front-title">Σκαρπάρι</h1>
 <p class="subtitle">Στις όχθες του Αχελώου</p>
 <div class="rule" aria-hidden="true"><b></b></div>
 <p class="lede">Εκεί που ο Γκούρας σμίγει με τον Άσπρο, οι άνθρωποι του Σκαρπαρίου μοιράζονται τις ιστορίες τους και κρατούν ζωντανή τη μνήμη του χωριού.</p>
-<div class="front-actions"><a href="#village">Γνωρίστε το χωριό <i data-lucide="arrow-down"></i></a><button onclick="switchPage('events2027')"><i data-lucide="calendar-days"></i> Δράσεις 2027</button></div>
+<div class="front-actions"><a href="#tour">Χάρτης &amp; εικόνες <i data-lucide="map-pin"></i></a><button onclick="switchPage('events2027')"><i data-lucide="calendar-days"></i> Δράσεις 2027</button></div>
 </div>
 </section>
-<script>
-function riverPrint(){
-let seed=433,art='';
-const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),f=Math.round;
-const path=(d,c,o=1)=>art+='<path d="'+d+'" fill="'+c+'" opacity="'+o+'"/>',line=(d,c,w=1,o=1)=>art+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',circle=(x,y,r,c)=>art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
-const cream='#f7edda',ink='#143a35',light='#ffeabd',rust='#a7472b';
-art+='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8efd9"/><stop offset=".55" stop-color="#f5d69f"/><stop offset="1" stop-color="#e6c591"/></linearGradient><pattern id="cut" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L5 0" stroke="#f8eccb" stroke-width="1"/></pattern></defs>';
-path('M0 0H1100V680H0Z','url(#sky)');
-circle(694,163,91,'#ce6944');
-for(let i=0;i<38;i++){let x=f(rand()*900),y=f(40+rand()*172),w=f(rand()*260);path('M'+x+' '+y+'q'+w/3+' -4 '+w+' -1l-40 2z',cream,.68)}
-for(let [x,y,s] of [[443,148,1],[477,118,.72],[506,132,.5],[569,86,.65]])art+='<path transform="translate('+x+' '+y+') scale('+s+')" d="M-17 -5Q-4 -5 0 0Q5 -10 18 -10Q6 -7 1 4Q-4 -2 -17 -5" fill="'+ink+'"/>';
-function ridge(points,amplitude){
- let result=[points[0]];
- function mid(a,b,k){if(b[0]-a[0]<4){result.push(b);return}let c=[f((a[0]+b[0])/2),f((a[1]+b[1])/2+(rand()-.5)*k)];mid(a,c,k*.59);mid(c,b,k*.59)}
- points.slice(1).forEach((b,i)=>mid(points[i],b,amplitude));return result
-}
-const polygon=pts=>'M'+pts.map(a=>a.join(' ')).join('L');
-function mountains(points,c,shadow,hi){
- let edge=ridge(points,27),outline=polygon(edge)+'V680H0Z';path(outline,c);
- let hatch='';
- for(let i=0;i<edge.length-4;i+=4){
- let [x,y]=edge[i], [u,v]=edge[i+4],l=f(22+rand()*120),dx=f(l*(.35+rand()*.45));
- let d=polygon(edge.slice(i,i+5))+'l'+(-dx)+' '+l+' 9 -34Z';
- path(d,y<v?shadow:hi,.4+rand()*.43);
- for(let j=0;j<4;j++){let [a,b]=edge[i+j];hatch+='M'+a+' '+(b+5)+'l-'+f(dx*.55)+' '+f(l*.55)}
- }line(hatch,light,.8,.42)
-}
-mountains([[0,230],[283,236],[393,171],[487,226],[580,159],[625,211],[651,199],[703,250],[821,125],[860,151],[892,130],[950,191],[1100,115]],'#c5b194','#a18e78','#f7ddb0');
-mountains([[0,350],[255,294],[338,264],[394,291],[530,214],[575,257],[648,295],[747,238],[796,209],[834,228],[979,100],[1013,129],[1055,115],[1100,175]],'#81938a','#456866','#c6bd98');
-function fir(x,y,h,c){
- let d='M'+x+' '+(y-h);
- for(let side of [-1,1]){
- let a=[];for(let i=1;i<=9;i++){let w=f((.07+i*.016)*h*(.72+rand()*.48))*side;a.push([x+f(.32*w),f(y-h+i*h*.087)],[x+w,f(y-h+i*h*.095+h*.075)])}
- if(side===1)a.reverse();else a.push([x,y-f(h*.17)]);
- d+='L'+a.map(pair=>pair.join(' ')).join('L')
- }path(d+'ZM'+x+' '+(y-h)+'l'+f(h*.025)+' '+h+'h-'+f(h*.05)+'Z',c)
-}
-function hill(pts,c,h,accent){
- let edge=ridge(pts,14);path(polygon(edge)+'V680H0Z',c);
- edge.forEach(([x,y],i)=>{if(i%2===0)fir(x,y+5,f(h*(.32+rand()*.8)),c)});
- let d='';
- for(let i=0;i<240;i++){let [x,y]=edge[Math.floor(rand()*edge.length)];d+='M'+x+' '+f(y+rand()*100)+'l'+(x<560?'-':'')+f(6+rand()*23)+' 14'}line(d,accent,1.3,.28)
-}
-hill([[0,272],[270,234],[368,298],[499,345],[561,373],[690,314],[774,310],[885,248],[1100,179]],'#507770',26,'#d7c697');
-hill([[0,370],[238,293],[340,335],[501,407],[575,404],[689,352],[770,369],[959,275],[1100,254]],'#315d53',34,'#afbb8a');
-hill([[0,453],[221,369],[338,378],[462,422],[584,446],[720,396],[850,385],[1100,326]],'#849263',18,'#f8cb80');
-function home(x,y,s){
- art+='<g transform="translate('+x+' '+y+') scale('+s+')">';
- path('M0 0V-26L17 -44L34 -26V0Z',cream);path('M34 0H77V-26H34Z','#c6ab7f');path('M-5 -24L16 -47H62L84 -24H32L16 -42L1 -24Z',rust);
- path('M10 0v-17h9V0M41 -19h8v11h-8M62 -19h8v11h-8',ink);art+='</g>'
-}
-for(let a of [[298,378,.54],[346,397,.66],[394,401,.47],[440,424,.56],[497,432,.39],[549,445,.28],[627,424,.44],[673,412,.61],[727,404,.55],[774,392,.4],[874,374,.48]])home(...a);
-hill([[0,355],[212,394],[320,405],[439,451],[557,462],[607,450],[749,419],[1100,373]],'#284f43',23,'#d2b37c');
-path('M0 468L520 459Q680 430 812 444L1100 475V680H0Z','#d4b97d');
-const water='M573 447C740 442 717 458 552 484S771 497 777 564S562 600 469 680H60C234 562 776 581 618 537S354 504 517 472Q720 444 573 447Z';
-path(water,'#377579');art+='<clipPath id="flow"><path d="'+water+'"/></clipPath><g clip-path="url(#flow)">';
-for(let i=0;i<330;i++){
- let x=f(rand()*750+40),y=f(446+rand()*240),w=f(6+rand()*100);
- path('M'+x+' '+y+'q'+w/2+' -4 '+w+' 0z',[cream,'#87b6a6','#194d52'][i%3],rand()*.7+.25)}
-art+='</g>';line(water,light,4);
-path('M0 423Q434 423 561 454C223 520 520 517 605 548Q241 574 121 680H0Z','#6d8358');
-hill([[0,413],[157,404],[301,451],[390,512],[546,548],[426,561],[201,602],[1100,670]].slice(0,5).concat([[560,682]]),'#345a45',38,'#d2ae66');
-path('M42 680Q175 589 297 569L559 549L558 680Z','#d4b97d');
-path('M573 447C740 442 717 458 552 484S771 497 777 564S562 600 469 680H60C234 562 776 581 618 537S354 504 517 472Q720 444 573 447Z','#428283',.32);
-art+='<g clip-path="url(#flow)">';path('M0 549H790V680H0Z','#317377');for(let i=0;i<230;i++){let x=f(rand()*750+40),y=f(549+rand()*136);line('M'+x+' '+y+'q35 -4 '+f(10+rand()*80)+' 0',i%3?cream:'#1d5658',1+rand()*2,.65)}art+='</g>';
-path('M1100 353L950 375L829 407L714 454L591 484Q781 488 844 563L649 637L549 680H1100Z','#8a884c');
-path('M1100 434L954 448L809 478L700 480L865 532L944 535Z','#d6ae6e');
-for(let i=0;i<52;i++){let x=f(922+rand()*194);fir(x,f(475-rand()*45),f(55+rand()*159),i%2?'#153e37':'#254e3d')}
-for(let x of [759,772,793,945]){let y=460,h=f(70+rand()*59);path('M'+x+' '+y+'q-18 -26 0 -'+h+'q18 82 0 '+h,ink)}
-// Chapel and open belfry
-art+='<g transform="translate(799 474)">';
-path('M0 0V-91L45 -137L89 -91V0Z','#f4e3ba');path('M89 0H195V-91H89Z','#bfa37a');
-path('M-9 -87L44 -145H155L205 -87H87L44 -134L1 -87Z','#893e2d');
-path('M49 -141H154L195 -95H91Z','#b95733');
-for(let x=50;x<155;x+=6)line('M'+x+' -140l40 44','#632e22',1,.62);
-let brick='';for(let i=0;i<140;i++){let x=f(rand()*182),y=f(-rand()*83);brick+='M'+x+' '+y+'h'+f(rand()*12)}
-line(brick,'#77452c',1,.46);path('M30 0V-43a14 14 0 0 1 28 0V0Z M109 -25V-59a7 7 0 0 1 14 0V-25Z M152 -25V-59a7 7 0 0 1 14 0V-25Z',ink);
-circle(44,-90,10,'#96603e');circle(44,-90,6,ink);
-path('M28 -122V-168Q44 -195 60 -168V-122Z','#f6e5bc');path('M60 -122H72V-169H60Z','#ad906a');path('M36 -136V-161a8 8 0 0 1 16 0V-136Z',ink);path('M37 -143L42 -154H46L51 -143Z','#e7ba6a');
-path('M22 -167L44 -190H59L77 -167H61L44 -182L29 -167Z','#92452e');line('M44 -188V-211M36 -203H52',ink,3);
-path('M-8 0H202L207 7H-12Z','#6a5538');art+='</g>';
-path('M828 477L861 477Q720 506 943 523L879 541Q692 500 828 477',cream);
-for(let i=0;i<80;i++){let x=f(615+rand()*507),y=f(695-(x-615)*.36+rand()*40);fir(x,y,f(50+rand()*102),i%4?'#153f36':'#31543a')}
-path('M540 680Q699 571 842 574L1100 522V680Z','#12382f');
-for(let i=0;i<230;i++){let x=f(650+rand()*450),y=f(638-(x-650)*.24+rand()*133);line('M'+x+' '+y+'l14 -9','#c9ad6a',1.5,.4)}
-for(let i=0;i<30;i++){let x=f(60+rand()*253);fir(x,f(621+rand()*100),f(70+rand()*115),ink)}
-for(let [x,y,h] of [[1023,564,262],[1081,600,370],[331,643,131],[287,667,189]])fir(x,y,h,'#10342d');
-function rock(x,y,s){
- art+='<g transform="translate('+x+' '+y+') scale('+s+')">';
- path('M-16 0L-10 -9L-4 -12L7 -10L17 -2L8 2Z','#635f4b');path('M-16 0L-10 -9L-4 -12L7 -10L-2 -7L-6 0Z','#e7c892');line('M-21 1Q-9 5 19 1',cream,1.8);art+='</g>'
-}
-for(let [x,y,a] of [[450,621,1.5],[479,622,.75],[523,589,.6],[571,545,.6],[591,549,.4],[633,551,.7],[614,517,.34],[683,523,.46],[534,485,.36],[573,495,.3],[355,653,1.4],[385,660,.6],[711,548,.7],[470,505,.5]])rock(x,y,a)
-for(let i=0;i<130;i++){
- let x=f(322+rand()*224),y=f(581-(x-322)*.116+rand()*6);rock(x,y,.22+rand()*.45)
-}
-for(let i=0;i<85;i++){
- let x=f(645+rand()*122),y=f(507+(x-645)*.28+rand()*10);rock(x,y,.16+rand()*.36)
-}
-for(let i=0;i<4;i++){let x=694+i*31;fir(x,476+i*3,40+f(rand()*27),'#305342')}
-for(let i=0;i<270;i++){let x=f(rand()*450+652),y=f(654-(x-652)*.25+rand()*135);line('M'+x+' '+y+'q-3 -8 3 -14m-3 14l-6 -9m6 9l8 -8',i%3?'#8f995c':'#dcb763',1.2,.7)}
-return art
-}
-document.getElementById('landscape').innerHTML=riverPrint();
-</script>
 <div class="loom" aria-hidden="true"></div>
 <div class="memory" id="memory">
 <nav aria-label="Αρχείο χωριού">
@@ -505,6 +458,33 @@ document.getElementById('landscape').innerHTML=riverPrint();
 <a href="#ideas"><i data-lucide="sprout"></i>Προτάσεις</a>
 <a href="#sources"><i data-lucide="library-big"></i>Πηγές</a>
 </nav>
+<section id="tour" aria-labelledby="tour-heading">
+<span class="tag">ΦΩΤΟΓΡΑΦΙΕΣ &amp; ΒΙΝΤΕΟ</span>
+<h2 id="tour-heading">Το Σκαρπάρι στον χάρτη</h2>
+<p>Πατήστε μια πινέζα ή επιλέξτε από το λεύκωμα. Τα σημεία δείχνουν τους οικισμούς, όχι τις ακριβείς θέσεις λήψης.</p>
+<div class="tour-grid">
+<div class="map-frame">
+<div id="tour-map" aria-label="Διαδραστικός χάρτης Σκαρπαρίου και Θεοδωριάνων"></div>
+<div class="map-bar"><button type="button" id="reset-view">Και οι δύο οικισμοί</button><a href="https://www.google.com/maps/search/?api=1&amp;query=39.41608,21.26350" target="_blank" rel="noopener">Άνοιγμα στους Χάρτες</a></div>
+</div>
+<div class="album">
+<div class="filter-media" aria-label="Είδος υλικού"><button data-kind="all" aria-pressed="true">Όλα</button><button data-kind="photo" aria-pressed="false">Φωτογραφίες</button><button data-kind="video" aria-pressed="false">Βίντεο</button></div>
+<div id="choices"></div>
+</div>
+</div>
+<p class="byline">Φωτογραφικό αφιέρωμα του Δημήτρη Στεργιούλη, 2007 · <a target="_blank" rel="noopener" href="https://theodoriana.com/3022/">Οι Ορεινοί</a>. Βίντεο από τα κανάλια dsterg12 και Ελληνικός Ήλιος στο YouTube.</p>
+</section>
+<dialog id="album-dialog" aria-labelledby="album-title">
+<div class="viewer">
+<div class="view-head"><span id="album-count"></span><button aria-label="Κλείσιμο" id="dismiss" type="button">×</button></div>
+<div id="media-stage"></div>
+<div class="view-foot">
+<button id="back-item" aria-label="Προηγούμενο" type="button">←</button>
+<div aria-live="polite"><h3 id="album-title"></h3><a id="media-source" target="_blank" rel="noopener"></a></div>
+<button id="next-item" aria-label="Επόμενο" type="button">→</button>
+</div>
+</div>
+</dialog>
 <section id="village"><span class="tag">01　/　ΣΚΑΡΠΑΡΙ ΑΡΤΑΣ</span><h2>Το χωριό μας</h2><div class="pair"><div><p>Στη δεξιά όχθη του Αχελώου, λίγο πιο πέρα από τα Θεοδώριανα, τα σπίτια του Σκαρπαρίου κοιτάζουν προς το ποτάμι. Οι παλιότεροι το λένε Άσπρο. Χαμηλά, κοντά στο νερό, η αυλή της Αγίας Παρασκευής είναι ο τόπος όπου ξαναβρισκόμαστε στο πανηγύρι. <sup><a href="#p6">[6]</a></sup><sup><a href="#p12">[12]</a></sup><sup><a href="#p27">[27]</a></sup></p><p>Τα Θεοδώριανα βρίσκονται δυτικά, περίπου τέσσερα χιλιόμετρα σε ευθεία γραμμή. Από την Άρτα ο δρόμος περνά από το Βουργαρέλι, το Αθαμάνιο και τα Κάψαλα. <sup><a href="#p25">[25]</a></sup><sup><a href="#p27">[27]</a></sup></p>
 <a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=39.41608,21.26350" target="_blank" rel="noopener">Χάρτης οικισμού <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></div>
 <article><h3>Μόνιμοι κάτοικοι</h3><div class="numbers"><div>2001<strong>18</strong><sup><a href="#p4">[4]</a></sup></div><div>2011<strong>10</strong><sup><a href="#p3">[3]</a></sup></div><div>2021<strong>16</strong><sup><a href="#p2">[2]</a></sup></div></div>Στις απογραφές το χωριό μας καταγράφεται ως «Σκαρπάριον», στην Κοινότητα Θεοδωριάνων του Δήμου Κεντρικών Τζουμέρκων. <sup><a href="#p1">[1]</a></sup><sup><a href="#p2">[2]</a></sup></article></div><details><summary>Τα χειμαδιά και το βοϊδολίβαδο</summary><p>Για αρκετές οικογένειες από τα Θεοδώριανα ο χρόνος μοιραζόταν ανάμεσα στο βουνό και το ποτάμι. Όταν βάραινε ο χειμώνας, κατέβαζαν τα μεγάλα ζώα χαμηλότερα, στο πιο ήπιο κλίμα του Σκαρπαρίου. Από εκείνη την εποχή έμεινε στη μνήμη των κατοίκων μια λέξη που λέει πολλά για τη χρήση του τόπου, το «βοϊδολίβαδο». <sup><a href="#p6">[6]</a></sup><sup><a href="#p7">[7]</a></sup></p></details><details><summary>Πηγές και πέστροφες</summary><p>Ο Βαγγέλης Μπουργάνης, μιλώντας στο αρχείο Istorima, θυμάται πού έβρισκαν πέστροφες όταν ήταν παιδιά. Στο Σκαρπάρι κατέβαιναν εκεί όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Στην αφήγησή του χωρούν και τα χέλια που ζούσαν ανάμεσα στα χαλίκια του ποταμού. <sup><a href="#p13">[13]</a></sup></p></details><details><summary>Η Λισιά και τα παλιά περάσματα</summary><p>Στις 15 Σεπτεμβρίου 1976 η εφημερίδα «Τα Θεοδώριανα» έβαλε στην πρώτη της σελίδα μια φωτογραφία από το Σκαρπάρι. Πάνω από τον Γκούρα διακρίνεται μια ξύλινη πεζογέφυρα. Η λεζάντα τη λέει «Λισιά». Όταν φούσκωναν τα νερά και το πέρασμα προς τα Θεοδώριανα δυσκόλευε, οι κάτοικοι είχαν άλλο δρόμο. Από τη Σκάλα του Κουρλίγκα πήγαιναν προς τα Κάψαλα και το Αθαμάνιο. <sup><a href="#p8">[8]</a></sup><sup><a href="#p6">[6]</a></sup></p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το μικρό πανηγύρι στην αυλή της Αγίας Παρασκευής είναι από τις εικόνες που κατέγραψε ο Δημήτρης Στεργιούλης το 2007. Λίγο παραπέρα, κοντά στο σμίξιμο των δύο ποταμών, περιγράφει το καφενείο κάτω από τα πλατάνια. Για τους ταξιδιώτες του δρόμου Άρτας–Τρικάλων η στάση εκεί συνδέθηκε με τη φρέσκια πέστροφα. <sup><a href="#p6">[6]</a></sup><sup><a href="#p18">[18]</a></sup><sup><a href="#p19">[19]</a></sup></p></details><details><summary>Τοπωνύμια και μονοπάτια</summary><p>Τα Καραχαλέικα είναι μια μικρή ομάδα σπιτιών στην απόληξη του φαραγγιού της Αγίας Τριάδας. Η παλιά διαδρομή από το Σκαρπάρι προς τον Ξέρακα και τα Θεοδώριανα πέρασε και στις καταγραφές της Terra Pindus. Οι αναφορές σε προσήμανση αφορούν την εποχή της καταγραφής. Ελέγξτε την κατάσταση της διαδρομής πριν ξεκινήσετε. <sup><a href="#p6">[6]</a></sup><sup><a href="#p15">[15]</a></sup><sup><a href="#p16">[16]</a></sup></p><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=54&amp;l=el" target="_blank" rel="noopener">Φωτογραφίες της διαδρομής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Αρχές 16ου αιώνα · Πιθανή αναφορά</b><p>Η Αναστασία Γ. Καρρά προτείνει την ταύτιση του μεζρά İskrapar με το Σκαρπάρι. Η ερμηνεία αυτή αφήνει ανοιχτό το πότε άρχισε η μόνιμη κατοίκηση.<sup><a href="#p11">[11]</a></sup></p></div><div><b>Γύρω στο 1865 · Προφορική παράδοση</b><p>Στην τοπική διήγηση που κατέγραψε ο Δημήτρης Στεργιούλης ο Γιώργος Μακρής συνδέεται με το τοπωνύμιο «ο βρος του Μακρή». Ο ίδιος συγγραφέας μεταφέρει και την ονομασία «Κλεφτοχώρι».<sup><a href="#p6">[6]</a></sup></p></div><div><b>1940 · Διοικητική αναγνώριση</b><p>Η ΕΕΤΑΑ καταγράφει την αναγνώριση του Σκαρπαρίου και την προσάρτησή του στην Κοινότητα Θεοδωριάνων. Η ημερομηνία αφορά τη διοικητική καταγραφή. Η Κοινότητα Θεοδωριάνων είχε ήδη συσταθεί το 1912. <sup><a href="#p1">[1]</a></sup></p></div><div><b>1965–1986 · Τηλέφωνο, δρόμος και ρεύμα</b><p>Ο Στεργιούλης χρονολογεί το πρώτο χειροκίνητο τηλέφωνο στο 1965, την οδική σύνδεση με τα Θεοδώριανα στο 1985 και την ηλεκτροδότηση στο 1986. Η φωτογραφία του 1976 και η ανάμνηση για το τηλέφωνο στο μαγαζί φωτίζουν την περίοδο. Για τις ακριβείς ημερομηνίες η βασική πηγή παραμένει το αφιέρωμα. Η διάνοιξη του άξονα Άρτας–Τρικάλων έγινε σε στάδια. <sup><a href="#p6">[6]</a></sup><sup><a href="#p8">[8]</a></sup><sup><a href="#p9">[9]</a></sup><sup><a href="#p10">[10]</a></sup></p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Η «Ορεινή» διηγείται πώς μια ανώνυμη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα το φθινόπωρο. Την άνοιξη εμφανίστηκαν φύλλα και λουλούδια.<sup><a href="#p10">[10]</a></sup></p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.<sup><a href="#p1">[1]</a></sup></p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
@@ -914,7 +894,7 @@ document.getElementById('landscape').innerHTML=riverPrint();
                         </h3>
                     </div>
                     <p class="text-sm text-cream/80 leading-relaxed">
-                        Σκαρπάρι Θεοδωριάνων, Δήμος Κεντρικών Τζουμέρκων, Άρτα.<br><br>Η εικονογράφηση της αρχικής σελίδας είναι ελεύθερη απόδοση του τοπίου.
+                        Σκαρπάρι Θεοδωριάνων, Δήμος Κεντρικών Τζουμέρκων, Άρτα.<br><br>Φωτογραφία εξωφύλλου © Δημήτρης Στεργιούλης, 2007 · <a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">Οι Ορεινοί</a>.
                     </p>
                 </div>
 
@@ -1639,5 +1619,92 @@ window.addEventListener('load',jump);
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)jump()}));
 })();
 </script>
-</body></html>
+<script>
+(()=>{
+const by=id=>document.getElementById(id);
+const base='https://theodoriana.com/wp-content/uploads/2007/10/';
+const article='https://theodoriana.com/3022/';
+const places=[['Σκαρπάρι',39.41608,21.2635],['Θεοδώριανα',39.43563,21.21003]];
+const gallery=[
+ ['Το Σκαρπάρι','skarpar-5'],['Αγία Παρασκευή','skaroar-4'],['Στην όχθη','skarpar-2'],['Η κοιλάδα','skarpar-3'],
+ ['Αχελώος · Σκαρπάρι',null,'GJp40HXygHA','dsterg12 · Αύγουστος 2011',0],
+ ['Θεοδώριανα Άρτας',null,'ytLqmWCvg7M','Ελληνικός Ήλιος · 2018',1]
+].map(([title,file,yt,credit,place=0],id)=>({title,yt,credit,place,id,kind:yt?'video':'photo',thumb:yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':base+file+'-300x225.jpg',full:file?base+file+'.jpg':''}));
+const dialog=by('album-dialog'),stage=by('media-stage');
+let sequence=gallery,idx=0;
+function show(){
+ const item=sequence[idx];
+ by('album-count').textContent=places[item.place][0]+'　·　'+(idx+1)+' / '+sequence.length;
+ by('album-title').textContent=item.title;
+ const source=by('media-source');
+ source.href=item.yt?'https://www.youtube.com/watch?v='+item.yt:article;
+ source.textContent=item.yt?item.credit+' · Άνοιγμα στο YouTube':'Δημήτρης Στεργιούλης · Οι Ορεινοί, 2007';
+ stage.replaceChildren();
+ if(item.yt){
+ const frame=document.createElement('iframe');
+ frame.title=item.title;frame.allowFullscreen=true;frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.src='https://www.youtube-nocookie.com/embed/'+item.yt+'?rel=0&playsinline=1';
+ stage.append(frame)
+ }else{
+ const pic=new Image();pic.alt=item.title;
+ pic.onerror=()=>{if(pic.src!==item.thumb)pic.src=item.thumb;else stage.replaceChildren('Ανοίξτε τη φωτογραφία στην πηγή παρακάτω.')};
+ pic.src=item.full;stage.append(pic)
+ }
+ by('next-item').disabled=by('back-item').disabled=sequence.length===1;
+}
+function openSet(set,i=0){sequence=set;idx=i;show();dialog.showModal()}
+function move(delta){idx=(idx+delta+sequence.length)%sequence.length;show()}
+by('dismiss').onclick=()=>dialog.close();
+by('next-item').onclick=()=>move(1);by('back-item').onclick=()=>move(-1);
+dialog.onclose=()=>stage.replaceChildren();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)};
+const cover=by('cover');
+cover.onerror=()=>{if(cover.src!==gallery[0].thumb)cover.src=gallery[0].thumb;else cover.hidden=true};
+if(cover.complete&&!cover.naturalWidth)cover.onerror();
+by('photo-open').onclick=()=>openSet(gallery.slice(0,4));
+by('video-open').onclick=()=>openSet(gallery.slice(4));
+function display(kind){
+ const set=gallery.filter(x=>kind==='all'||x.kind===kind);
+ by('choices').replaceChildren();
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));
+ set.forEach((item,i)=>{
+ const b=document.createElement('button'),img=new Image(),label=document.createElement('span'),badge=document.createElement('b');
+ b.type='button';img.alt='';img.loading='lazy';img.src=item.thumb;img.onerror=()=>img.hidden=true;
+ badge.textContent=item.yt?'▶ Βίντεο':'Φωτογραφία';label.textContent=item.title;
+ b.append(img,badge,label);b.onclick=()=>openSet(set,i);by('choices').append(b)
+ })
+}
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>display(b.dataset.kind));
+display('all');
+const box=by('tour-map');
+function fallback(){
+ box.innerHTML='<iframe title="Χάρτης Σκαρπαρίου" src="https://www.openstreetmap.org/export/embed.html?bbox=21.183%2C39.397%2C21.281%2C39.457&amp;layer=mapnik&amp;marker=39.41608%2C21.2635"></iframe>';
+ by('reset-view').textContent='Λεύκωμα';by('reset-view').onclick=()=>openSet(gallery)
+}
+function startMap(){
+ if(!window.L){fallback();return}
+ const map=L.map(box,{scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
+ const bounds=places.map(p=>p.slice(1));
+ const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[76,85],paddingBottomRight:[76,50],maxZoom:14,animate:false});
+ reset();by('reset-view').onclick=reset;
+ const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+ let ok=0,errors=0;
+ tiles.on('tileload',()=>ok++).on('tileerror',()=>errors++).once('load',()=>{
+ if(!ok&&errors){tiles.remove();L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map)}
+ }).addTo(map);
+ places.forEach(([name,lat,lon],i)=>{
+ const set=gallery.filter(x=>x.place===i);
+ const icon=L.divIcon({className:'spot',iconSize:[122,58],iconAnchor:[61,58],html:'<div class="'+(i?'':'selected')+'">'+name+'<em>'+(i?'Βίντεο':'Φωτογραφίες · Βίντεο')+'</em></div>'});
+ const m=L.marker([lat,lon],{icon,title:name,keyboard:true}).addTo(map);
+ m.getElement().setAttribute('aria-label',name+' · άνοιγμα λευκώματος');
+ m.on('click',()=>openSet(set))
+ });
+ new ResizeObserver(()=>{if(box.clientWidth){map.invalidateSize({pan:false});reset()}}).observe(box)
+}
+const lib=document.createElement('script');lib.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+lib.onload=startMap;lib.onerror=fallback;document.head.append(lib);
+})();
+</script></body></html>
 
