@@ -140,7 +140,18 @@
             }
             .no-print { display: none !important; }
         }
-    </style>
+    #tour-map .village-pin{--ink:#123c33;border-radius:7px;background:var(--ink);box-shadow:0 2px 6px #0005;text-align:center;color:white;font:600 10px/18px var(--sans)}
+#tour-map .exact{--ink:#983e24}
+.village-pin .anchor{position:absolute;pointer-events:none;z-index:-1}
+.village-pin .anchor i,.village-pin .anchor em{position:absolute;left:0;top:-1px;height:2px;background:var(--ink);transform-origin:left center;box-shadow:0 0 0 1px #fff9}
+.village-pin .anchor em{width:7px;height:7px;top:-3.5px;left:-3.5px;border-radius:50%}
+#tour-map .village-pin img{display:block;width:64px;height:40px;box-sizing:border-box;object-fit:cover;object-position:50% 62%;border:2px solid ivory;border-radius:7px 7px 0 0}
+.village-pin .pin-name{display:block;background:var(--ink);border-radius:0 0 7px 7px}
+.village-pin:is(:focus,:hover){outline:3px solid #e8ac55}
+#media-stage img[src^="photos/"]{filter:none;max-height:70dvh}
+#choices img[src^="photos/"]{object-position:center 62%}
+#tour #tour-map{min-height:460px}
+</style>
 <style>
 :where(.hidden){display:none} [hidden]{display:none!important}
 .memory{--pine:#123524;--line:#c8d4c9;color:var(--pine);font:16px/1.65 system-ui,sans-serif;max-width:1120px;padding:0 20px;margin:auto;overflow-wrap:anywhere}
@@ -479,7 +490,7 @@ body:has(#album-dialog[open]){overflow:hidden}
 <section id="tour" aria-labelledby="tour-heading">
 <span class="tag">ΦΩΤΟΓΡΑΦΙΕΣ &amp; ΒΙΝΤΕΟ</span>
 <h2 id="tour-heading">Το Σκαρπάρι στον χάρτη</h2>
-<p>Πατήστε τις μικρογραφίες πάνω στον χάρτη για να δείτε το Σκαρπάρι. Οι πινέζες δείχνουν κατά προσέγγιση τις περιοχές που απεικονίζονται. Οι δύο φωτογραφίες των πέτρινων κτισμάτων μοιράζονται μία πινέζα, καθώς δεν γνωρίζουμε τις ακριβείς τους θέσεις.</p>
+<p>Πατήστε μια μικρογραφία για να ανοίξετε τη φωτογραφία ή το βίντεο. Οι κεραμιδί κουκκίδες δείχνουν τα τέσσερα σημεία λήψης. Οι πράσινες πινέζες δείχνουν κατά προσέγγιση τις τοποθεσίες του παλιότερου υλικού.</p>
 <div class="tour-grid">
 <div class="map-frame">
 <div id="tour-map" aria-label="Διαδραστικός χάρτης Σκαρπαρίου"></div>
@@ -490,7 +501,7 @@ body:has(#album-dialog[open]){overflow:hidden}
 <div id="choices"></div>
 </div>
 </div>
-<p class="byline">Φωτογραφικό αφιέρωμα του Δημήτρη Στεργιούλη, 2007 · <a target="_blank" rel="noopener" href="https://theodoriana.com/3022/">Οι Ορεινοί</a>. Βίντεο από τα κανάλια dsterg12 και Ελληνικός Ήλιος στο YouTube.</p>
+<p class="byline">Οι τέσσερις φωτογραφίες του 2007 προέρχονται από το αφιέρωμα του Δημήτρη Στεργιούλη · <a target="_blank" rel="noopener" href="https://theodoriana.com/3022/">Οι Ορεινοί</a>. Βίντεο από τα κανάλια dsterg12 και Ελληνικός Ήλιος στο YouTube.</p>
 </section>
 <dialog id="album-dialog" aria-labelledby="album-title">
 <div class="viewer">
@@ -1643,7 +1654,7 @@ const by=id=>document.getElementById(id);
 const base='https://theodoriana.com/wp-content/uploads/2007/10/';
 const article='https://theodoriana.com/3022/';
 const pins=[
- {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0]},
+ {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0],offset:[47,-43]},
  {label:'Αγία Παρασκευή',point:[39.41965,21.26192],ids:[1]},
  {label:'Πέτρινα κτίσματα',point:[39.41789,21.26195],ids:[2,3]},
  {label:'Αχελώος',point:[39.41776,21.2654],ids:[4]}
@@ -1653,6 +1664,18 @@ const gallery=[
  ['Αχελώος · Σκαρπάρι',null,'GJp40HXygHA','dsterg12 · Αύγουστος 2011',0],
  ['Θεοδώριανα Άρτας',null,'ytLqmWCvg7M','Ελληνικός Ήλιος · 2018',1]
 ].map(([title,file,yt,credit,place=0],id)=>({title,yt,credit,place,id,kind:yt?'video':'photo',thumb:yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':base+file+'-300x225.jpg',full:file?base+file+'.jpg':''}));
+const recent=[
+ ['path','Στενό','Στο στενό με τα πέτρινα σπίτια',[39.41612855234166, 21.262851646982046],[-70,48]],
+ ['stone','Κτίσμα','Πέτρινο κτίσμα με κεραμοσκεπή',[39.41684068679678, 21.262932398620954],[-39,-43]],
+ ['balcony','Μπαλκόνι','Τα βουνά από το μπαλκόνι',[39.41604603866601, 21.26342090481249],[70,48]],
+ ['garden','Κήπος','Από τον κήπο στην απέναντι πλαγιά',[39.41608907038135, 21.263318670295018],[0,56]],
+].map(([file,label,title,point,offset])=>{
+ const photo={title,point,kind:'photo',thumb:'photos/'+file+'-small.jpg',full:'photos/'+file+'.jpg'};
+ pins.push({label,point,offset,ids:[gallery.length]});
+ gallery.push(photo);
+ return photo;
+});
+const album=[...recent,...gallery.slice(0,4),...gallery.slice(4,6)];
 const dialog=by('album-dialog'),stage=by('media-stage');
 let sequence=gallery,idx=0;
 function show(){
@@ -1662,6 +1685,10 @@ function show(){
  const source=by('media-source');
  source.href=item.yt?'https://www.youtube.com/watch?v='+item.yt:article;
  source.textContent=item.yt?item.credit+' · Άνοιγμα στο YouTube':'Δημήτρης Στεργιούλης · Οι Ορεινοί, 2007';
+ if(item.point){
+  source.href=item.full;
+  source.textContent='Άνοιγμα σε πλήρη ανάλυση ↗';
+ }
  stage.replaceChildren();
  if(item.yt){
  const frame=document.createElement('iframe');
@@ -1671,7 +1698,7 @@ function show(){
  stage.append(frame)
  }else{
  const pic=new Image();pic.alt=item.title;
- pic.onerror=()=>{if(!pic.isConnected)return;if(pic.src!==item.thumb)pic.src=item.thumb;else stage.replaceChildren('Ανοίξτε τη φωτογραφία στην πηγή παρακάτω.')};
+ pic.onerror=()=>{if(!pic.isConnected)return;if(pic.getAttribute('src')!==item.thumb)pic.src=item.thumb;else stage.replaceChildren('Ανοίξτε τη φωτογραφία στην πηγή παρακάτω.')};
  pic.src=item.full;stage.append(pic)
  }
  by('next-item').disabled=by('back-item').disabled=sequence.length===1;
@@ -1686,10 +1713,10 @@ dialog.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move
 const cover=by('cover');
 cover.onerror=()=>{if(cover.src!==gallery[0].thumb)cover.src=gallery[0].thumb;else cover.hidden=true};
 if(cover.complete&&!cover.naturalWidth)cover.onerror();
-by('view-cover').onclick=by('photo-open').onclick=()=>openSet(gallery.slice(0,4));
-by('video-open').onclick=()=>openSet(gallery.slice(4));
+by('view-cover').onclick=by('photo-open').onclick=()=>openSet(gallery.filter(x=>x.kind==='photo'));
+by('video-open').onclick=()=>openSet(gallery.filter(x=>x.kind==='video'));
 function display(kind){
- const set=gallery.filter(x=>kind==='all'||x.kind===kind);
+ const set=album.filter(x=>kind==='all'||x.kind===kind);
  by('choices').replaceChildren();
  document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));
  set.forEach((item,i)=>{
@@ -1711,20 +1738,26 @@ function startMap(){
  const map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
  L.control.zoom({position:'bottomleft',zoomInTitle:'Μεγέθυνση',zoomOutTitle:'Σμίκρυνση'}).addTo(map);
  const bounds=pins.map(p=>p.point);
- const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[55,94],paddingBottomRight:[55,35],maxZoom:17,animate:false});
+ const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[78,85],paddingBottomRight:[56,130],maxZoom:17,animate:false});
  reset();by('reset-view').onclick=reset;
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=0,errors=0;
  tiles.on('tileload',()=>ok++).on('tileerror',()=>errors++).once('load',()=>{
  if(!ok&&errors){tiles.remove();L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map)}
  }).addTo(map);
- pins.forEach(({label,point,ids})=>{
+ pins.forEach(({label,point,ids,offset})=>{
  const set=ids.map(i=>gallery[i]);
- const icon=L.divIcon({className:'photo-pin',iconSize:[100,74],iconAnchor:[50,74],
- html:'<span class="pin-pictures">'+set.map(x=>'<img alt="" src="'+x.thumb+'">').join('')+(set[0].yt?'<b>▶</b>':'')+'</span><span class="pin-name">'+label+'</span>'});
- const m=L.marker(point,{icon,title:label+' · ενδεικτική περιοχή',keyboard:true}).addTo(map);
- m.getElement().setAttribute('aria-label',label+' · '+(set[0].yt?'βίντεο':set.length===1?'φωτογραφία':'δύο φωτογραφίες'));
- m.on('click',()=>openSet(set))
+ const exact=!!set[0].point;
+ const title=exact?set[0].title:label+' · ενδεικτική περιοχή';
+ const [x,y]=offset||[0,0];
+ const line=offset?'<i style="width:'+Math.hypot(x,y)+'px;transform:rotate('+Math.atan2(y,x)+'rad)"></i><em></em>':'';
+ const icon=L.divIcon({className:offset?'village-pin'+(exact?' exact':''):'photo-pin',
+ iconSize:offset?[64,58]:[100,74],iconAnchor:offset?[32-x,29-y]:[50,74],
+ html:(offset?'<span class="anchor" style="left:'+(32-x)+'px;top:'+(29-y)+'px">'+line+'</span>':'')+
+ '<span class="pin-pictures">'+set.map(x=>'<img alt="" src="'+x.thumb+'">').join('')+(set[0].yt?'<b>▶</b>':'')+'</span><span class="pin-name">'+label+'</span>'});
+ const m=L.marker(point,{icon,title,keyboard:true,riseOnHover:true}).addTo(map);
+ m.getElement().setAttribute('aria-label',title+' · '+(set[0].yt?'βίντεο':set.length===1?'φωτογραφία':'δύο φωτογραφίες'));
+ m.on('click',()=>exact?openSet(recent,recent.indexOf(set[0])):openSet(set))
  });
  let lastWidth=box.clientWidth;
  new ResizeObserver(()=>{
