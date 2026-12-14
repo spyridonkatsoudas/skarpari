@@ -497,6 +497,46 @@ body:has(#album-dialog[open]){overflow:hidden}
 @media(max-width:390px){#tree .kin{font-size:14px}#tree .limbs{margin-left:17px}}
 
 </style>
+<style>#weather{border:1px solid #d5c6a9;border-radius:10px;padding:18px clamp(14px,2.4vw,32px) 13px;background:linear-gradient(115deg,#fffaf0,#f1f0df);margin:22px 0 0;font:14px/1.5 var(--sans);color:#163f35}
+#weather [hidden]{display:none}
+#weather .wx-top,#weather .wx-foot,#wx-now,#wx-data{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#weather h2{margin:0;font:600 clamp(21px,2vw,28px)/1.25 var(--serif)}
+#weather button{background:transparent;color:#893b25;border:1px solid #cdb696;border-radius:20px;min-height:40px;padding:5px 13px;white-space:nowrap;font-size:13px}
+#weather button:hover{background:#efe2ca}
+#weather button:disabled{opacity:.6;cursor:progress}
+#weather button span{font-size:18px;vertical-align:middle}
+#wx-data{padding:16px 0}
+#wx-now{justify-content:flex-start;flex:0 1 36%;gap:16px}
+#wx-now strong{font:600 clamp(34px,3.8vw,52px)/1.15 var(--serif);white-space:nowrap}
+#wx-now b{display:block;font-size:16px}
+#wx-now span{display:block;color:#465b4f;font-size:13px}
+#weather svg{width:32px;height:32px;display:block;margin:4px auto;flex-shrink:0}
+#wx-now>div:first-child{display:flex;align-items:center;gap:8px}
+#weather #wx-now svg{width:52px;height:52px}
+#wx-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;text-align:center}
+#wx-days>div{border-left:1px solid #d6cab2;font-size:13px}
+#wx-days b{color:#93432c}
+#wx-days span{color:#415e61}
+#wx-status:not(:empty){padding:12px 0}
+#weather .wx-foot{border-top:1px solid #d6cab2;padding-top:10px;flex-wrap:wrap;font-size:12px;color:#516453;gap:5px}
+#weather .wx-foot a{color:inherit;text-decoration:underline}
+@media(max-width:980px){
+#wx-data{flex-direction:column;align-items:stretch}
+#wx-now{justify-content:center;flex:auto}
+#wx-days{padding-top:12px;border-top:1px solid #d6cab2}
+#wx-days>div:first-child{border:0}
+}
+@media(max-width:550px){
+#weather button{padding:4px 10px;font-size:12px}
+#weather #wx-now svg{width:38px;height:38px}
+#wx-now{gap:12px}
+#wx-now b{font-size:14px}
+#wx-now span{font-size:12px}
+#wx-days>div{font-size:11px}
+#wx-days b,#wx-days span{display:block;font-size:13px}
+#weather .wx-foot{font-size:11px}
+}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
 
@@ -544,6 +584,16 @@ body:has(#album-dialog[open]){overflow:hidden}
 </div>
 </section>
 <div class="memory" id="memory">
+<section id="weather" aria-labelledby="wx-title">
+<div class="wx-top"><h2 id="wx-title">Ο καιρός στο Σκαρπάρι</h2><button id="wx-refresh" type="button"><span aria-hidden="true">↻</span> Ανανέωση</button></div>
+<div id="wx-status" role="status">Αναζήτηση πρόγνωσης…</div>
+<div id="wx-data" hidden>
+<div id="wx-now"></div>
+<div id="wx-days" role="list" aria-label="Πρόγνωση πέντε ημερών"></div>
+</div>
+<div class="wx-foot"><span id="wx-time"></span><a href="https://open-meteo.com/" target="_blank" rel="noopener">Πρόγνωση Open-Meteo</a></div>
+</section>
+
 <nav aria-label="Αρχείο χωριού">
 <a href="#village"><i data-lucide="mountain-snow"></i>Ο τόπος</a>
 <a href="#history"><i data-lucide="scroll-text"></i>Ιστορία</a>
@@ -1980,5 +2030,57 @@ function startMap(){
 const lib=document.createElement('script');lib.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
 lib.onload=startMap;lib.onerror=fallback;document.head.append(lib);
 })();
-</script></body></html>
+</script><script>(()=>{
+const el=id=>document.getElementById('wx-'+id);
+const url='https://api.open-meteo.com/v1/forecast?latitude=39.41608&longitude=21.2635&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FAthens&forecast_days=5';
+const cloud='<path d="M10 28a7 7 0 0 1-1-14 10 10 0 0 1 19 2 6 6 0 0 1 0 12Z" fill="#e1e9e3"/>';
+const sun='<g stroke="#b77119"><circle cx="20" cy="20" r="9" fill="#f3c265"/><path d="M20 3v4m0 26v4M3 20h4m26 0h4M8 8l3 3m18 18 3 3M8 32l3-3m18-18 3-3"/></g>';
+const moon='<path d="M25 5a15 15 0 1 0 10 21A15 15 0 0 1 25 5Z" fill="#e5c27e"/>';
+function condition(c,day=true){
+ const sky=day?sun:moon;
+ if(c===0)return ['Αίθριος',sky];
+ if(c===1||c===2)return [c===1?'Σχεδόν αίθριος':'Λίγες νεφώσεις','<g transform="translate(11 -1) scale(.7)">'+sky+'</g>'+cloud];
+ if(c===3)return ['Συννεφιά',cloud];
+ if(c===45||c===48)return ['Ομίχλη','<path d="M5 11h24M11 17h24M4 23h26M10 29h23"/>'];
+ if(c>=95)return ['Καταιγίδα',cloud+'<path d="M21 21l-7 10h6l-2 7 9-12h-7Z" fill="#e7ad45"/>'];
+ if((c>=71&&c<=77)||c===85||c===86)return ['Χιονόπτωση',cloud+'<path d="M10 33h.1m6 3h.1m6-4h.1m6 4h.1" stroke-width="4"/>'];
+ return [c===66||c===67||c===56||c===57?'Παγωμένη βροχή':c<60?'Ψιλόβροχο':c>=80?'Μπόρες':'Βροχή',cloud+'<path d="M13 31l-2 5m10-5-2 5m10-5-2 5" stroke="#417797"/>']
+}
+function icon([name,art]){
+ return '<svg viewBox="0 0 40 40" role="img" aria-label="'+name+'" fill="none" stroke="#315648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>'+name+'</title>'+art+'</svg>'
+}
+const days=['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'];
+function render({current:c,daily:d}){
+ if(![c.temperature_2m,c.apparent_temperature,c.relative_humidity_2m,c.wind_speed_10m,c.weather_code,c.is_day].every(Number.isFinite)||d.time.length!==5||!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(c.time))throw Error();
+ const now=condition(c.weather_code,c.is_day),round=Math.round;
+ const forecast=d.time.map((date,i)=>{
+ const day=new Date(date+'T12:00:00Z'),hi=d.temperature_2m_max[i],lo=d.temperature_2m_min[i],code=d.weather_code[i];
+ if(![+day,hi,lo,code].every(Number.isFinite))throw Error();
+ return '<div role="listitem">'+(i?days[day.getUTCDay()]+' '+day.getUTCDate():'Σήμερα')+icon(condition(code))+'<b title="Μέγιστη">'+round(hi)+'°</b> <span title="Ελάχιστη">'+round(lo)+'°</span></div>'
+ }).join('');
+ el('days').innerHTML=forecast;
+ el('now').innerHTML='<div>'+icon(now)+'<strong>'+round(c.temperature_2m)+'°C</strong></div><div><b>'+now[0]+'</b><span>Αίσθηση '+round(c.apparent_temperature)+'°C · Υγρασία '+round(c.relative_humidity_2m)+'%</span><span>Άνεμος '+round(c.wind_speed_10m)+' χλμ./ώρα</span></div>';
+ el('time').textContent='Εκτίμηση για '+c.time.slice(8,10)+'/'+c.time.slice(5,7)+' · '+c.time.slice(11)+' ώρα Ελλάδας';
+ el('data').hidden=false;el('status').textContent='';
+}
+let last=0;
+async function update(){
+ if(el('refresh').disabled)return;
+ el('refresh').disabled=true;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ try{
+ const res=await fetch(url,{signal:controller.signal,credentials:'omit'});
+ if(!res.ok)throw Error();
+ render(await res.json());last=Date.now();
+ }catch{
+ if(!last||Date.now()-last>3600000){el('data').hidden=true;el('time').textContent=''}
+ el('status').textContent=el('data').hidden?'Ο καιρός δεν είναι διαθέσιμος αυτή τη στιγμή. Δοκιμάστε ξανά.':'Η ανανέωση απέτυχε. Εμφανίζεται η προηγούμενη πρόγνωση.';
+ }finally{clearTimeout(timer);el('refresh').disabled=false}
+}
+el('refresh').onclick=update;
+const refresh=()=>{if(!document.hidden&&Date.now()-last>=900000)update()};
+setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);update();
+})();
+</script>
+</body></html>
 
