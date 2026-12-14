@@ -924,8 +924,8 @@ body:has(#album-dialog[open]){overflow:hidden}
                                 <i data-lucide="mail" class="w-5 h-5"></i>
                             </div>
                             <div>
-<h3>Παράδοση αιτημάτων</h3>
-<p>Απευθυνθείτε σε μέλος της Προσωρινής Διοικούσας Επιτροπής.</p><button class="underline" onclick="switchPage('board')">Δείτε τα μέλη</button>
+<h3>Email του Συλλόγου</h3>
+<p><a class="underline" href="mailto:skarpari@gmail.com">skarpari@gmail.com</a></p><button class="underline" onclick="switchPage('board')">Δείτε τα μέλη</button>
                             </div>
                         </div>
                     </div>
@@ -937,7 +937,7 @@ body:has(#album-dialog[open]){overflow:hidden}
                             Φόρμα Εγγραφής Μέλους ή Πρότασης Δράσης
                         </h3>
                         <p class="text-sm text-charcoal/80 mt-1.5 mb-6">
-Δημιουργήστε ένα αρχείο κειμένου για να το παραδώσετε στην Επιτροπή. Δεν γίνεται ηλεκτρονική αποστολή ή αυτόματη εγγραφή.
+Η φόρμα ανοίγει ένα έτοιμο μήνυμα προς το skarpari@gmail.com. Ελέγξτε τα στοιχεία και πατήστε «Αποστολή» στην εφαρμογή email. Η αίτηση δεν αποτελεί αυτόματη εγγραφή.
                         </p>
 
                         <form id="association-form" class="space-y-4" novalidate>
@@ -968,11 +968,16 @@ body:has(#album-dialog[open]){overflow:hidden}
                             </div>
 
                             <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-sm sm:text-base shadow-md transition-all">
-                                <i data-lucide="download" class="w-4 h-4"></i>
-<span>Λήψη αιτήματος (.txt)</span>
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+<span>Άνοιγμα email προς τον Σύλλογο</span>
                             </button>
 
-                            <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+                            <div id="form-feedback" hidden class="p-4 rounded-xl text-sm font-medium bg-cream">
+<p role="status">Αν δεν άνοιξε η εφαρμογή email, αντιγράψτε το κείμενο σε νέο μήνυμα προς <strong>skarpari@gmail.com</strong>.</p>
+<textarea id="mail-copy" aria-label="Κείμενο για αντιγραφή" readonly rows="7" class="w-full p-3 mt-2 rounded-xl border border-forest/20"></textarea>
+<button type="button" class="underline mt-2" id="copy-mail">Αντιγραφή κειμένου</button>
+<span id="copy-result" role="status"></span>
+</div>
                         </form>
                     </div>
                 </div>
@@ -1661,7 +1666,7 @@ document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => 
 <script>
 (()=>{
 const get=id=>document.getElementById(id);
-const sample=['Αθανάσιος Κουτσούκη','Νίκη Κουτσούκη','Ευθυμία Κουτσούκη','Χαρίλαος Κατσούδας','Βασίλης Κουτσούκη','Ευθυμία Λάλα','Άννα Κουτσούκη','Αθανάσιος Βαρέλη','Σπυρίδων Κατσούδας','Αθανάσιος Κουτσούκη','Ελεονώρα Κουτσούκη','Βασιλική Βαρέλη','Νίκη Βαρέλη'];
+const sample=['Αθανάσιος Κουτσούκης','Νίκη Κουτσούκη','Ευθυμία Κουτσούκη','Χαρίλαος Κατσούδας','Βασίλης Κουτσούκης','Ευθυμία Λάλα','Άννα Κουτσούκη','Αθανάσιος Βαρέλης','Σπυρίδων Κατσούδας','Αθανάσιος Κουτσούκης','Ελεονώρα Κουτσούκη','Βασιλική Βαρέλη','Νίκη Βαρέλη'];
 const roles=['Γονέας Α','Γονέας Β','Παιδί Α','Σύζυγος παιδιού Α','Παιδί Β','Σύζυγος παιδιού Β','Παιδί Γ','Σύζυγος παιδιού Γ','Παιδί ζευγαριού Α','Παιδί ζευγαριού Β · 1','Παιδί ζευγαριού Β · 2','Παιδί ζευγαριού Γ · 1','Παιδί ζευγαριού Γ · 2'];
 const groups=[[0,1],[2,3],[4,5],[6,7]],offspring=[[2,4,6],[8],[9,10],[11,12]];
 const ids=roles.map((_,i)=>i),parents=ids.map(i=>groups[offspring.findIndex(k=>k.includes(i))]||[]);
@@ -1806,12 +1811,25 @@ function download(filename,content){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 get('saveTree').onclick=()=>download('oikogeneia.txt',[get('familyTitle').textContent,get('treeStatus').textContent,...ids.filter(i=>names[i]).map(i=>roles[i]+' — '+describe(i))].join('\n'));
-get('association-form').onsubmit=e=>{
+const contactForm=get('association-form');
+contactForm.oninput=()=>{
+ get('form-feedback').hidden=true;
+ get('copy-result').textContent='';
+};
+contactForm.onsubmit=e=>{
  e.preventDefault();
- if(!e.target.reportValidity())return;
- download('skarpari-aitima.txt',['Προς τον Σύλλογο Σκαρπαρίου Άρτας',...['request-type','member-name','member-contact','member-message'].map(id=>get(id).value.trim())].join('\n'));
- get('form-feedback').textContent='Ζητήθηκε λήψη αρχείου. Παραδώστε το κείμενο σε μέλος της Διοικούσας Επιτροπής. Δεν στάλθηκε ηλεκτρονικά.';
- get('form-feedback').classList.remove('hidden')
+ for(const id of ['member-name','member-contact'])get(id).value=get(id).value.trim();
+ if(!contactForm.reportValidity())return;
+ const [subject,name,contact,message]=['request-type','member-name','member-contact','member-message'].map(id=>get(id).value.trim());
+ const body=['Προς τον Σύλλογο Σκαρπαρίου Άρτας','','Ονοματεπώνυμο — '+name,'Επικοινωνία — '+contact,'',message].join('\r\n');
+ get('mail-copy').value=subject+'\n\n'+body;
+ get('form-feedback').hidden=false;
+ window.location.href='mailto:skarpari@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+};
+get('copy-mail').onclick=async()=>{
+ const field=get('mail-copy');
+ try{await navigator.clipboard.writeText(field.value);get('copy-result').textContent='Το κείμενο αντιγράφηκε.'}
+ catch{field.focus();field.select();get('copy-result').textContent='Επιλέξτε Αντιγραφή στη συσκευή σας.'}
 };
 function jump(){
  const target=get(location.hash.slice(1));
