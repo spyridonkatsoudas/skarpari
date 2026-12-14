@@ -13,7 +13,7 @@
     <!-- Google Fonts with full Greek Support -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -51,8 +51,8 @@
                         charcoal: '#18221C',
                     },
                     fontFamily: {
-                        serif: ['"Cormorant Garamond"', '"EB Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif"', '"EB Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Noto Sans"', 'system-ui', 'sans-serif'],
                     }
                 }
             }
@@ -192,227 +192,322 @@
 @media(max-width:750px){.memory .pair,.memory .tiles{grid-template-columns:1fr}.memory .root{width:80%}.memory{padding:0 14px}.memory .row>div{padding:0 2px}.memory section{padding:30px 0}.memory .treebox{margin:0 -6px}.memory nav a{padding:10px}}
 </style>
 
+<style>
+:root{--linen:#faf5e8;--fir:#123c33;--tile:#98412a;--hair:#d6cbb6;--serif:'Noto Serif',Georgia,serif;--sans:'Noto Sans',system-ui,sans-serif}
+html{scroll-padding-top:0}
+body{background:#f9f6ec;color:var(--fir);font-family:var(--sans);margin:0}
+body button,body summary{cursor:pointer}
+body :focus-visible{outline:3px solid #bd7134;outline-offset:4px}
+#mast{position:sticky;top:0;z-index:40;color:var(--fir);background:#fffaf0;border-bottom:1px solid var(--hair);box-shadow:0 3px 14px #2c25100a}
+.mast-inner{width:min(90%,1440px);margin:auto;height:88px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.signature,.mast-tools,#mobile-menu summary,.front-actions,.front-actions>*{display:flex;align-items:center}
+.signature{text-align:left;gap:13px}
+.signature img{width:66px;height:66px;border-radius:50%;mix-blend-mode:multiply;object-fit:cover}
+.signature strong{display:block;font:700 23px/1.3 var(--serif);letter-spacing:-.7px}
+.signature small{display:block;font:500 11.5px/1.45 var(--sans);margin-top:4px}
+.mast-tools{gap:14px}
+#saved-drawer-btn{display:grid;place-items:center;position:relative;width:42px;height:42px;border-radius:50%;border:1px solid #bdc3b3}
+#saved-drawer-btn svg{width:19px}
+#saved-count-badge{position:absolute;top:-3px;right:-5px;color:white;background:var(--tile);border-radius:100%;width:18px;line-height:18px;font-size:11px}
+#mobile-menu-btn{display:none}
+#mobile-menu{display:flex;align-items:center;gap:clamp(16px,2vw,38px);font:600 14px/1.4 var(--sans);margin-left:auto;margin-right:2vw}
+#mobile-menu button,#mobile-menu summary{padding:10px 0;white-space:nowrap;position:relative}
+#mobile-menu .active,#mobile-menu button:hover,#mobile-menu summary:hover,#mobile-menu a:hover{color:var(--tile);background:none;box-shadow:none}
+#mobile-menu .active:after{content:'';position:absolute;bottom:2px;height:2px;left:0;right:0;background:var(--tile)}
+#explore{position:relative}
+#explore summary{gap:5px;list-style:none}
+#explore summary::-webkit-details-marker{display:none}
+#explore svg{width:14px;height:14px}
+#explore[open] svg{transform:rotate(180deg)}
+#explore div{position:absolute;background:#fffaf0;border:1px solid var(--hair);box-shadow:0 12px 30px #1b321726;min-width:220px;left:-18px;padding:8px 18px;top:100%;border-radius:5px;z-index:3}
+#explore a{display:block;padding:11px 0}
+.vista{position:relative;isolation:isolate;overflow:hidden;background:#f8eed8;display:flex;align-items:center;min-height:clamp(525px,43vw,805px)}
+.engraving,.vista:after,.engraving:after{position:absolute;inset:0;pointer-events:none}
+.engraving{left:25%;z-index:-2}
+#landscape{width:100%;height:100%;display:block}
+.engraving:after{content:'';background:linear-gradient(90deg,#f8eed8 0%,#f8eed8ed 10%,#f8eed8a6 21%,#f8eed800 43%)}
+.vista:after{content:'';opacity:.14;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2370603a' filter='url(%23paper)' d='M0 0h165v165H0z'/%3E%3C/svg%3E")}
+.intro{margin-left:max(6.6vw,calc(50vw - 704px));width:42%;padding:58px 0 66px}
+.county,.memory .tag{font:700 clamp(10px,.85vw,14px)/1.5 var(--sans);letter-spacing:.15em;color:var(--tile)}
+.county{display:flex;align-items:center;gap:14px}
+.county span{width:34px;height:1px;background:currentColor;position:relative}
+.county span:after,.rule b{content:'';width:8px;height:8px;display:block;background:currentColor;transform:rotate(45deg)}
+.county span:after{position:absolute;right:0;top:-3.5px}
+#front-title{font:600 clamp(74px,7.9vw,138px)/1.2 var(--serif);letter-spacing:-.059em;margin:19px 0 0 -4px}
+.subtitle{font:italic 500 clamp(23px,2.1vw,39px)/1.45 var(--serif);color:var(--tile);letter-spacing:-.02em}
+.rule{color:#ae693d;display:flex;align-items:center;gap:8px;margin:26px 0}
+.rule:before,.rule:after{content:'';width:54px;height:1px;background:#b7865a}
+.rule b{width:7px;height:7px;box-shadow:0 0 0 2px var(--linen),0 0 0 3px #ae693d}
+.lede{font:400 clamp(16px,1.22vw,21px)/1.75 var(--sans);max-width: min(28em,36vw);color:#284339}
+.front-actions{gap:22px;margin-top:30px;font:600 15px/1.3 var(--sans)}
+.front-actions>*{gap:10px;justify-content:center;min-height:51px}
+.front-actions a{background:var(--fir);color:var(--linen);padding:14px 21px;border-radius:5px;box-shadow:0 3px 7px #23302722}
+.front-actions a:hover{background:#235847}
+.front-actions button:hover{text-decoration:underline;text-underline-offset:6px}
+.front-actions svg{width:18px;height:18px}
+.loom{height:16px;background:#933e29 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 1H48M0 15H48M0 8L6 2L12 8L18 14L24 8L30 2L36 8L42 14L48 8M0 8L6 14L12 8L18 2L24 8L30 14L36 8L42 2L48 8' fill='none' stroke='%23e3b879' stroke-width='1.25'/%3E%3Cpath d='M3 8l3 -3 3 3 -3 3zM27 8l3 -3 3 3 -3 3z' fill='%23fff0c8'/%3E%3C/svg%3E") center}
+.memory{--pine:var(--fir);--line:var(--hair);max-width:1220px;padding:0 4%;box-sizing:content-box;font:400 16px/1.8 var(--sans)}
+.memory nav{display:grid;grid-template-columns:repeat(6,1fr);gap:0;align-items:center;padding:22px 0}
+.memory nav a{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:8px;color:var(--fir);background:none;border-radius:0;padding:7px 2px;font:600 15px/1.35 var(--sans);border-right:1px solid var(--hair)}
+.memory nav a:last-child{border:0}
+.memory nav a svg{color:var(--tile);width:29px;height:29px;stroke-width:1.55;transition:transform .2s}
+.memory nav a:hover{color:var(--tile);background:transparent}
+.memory nav a:hover svg{transform:translateY(-3px)}
+.memory section{padding:clamp(45px,5.2vw,90px) 0}
+.memory h2,.memory h3{font-family:var(--serif);line-height:1.3;color:var(--fir);letter-spacing:-.03em}
+.memory h2{margin:12px 0 26px;font-size:clamp(30px,3vw,49px);text-wrap:balance}
+.memory h3{font-size:clamp(21px,1.65vw,27px)}
+.memory .tag{display:flex;align-items:center;gap:13px}
+.memory .tag:after{content:'';width:65px;height:1px;background:#bb906c}
+.memory .pair,.memory .tiles{gap:24px}
+.memory p{max-width:82ch}
+.memory article,.memory details,.memory button,.memory .cta,.memory .numbers div,.memory .treebox,.heritage-card{border-radius:6px}
+.memory article{background:#fffdf6;padding:clamp(20px,2vw,34px);border:1px solid #dbd3c4}
+.memory .tiles article{border-top:3px solid var(--tile)}
+.memory .tiles article p:last-child{margin:18px 0 0}
+.memory details{padding:17px 0;margin:0;background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0}
+.memory summary{font:600 clamp(16px,1.3vw,21px)/1.45 var(--serif);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.memory summary::-webkit-details-marker{display:none}
+.memory summary:after{content:'+';color:var(--tile);font:400 24px/1 var(--sans)}
+.memory details[open] summary:after{content:'−'}
+.memory details[open] summary{color:var(--tile);margin-bottom:20px}
+.memory .numbers div{background:#eceada}
+.memory .numbers strong{font:600 36px/1.4 var(--serif)}
+.memory #village>.pair{gap:5%;margin-bottom:25px;align-items:center}
+.memory #village .pair p:first-child{margin-top:0}
+.memory #village .pair p:first-child:first-letter{font:600 58px/1 var(--serif);float:left;color:var(--tile);padding:0 8px 2px 0}
+.memory #history .line{margin:35px 0 0 8px;border-color:#c3ad88;padding-left:28px}
+.memory .line div{display:grid;grid-template-columns:30% auto;gap:6%;margin:0;padding:0 0 26px}
+.memory .line div:last-child{padding:0}
+.memory .line div:before{border-radius:0;transform:rotate(45deg);background:var(--tile);width:10px;height:10px;left:-34px;top:10px;box-shadow:0 0 0 5px #f9f6ec}
+.memory .line b{font:600 21px/1.45 var(--serif)}
+.memory .line p{margin:0}
+.memory .line button{display:block;margin-top:12px}
+.memory .treebox{background:radial-gradient(ellipse at 50% 40%,#285545,#10372f);padding:clamp(22px,4vw,60px);box-shadow:inset 0 0 0 6px var(--fir),inset 0 0 0 7px #b3955c}
+.memory .treebox h3{color:#fff7e2;font-size:clamp(22px,2.3vw,37px)}
+.memory .person{font-family:var(--serif);background:#fcf5e5}
+.memory #saveTree,.memory #sources>a{display:inline-block;margin-top:20px}
+.memory #archive>.pair article:first-child{background:#e8ecdf}
+.memory #archive .tiles article{display:flex;flex-direction:column;border-top-color:#a8814b}
+.memory #archive .tiles article p{padding-top:16px;margin-top:auto}
+.memory #archive .tiles article a{font-size:14px;font-weight:600}
+.memory #sources ol{columns:2;column-gap:56px;font-size:15px}
+.memory #sources li{break-inside:avoid}
+.memory #sources li:first-child{margin-top:0}
+.memory a:not(.cta):not(nav a){text-underline-offset:4px;text-decoration-color:#8b9b8c}
+.memory a:not(.cta):hover{color:var(--tile)}
+#page-home>section:last-child{background:#e9e9dc;border-top:1px solid var(--hair)}
+.page-section .heritage-card{box-shadow:0 4px 12px #163f2907;border:1px solid var(--hair);background-color:#fffdf7}
+.page-section .rounded-xl,.page-section .rounded-2xl,.page-section .rounded-3xl{border-radius:7px}
+.page-section:not(main) h2{text-wrap:balance;letter-spacing:-.025em}
+footer{border-top-color:#a67d4d!important}
+@media(min-width:1900px){.intro{margin-left:8vw}}
+@media(max-width:1140px){
+#mobile-menu-btn{display:grid;place-items:center;width:40px;height:42px}
+#mobile-menu.hidden{display:none}
+#mobile-menu{display:block;position:absolute;top:100%;left:0;background:#fffaf0;width:100%;max-height:75vh;overflow:auto;padding:10px 5vw 25px;box-shadow:0 15px 20px #142c201a;border-top:1px solid var(--hair)}
+#mobile-menu button,#mobile-menu summary{display:flex;justify-content:space-between;width:100%;padding:14px 0;text-align:left;border-bottom:1px solid var(--hair)}
+#mobile-menu .active:after{display:none}
+#explore div{position:static;box-shadow:none;border:0;background:#f5eddc}
+.mast-inner{height:76px}.signature img{width:58px;height:58px}
+.front-actions{gap:16px;font-size:14px}.front-actions a{padding:12px 16px}
+.intro{width:47%;margin-left:5%}.lede{max-width:40vw}
+.engraving:after{background:linear-gradient(90deg,#f8eed8 0%,#f8eed8ed 13%,#f8eed88c 32%,transparent 55%)}
+}
+@media(max-width:880px){
+.vista{display:block;min-height:0}
+.intro{width:90%;margin:auto;padding:42px 0 0;text-align:center}
+.engraving{position:relative;inset:auto;order:2;width:100%;aspect-ratio:1100/680;margin-top:-3%}
+.vista{display:flex;flex-direction:column}
+.engraving:after{background:linear-gradient(180deg,#f8eed8,transparent 19%)}
+.county,.front-actions,.rule{justify-content:center}.county span{display:none}
+#front-title{font-size:clamp(54px,12.5vw,95px);margin:10px 0 3px}
+.lede{max-width:39em;margin:auto}
+.rule{margin:18px 0}
+.memory nav{grid-template-columns:repeat(3,1fr);row-gap:20px}
+.memory nav a:nth-child(3){border:0}
+.memory .line div{display:block}.memory .line b{display:block;margin-bottom:8px}
+.memory #sources ol{columns:1}.memory .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.memory #village>.pair{gap:20px}
+}
+@media(max-width:650px){
+.mast-inner{height:70px;width:92%;gap:6px}.signature{gap:7px}.signature img{width:48px;height:48px}
+.signature strong{font-size:18px}.signature small{font-size:9px;max-width:170px;margin-top:1px}
+.mast-tools{gap:9px}#saved-drawer-btn{width:34px;height:34px}#mobile-menu-btn{width:30px}
+.front-actions{gap:12px;margin-top:22px;font-size:13px}.front-actions>*{gap:6px;min-height:46px}
+.front-actions a{padding:12px}.intro{padding-top:34px;width:93%}.lede{font-size:15px;line-height:1.6;width:95%}
+.subtitle{font-size:21px}.county{font-size:10px}.engraving{margin-top:0}
+.memory{padding:0 5%;font-size:15px;line-height:1.75}
+.memory .tiles,.memory .pair{grid-template-columns:1fr}
+.memory .treebox{padding:22px 10px;margin:0 -10px}.memory .treebox .person{font-size:12px}
+.memory nav a{font-size:13px}.memory nav a svg{width:25px;height:25px}
+.memory .line b{font-size:19px}.memory .tag{font-size:10px}
+.memory .line div:before{top:9px}.memory .line p{line-height:1.7}
+#familyForm button{margin:5px 0}
+}
+@media(max-width:365px){.front-actions{font-size:12px;gap:8px}.front-actions a{padding:8px}.signature small{max-width:130px}.signature strong{font-size:16px}.signature img{width:42px;height:42px}.memory nav a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<meta name="theme-color" content="#123c33">
+<link rel="icon" href="assets/skarpari-logo.jpg">
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
 
-    <!-- ΕΠΑΝΩ ΜΠΑΡΑ ΕΝΗΜΕΡΩΣΗΣ -->
-    <div class="bg-forest-dark text-cream-light text-xs py-2 px-4 border-b border-gold/30 no-print">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
-                <span class="tracking-wide text-cream/90">Επίσημος Διαδικτυακός Τόπος &bull; <strong>Σκαρπάρι Άρτας, Ήπειρος</strong></span>
-            </div>
-            <div class="flex items-center gap-4 text-cream/85">
-                <button type="button" onclick="switchPage('announcements')" class="hover:text-gold-light transition-colors flex items-center gap-1 font-medium">
-                    <span>Ιδρυτική Συνέλευση 6/12/2026</span>
-                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ΚΥΡΙΑ ΠΛΟΗΓΗΣΗ -->
-    <header class="sticky top-0 z-40 bg-cream-light/95 backdrop-blur-md border-b border-forest/15 shadow-xs transition-all no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20 lg:h-24">
-                
-                <!-- Επίσημο έμβλημα συλλόγου -->
-                <button type="button" onclick="switchPage('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-cream border border-forest/25 p-1 shadow-sm overflow-hidden group-hover:scale-105 transition-transform duration-300">
-                        <img src="assets/skarpari-logo.jpg" alt="Επίσημο έμβλημα Συλλόγου Σκαρπαρίου" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-serif font-bold text-forest text-base sm:text-lg lg:text-xl leading-tight tracking-tight">
-                            Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος
-                        </span>
-                        <span class="font-sans font-semibold text-gold-dark text-xs sm:text-sm tracking-widest uppercase mt-0.5">
-                            Σκαρπαρίου Άρτας
-                        </span>
-                    </div>
-                </button>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden xl:flex items-center gap-1" aria-label="Κύρια Πλοήγηση">
-                    <button type="button" onclick="switchPage('home')" data-page="home" class="page-nav-btn active px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all">
-                        Αρχική &amp; Το Χωριό
-                    </button>
-                    <button type="button" onclick="switchPage('announcements')" data-page="announcements" class="page-nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all flex items-center gap-2">
-                        <span>Ανακοινώσεις</span>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold/20 text-gold-dark border border-gold/30">6/12/2026</span>
-                    </button>
-                    <button type="button" onclick="switchPage('board')" data-page="board" class="page-nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all">
-                        Προσωρινό Δ.Σ.
-                    </button>
-                    <button type="button" onclick="switchPage('events2027')" data-page="events2027" class="page-nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all">
-                        Δράσεις 2027
-                    </button>
-                    <button type="button" onclick="switchPage('contact')" data-page="contact" class="page-nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal hover:bg-forest/10 transition-all">
-                        Επικοινωνία
-                    </button>
-                </nav>
-
-                <!-- Saved Reminders & Mobile Menu Button -->
-                <div class="flex items-center gap-2.5">
-                    <button id="saved-drawer-btn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-sage/80 hover:bg-sage-dark text-forest text-xs sm:text-sm font-semibold border border-forest/15 transition-all" title="Οι αποθηκευμένες υπενθυμίσεις σας">
-                        <i data-lucide="bookmark" class="w-4 h-4 text-forest"></i>
-                        <span class="hidden sm:inline">Υπενθυμίσεις</span>
-                        <span id="saved-count-badge" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-forest text-cream-light text-[11px] font-bold">0</span>
-                    </button>
-
-                    <button id="mobile-menu-btn" type="button" class="xl:hidden p-2.5 rounded-xl text-forest hover:bg-forest/10 focus:outline-none" aria-label="Άνοιγμα μενού">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden xl:hidden bg-cream-light border-b-2 border-forest/20 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
-            <button type="button" onclick="switchPage('home')" data-page="home" class="page-nav-btn active w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors">
-                Αρχική &amp; Το Χωριό
-            </button>
-<a class="block py-3 font-semibold" onclick="switchPage('home')" href="#families">Γενεαλογικό δέντρο</a>            <button type="button" onclick="switchPage('announcements')" data-page="announcements" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold flex items-center justify-between transition-colors">
-                <span>Ανακοίνωση Ιδρυτικής Συνέλευσης</span>
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-dark">6/12/2026</span>
-            </button>
-            <button type="button" onclick="switchPage('board')" data-page="board" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors">
-                Προσωρινό Δ.Σ. (Διοικούσα Επιτροπή)
-            </button>
-            <button type="button" onclick="switchPage('events2027')" data-page="events2027" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors">
-                Δράσεις Καλοκαίρι 2027
-            </button>
-            <button type="button" onclick="switchPage('contact')" data-page="contact" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors">
-                Επικοινωνία &amp; Εγγραφή
-            </button>
-        </div>
-    </header>
-
-    <!-- ==================== ΣΕΛΙΔΑ 1: ΑΡΧΙΚΗ & ΤΟ ΧΩΡΙΟ ==================== -->
-    <main id="page-home" class="page-section flex-1">
-        <section class="pt-8 pb-12 sm:pt-12 sm:pb-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="heritage-frame rounded-3xl bg-cream-light relative overflow-hidden">
-                    
-                    <!-- Χαρακτικό Φόντο Τοπίου Ηπείρου (SVG) -->
-                    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden opacity-25">
-                        <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#E6ECE7" stop-opacity="0.7"/>
-                                    <stop offset="100%" stop-color="#FDFCFA" stop-opacity="0.1"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="1200" height="600" fill="url(#skyFade)"/>
-                            <path d="M-50 420 L180 180 L360 320 L580 140 L820 340 L1050 170 L1260 390 L1260 600 L-50 600 Z" fill="#123524" opacity="0.12"/>
-                            <path d="M-50 470 L240 240 L480 390 L740 210 L990 380 L1260 250 L1260 600 L-50 600 Z" fill="#265363" opacity="0.14"/>
-                            <g stroke="#123524" stroke-width="1.2" opacity="0.22" fill="none">
-                                <path d="M120 250 L195 285 M140 230 L215 265 M520 195 L610 245 M545 175 L635 225"/>
-                                <path d="M0 510 Q300 470 600 510 T1200 510"/>
-                                <path d="M0 535 Q300 495 600 535 T1200 535"/>
-                            </g>
-                        </svg>
-                    </div>
-
-                    <div class="relative z-10 p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                        
-                        <!-- Αριστερά: Επίσημο έμβλημα συλλόγου -->
-                        <div class="lg:col-span-5 flex flex-col items-center">
-                            <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-3xl bg-cream p-3 emblem-ring flex items-center justify-center relative overflow-hidden">
-                                <img src="assets/skarpari-logo.jpg" alt="Επίσημο έμβλημα Πολιτιστικού και Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας" class="w-full h-full object-contain">
-                            </div>
-                            <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-forest/75">
-                                <span class="w-6 h-px bg-gold"></span>
-                                <span>Έτος Ίδρυσης 2026</span>
-                                <span class="w-6 h-px bg-gold"></span>
-                            </span>
-                        </div>
-
-                        <!-- Δεξιά: Τίτλος, Περιγραφή & Κύριες Ενέργειες -->
-                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage border border-forest/20 text-forest text-xs font-bold tracking-wider uppercase">
-                                <i data-lucide="compass" class="w-4 h-4 text-gold-dark"></i>
-                                <span>Σκαρπάρι Άρτας &bull; Ήπειρος</span>
-                            </div>
-
-                            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-forest leading-[1.12] tracking-tight">
-                                Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας
-                            </h1>
-
-                            <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-Καλώς ήρθατε στο Σκαρπάρι Θεοδωριάνων, στη δεξιά όχθη του Αχελώου. Ανακαλύψτε τις ιστορίες του χωριού μας, ξεφυλλίστε το αρχείο και δοκιμάστε το γενεαλογικό δέντρο της οικογένειάς σας.
-                            </p>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
-                                <a href="#memory" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-sm shadow-md hover:shadow-lg transition-all">
-                                    <i data-lucide="scroll-text" class="w-4 h-4 text-gold-light"></i>
-<span>Ιστορία &amp; αρχείο</span>
-</a>
-                                <a href="#families" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-river hover:bg-river-dark text-cream-light font-semibold text-sm shadow-md hover:shadow-lg transition-all">
-                                    <i data-lucide="network" class="w-4 h-4"></i>
-<span>Γενεαλογικό δέντρο</span>
-</a>
-                                <button type="button" onclick="switchPage('events2027')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cream-light hover:bg-sage text-forest border-2 border-forest font-semibold text-sm transition-all">
-                                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
-                                    <span>Δράσεις 2027</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Επίσημο λογότυπο Σκαρπαρίου Θεοδώριανων -->
-                <div class="mt-7 overflow-hidden rounded-2xl border border-forest/15 bg-cream-light shadow-md">
-                    <img src="assets/theodoron-logo.jpg" alt="Σκαρπάρι Θεοδώριανων - Εξωραϊστικός και Πολιτιστικός Σύλλογος" class="w-full h-auto object-cover">
-                </div>
-
-                <!-- 4 Σημεία Αναφοράς -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
-                    <div class="heritage-card rounded-2xl p-5 flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-forest text-gold-light flex items-center justify-center shrink-0 shadow-xs">
-                            <i data-lucide="mountain-snow" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <span class="block text-[11px] font-bold uppercase tracking-wider text-river">Γεωγραφία</span>
-                            <span class="font-serif font-bold text-forest text-lg">Κεντρικά Τζουμέρκα</span>
-                        </div>
-                    </div>
-
-                    <div class="heritage-card rounded-2xl p-5 flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-forest text-gold-light flex items-center justify-center shrink-0 shadow-xs">
-                            <i data-lucide="users" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <span class="block text-[11px] font-bold uppercase tracking-wider text-river">Απογραφή 2021</span>
-                            <span class="font-serif font-bold text-forest text-lg">16 κάτοικοι</span>
-                        </div>
-                    </div>
-
-                    <div class="heritage-card rounded-2xl p-5 flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-river text-cream-light flex items-center justify-center shrink-0 shadow-xs">
-                            <i data-lucide="waves" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <span class="block text-[11px] font-bold uppercase tracking-wider text-river">Πηγές &amp; Ποτάμι</span>
-                            <span class="font-serif font-bold text-forest text-lg">Γκούρας και Αχελώος</span>
-                        </div>
-                    </div>
-
-                    <div class="heritage-card rounded-2xl p-5 flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-gold text-cream-light flex items-center justify-center shrink-0 shadow-xs">
-                            <i data-lucide="landmark" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <span class="block text-[11px] font-bold uppercase tracking-wider text-river">Ορόσημο</span>
-                            <span class="font-serif font-bold text-forest text-lg">Αγία Παρασκευή</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-<div class="memory" id="memory"><nav aria-label="Αρχείο χωριού"><a href="#village">Το χωριό</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#archive">Ψηφιακό αρχείο</a><a href="#ideas">Προτάσεις</a><a href="#sources">Πηγές</a></nav><section id="village"><span class="tag">01　/　ΚΕΝΤΡΙΚΑ ΤΖΟΥΜΕΡΚΑ</span><h2>Εκεί που ο Γκούρας συναντά τον Άσπρο</h2><div class="pair"><div><p>Στο Σκαρπάρι, ο Γκούρας φτάνει στον Αχελώο. Οι παλιότεροι τον μεγάλο ποταμό τον λένε και Άσπρο. Στη δεξιά του όχθη, λίγα χιλιόμετρα ανατολικά από τα Θεοδώριανα, βρίσκονται τα σπίτια του χωριού μας. Χαμηλά, κοντά στο νερό, η αυλή της Αγίας Παρασκευής είναι ο τόπος όπου ξαναβρισκόμαστε στο πανηγύρι. <sup><a href="#p6">[6]</a></sup><sup><a href="#p12">[12]</a></sup><sup><a href="#p27">[27]</a></sup></p><p>Τα Θεοδώριανα βρίσκονται δυτικά, περίπου τέσσερα χιλιόμετρα σε ευθεία γραμμή. Από την Άρτα ο δρόμος περνά από το Βουργαρέλι, το Αθαμάνιο και τα Κάψαλα. <sup><a href="#p25">[25]</a></sup><sup><a href="#p27">[27]</a></sup></p>
-<a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=39.41608,21.26350" target="_blank" rel="noopener">Χάρτης οικισμού ↗</a></div>
-<article><h3>Μόνιμοι κάτοικοι</h3><div class="numbers"><div>2001<strong>18</strong><sup><a href="#p4">[4]</a></sup></div><div>2011<strong>10</strong><sup><a href="#p3">[3]</a></sup></div><div>2021<strong>16</strong><sup><a href="#p2">[2]</a></sup></div></div>Στις απογραφές το χωριό μας καταγράφεται ως «Σκαρπάριον», στην Κοινότητα Θεοδωριάνων του Δήμου Κεντρικών Τζουμέρκων. <sup><a href="#p1">[1]</a></sup><sup><a href="#p2">[2]</a></sup></article></div><details><summary>Τα χειμαδιά και το βοϊδολίβαδο</summary><p>Για αρκετές οικογένειες από τα Θεοδώριανα ο χρόνος μοιραζόταν ανάμεσα στο βουνό και το ποτάμι. Όταν βάραινε ο χειμώνας, κατέβαζαν τα μεγάλα ζώα χαμηλότερα, στο πιο ήπιο κλίμα του Σκαρπαρίου. Από εκείνη την εποχή έμεινε στη μνήμη των κατοίκων μια λέξη που λέει πολλά για τη χρήση του τόπου, το «βοϊδολίβαδο». <sup><a href="#p6">[6]</a></sup><sup><a href="#p7">[7]</a></sup></p></details><details><summary>Πηγές και πέστροφες</summary><p>Ο Βαγγέλης Μπουργάνης, μιλώντας στο αρχείο Istorima, θυμάται πού έβρισκαν πέστροφες όταν ήταν παιδιά. Στο Σκαρπάρι κατέβαιναν εκεί όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Στην αφήγησή του χωρούν και τα χέλια που ζούσαν ανάμεσα στα χαλίκια του ποταμού. <sup><a href="#p13">[13]</a></sup></p></details><details><summary>Η Λισιά και τα παλιά περάσματα</summary><p>Στις 15 Σεπτεμβρίου 1976 η εφημερίδα «Τα Θεοδώριανα» έβαλε στην πρώτη της σελίδα μια φωτογραφία από το Σκαρπάρι. Πάνω από τον Γκούρα διακρίνεται μια ξύλινη πεζογέφυρα. Η λεζάντα τη λέει «Λισιά». Όταν φούσκωναν τα νερά και το πέρασμα προς τα Θεοδώριανα δυσκόλευε, οι κάτοικοι είχαν άλλο δρόμο. Από τη Σκάλα του Κουρλίγκα πήγαιναν προς τα Κάψαλα και το Αθαμάνιο. <sup><a href="#p8">[8]</a></sup><sup><a href="#p6">[6]</a></sup></p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το μικρό πανηγύρι στην αυλή της Αγίας Παρασκευής είναι από τις εικόνες που κατέγραψε ο Δημήτρης Στεργιούλης το 2007. Λίγο παραπέρα, κοντά στο σμίξιμο των δύο ποταμών, περιγράφει το καφενείο κάτω από τα πλατάνια. Για τους ταξιδιώτες του δρόμου Άρτας–Τρικάλων η στάση εκεί συνδέθηκε με τη φρέσκια πέστροφα. <sup><a href="#p6">[6]</a></sup><sup><a href="#p18">[18]</a></sup><sup><a href="#p19">[19]</a></sup></p></details><details><summary>Τοπωνύμια και μονοπάτια</summary><p>Τα Καραχαλέικα είναι μια μικρή ομάδα σπιτιών στην απόληξη του φαραγγιού της Αγίας Τριάδας. Η παλιά διαδρομή από το Σκαρπάρι προς τον Ξέρακα και τα Θεοδώριανα πέρασε και στις καταγραφές της Terra Pindus. Οι αναφορές σε προσήμανση αφορούν την εποχή της καταγραφής. Ελέγξτε την κατάσταση της διαδρομής πριν ξεκινήσετε. <sup><a href="#p6">[6]</a></sup><sup><a href="#p15">[15]</a></sup><sup><a href="#p16">[16]</a></sup></p><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=54&amp;l=el" target="_blank" rel="noopener">Φωτογραφίες της διαδρομής ↗</a></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Αρχές 16ου αιώνα · Πιθανή αναφορά</b><p>Η Αναστασία Γ. Καρρά προτείνει την ταύτιση του μεζρά İskrapar με το Σκαρπάρι. Η ερμηνεία αυτή αφήνει ανοιχτό το πότε άρχισε η μόνιμη κατοίκηση.<sup><a href="#p11">[11]</a></sup></p></div><div><b>Γύρω στο 1865 · Προφορική παράδοση</b><p>Στην τοπική διήγηση που κατέγραψε ο Δημήτρης Στεργιούλης ο Γιώργος Μακρής συνδέεται με το τοπωνύμιο «ο βρος του Μακρή». Ο ίδιος συγγραφέας μεταφέρει και την ονομασία «Κλεφτοχώρι».<sup><a href="#p6">[6]</a></sup></p></div><div><b>1940 · Διοικητική αναγνώριση</b><p>Η ΕΕΤΑΑ καταγράφει την αναγνώριση του Σκαρπαρίου και την προσάρτησή του στην Κοινότητα Θεοδωριάνων. Η ημερομηνία αφορά τη διοικητική καταγραφή. Η Κοινότητα Θεοδωριάνων είχε ήδη συσταθεί το 1912. <sup><a href="#p1">[1]</a></sup></p></div><div><b>1965–1986 · Τηλέφωνο, δρόμος και ρεύμα</b><p>Ο Στεργιούλης χρονολογεί το πρώτο χειροκίνητο τηλέφωνο στο 1965, την οδική σύνδεση με τα Θεοδώριανα στο 1985 και την ηλεκτροδότηση στο 1986. Η φωτογραφία του 1976 και η ανάμνηση για το τηλέφωνο στο μαγαζί φωτίζουν την περίοδο. Για τις ακριβείς ημερομηνίες η βασική πηγή παραμένει το αφιέρωμα. Η διάνοιξη του άξονα Άρτας–Τρικάλων έγινε σε στάδια. <sup><a href="#p6">[6]</a></sup><sup><a href="#p8">[8]</a></sup><sup><a href="#p9">[9]</a></sup><sup><a href="#p10">[10]</a></sup></p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Η «Ορεινή» διηγείται πώς μια ανώνυμη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα το φθινόπωρο. Την άνοιξη εμφανίστηκαν φύλλα και λουλούδια.<sup><a href="#p10">[10]</a></sup></p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.<sup><a href="#p1">[1]</a></sup></p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
+<header id="mast" class="no-print">
+<div class="mast-inner">
+<button class="signature" onclick="switchPage('home')" aria-label="Σκαρπάρι Άρτας, αρχική">
+<img src="assets/skarpari-logo.jpg" width="70" height="70" alt="">
+<span><strong>Σκαρπάρι Άρτας</strong><small>Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος</small></span>
+</button>
+<nav id="mobile-menu" class="hidden" aria-label="Κύρια πλοήγηση">
+<button data-page="home" class="page-nav-btn active" onclick="switchPage('home')">Αρχική</button>
+<details id="explore"><summary>Το χωριό <i data-lucide="chevron-down"></i></summary>
+<div>
+<a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#archive">Ψηφιακό αρχείο</a><a href="#ideas">Προτάσεις</a><a href="#sources">Πηγές</a>
+</div></details>
+<button data-page="announcements" class="page-nav-btn" onclick="switchPage('announcements')">Ανακοινώσεις</button>
+<button data-page="board" class="page-nav-btn" onclick="switchPage('board')">Διοίκηση</button>
+<button data-page="events2027" class="page-nav-btn" onclick="switchPage('events2027')">Δράσεις</button>
+<button data-page="contact" class="page-nav-btn" onclick="switchPage('contact')">Επικοινωνία</button>
+</nav>
+<div class="mast-tools">
+<button id="saved-drawer-btn" title="Οι υπενθυμίσεις μου" aria-label="Οι υπενθυμίσεις μου"><i data-lucide="bookmark"></i><span id="saved-count-badge">0</span></button>
+<button id="mobile-menu-btn" aria-controls="mobile-menu" aria-label="Μενού" aria-expanded="false"><i data-lucide="menu"></i></button>
+</div>
+</div>
+</header>
+<main id="page-home" class="page-section flex-1">
+<section class="vista" aria-labelledby="front-title">
+<div class="engraving">
+<svg role="img" aria-label="Εικονογράφηση εμπνευσμένη από τα Τζουμέρκα, την Αγία Παρασκευή και τον Αχελώο" id="landscape" viewBox="0 0 1100 680" preserveAspectRatio="xMaxYMax slice"></svg>
+</div>
+<div class="intro">
+<div class="county"><span></span>ΚΕΝΤΡΙΚΑ ΤΖΟΥΜΕΡΚΑ　·　ΗΠΕΙΡΟΣ</div>
+<h1 id="front-title">Σκαρπάρι</h1>
+<p class="subtitle">Στις όχθες του Αχελώου</p>
+<div class="rule" aria-hidden="true"><b></b></div>
+<p class="lede">Εκεί που ο Γκούρας σμίγει με τον Άσπρο, οι άνθρωποι του Σκαρπαρίου μοιράζονται τις ιστορίες τους και κρατούν ζωντανή τη μνήμη του χωριού.</p>
+<div class="front-actions"><a href="#village">Γνωρίστε το χωριό <i data-lucide="arrow-down"></i></a><button onclick="switchPage('events2027')"><i data-lucide="calendar-days"></i> Δράσεις 2027</button></div>
+</div>
+</section>
+<script>
+function riverPrint(){
+let seed=433,art='';
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),f=Math.round;
+const path=(d,c,o=1)=>art+='<path d="'+d+'" fill="'+c+'" opacity="'+o+'"/>',line=(d,c,w=1,o=1)=>art+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',circle=(x,y,r,c)=>art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const cream='#f7edda',ink='#143a35',light='#ffeabd',rust='#a7472b';
+art+='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8efd9"/><stop offset=".55" stop-color="#f5d69f"/><stop offset="1" stop-color="#e6c591"/></linearGradient><pattern id="cut" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L5 0" stroke="#f8eccb" stroke-width="1"/></pattern></defs>';
+path('M0 0H1100V680H0Z','url(#sky)');
+circle(694,163,91,'#ce6944');
+for(let i=0;i<38;i++){let x=f(rand()*900),y=f(40+rand()*172),w=f(rand()*260);path('M'+x+' '+y+'q'+w/3+' -4 '+w+' -1l-40 2z',cream,.68)}
+for(let [x,y,s] of [[443,148,1],[477,118,.72],[506,132,.5],[569,86,.65]])art+='<path transform="translate('+x+' '+y+') scale('+s+')" d="M-17 -5Q-4 -5 0 0Q5 -10 18 -10Q6 -7 1 4Q-4 -2 -17 -5" fill="'+ink+'"/>';
+function ridge(points,amplitude){
+ let result=[points[0]];
+ function mid(a,b,k){if(b[0]-a[0]<4){result.push(b);return}let c=[f((a[0]+b[0])/2),f((a[1]+b[1])/2+(rand()-.5)*k)];mid(a,c,k*.59);mid(c,b,k*.59)}
+ points.slice(1).forEach((b,i)=>mid(points[i],b,amplitude));return result
+}
+const polygon=pts=>'M'+pts.map(a=>a.join(' ')).join('L');
+function mountains(points,c,shadow,hi){
+ let edge=ridge(points,27),outline=polygon(edge)+'V680H0Z';path(outline,c);
+ let hatch='';
+ for(let i=0;i<edge.length-4;i+=4){
+ let [x,y]=edge[i], [u,v]=edge[i+4],l=f(22+rand()*120),dx=f(l*(.35+rand()*.45));
+ let d=polygon(edge.slice(i,i+5))+'l'+(-dx)+' '+l+' 9 -34Z';
+ path(d,y<v?shadow:hi,.4+rand()*.43);
+ for(let j=0;j<4;j++){let [a,b]=edge[i+j];hatch+='M'+a+' '+(b+5)+'l-'+f(dx*.55)+' '+f(l*.55)}
+ }line(hatch,light,.8,.42)
+}
+mountains([[0,230],[283,236],[393,171],[487,226],[580,159],[625,211],[651,199],[703,250],[821,125],[860,151],[892,130],[950,191],[1100,115]],'#c5b194','#a18e78','#f7ddb0');
+mountains([[0,350],[255,294],[338,264],[394,291],[530,214],[575,257],[648,295],[747,238],[796,209],[834,228],[979,100],[1013,129],[1055,115],[1100,175]],'#81938a','#456866','#c6bd98');
+function fir(x,y,h,c){
+ let d='M'+x+' '+(y-h);
+ for(let side of [-1,1]){
+ let a=[];for(let i=1;i<=9;i++){let w=f((.07+i*.016)*h*(.72+rand()*.48))*side;a.push([x+f(.32*w),f(y-h+i*h*.087)],[x+w,f(y-h+i*h*.095+h*.075)])}
+ if(side===1)a.reverse();else a.push([x,y-f(h*.17)]);
+ d+='L'+a.map(pair=>pair.join(' ')).join('L')
+ }path(d+'ZM'+x+' '+(y-h)+'l'+f(h*.025)+' '+h+'h-'+f(h*.05)+'Z',c)
+}
+function hill(pts,c,h,accent){
+ let edge=ridge(pts,14);path(polygon(edge)+'V680H0Z',c);
+ edge.forEach(([x,y],i)=>{if(i%2===0)fir(x,y+5,f(h*(.32+rand()*.8)),c)});
+ let d='';
+ for(let i=0;i<240;i++){let [x,y]=edge[Math.floor(rand()*edge.length)];d+='M'+x+' '+f(y+rand()*100)+'l'+(x<560?'-':'')+f(6+rand()*23)+' 14'}line(d,accent,1.3,.28)
+}
+hill([[0,272],[270,234],[368,298],[499,345],[561,373],[690,314],[774,310],[885,248],[1100,179]],'#507770',26,'#d7c697');
+hill([[0,370],[238,293],[340,335],[501,407],[575,404],[689,352],[770,369],[959,275],[1100,254]],'#315d53',34,'#afbb8a');
+hill([[0,453],[221,369],[338,378],[462,422],[584,446],[720,396],[850,385],[1100,326]],'#849263',18,'#f8cb80');
+function home(x,y,s){
+ art+='<g transform="translate('+x+' '+y+') scale('+s+')">';
+ path('M0 0V-26L17 -44L34 -26V0Z',cream);path('M34 0H77V-26H34Z','#c6ab7f');path('M-5 -24L16 -47H62L84 -24H32L16 -42L1 -24Z',rust);
+ path('M10 0v-17h9V0M41 -19h8v11h-8M62 -19h8v11h-8',ink);art+='</g>'
+}
+for(let a of [[298,378,.54],[346,397,.66],[394,401,.47],[440,424,.56],[497,432,.39],[549,445,.28],[627,424,.44],[673,412,.61],[727,404,.55],[774,392,.4],[874,374,.48]])home(...a);
+hill([[0,355],[212,394],[320,405],[439,451],[557,462],[607,450],[749,419],[1100,373]],'#284f43',23,'#d2b37c');
+path('M0 468L520 459Q680 430 812 444L1100 475V680H0Z','#d4b97d');
+const water='M573 447C740 442 717 458 552 484S771 497 777 564S562 600 469 680H60C234 562 776 581 618 537S354 504 517 472Q720 444 573 447Z';
+path(water,'#377579');art+='<clipPath id="flow"><path d="'+water+'"/></clipPath><g clip-path="url(#flow)">';
+for(let i=0;i<330;i++){
+ let x=f(rand()*750+40),y=f(446+rand()*240),w=f(6+rand()*100);
+ path('M'+x+' '+y+'q'+w/2+' -4 '+w+' 0z',[cream,'#87b6a6','#194d52'][i%3],rand()*.7+.25)}
+art+='</g>';line(water,light,4);
+path('M0 423Q434 423 561 454C223 520 520 517 605 548Q241 574 121 680H0Z','#6d8358');
+hill([[0,413],[157,404],[301,451],[390,512],[546,548],[426,561],[201,602],[1100,670]].slice(0,5).concat([[560,682]]),'#345a45',38,'#d2ae66');
+path('M42 680Q175 589 297 569L559 549L558 680Z','#d4b97d');
+path('M573 447C740 442 717 458 552 484S771 497 777 564S562 600 469 680H60C234 562 776 581 618 537S354 504 517 472Q720 444 573 447Z','#428283',.32);
+art+='<g clip-path="url(#flow)">';path('M0 549H790V680H0Z','#317377');for(let i=0;i<230;i++){let x=f(rand()*750+40),y=f(549+rand()*136);line('M'+x+' '+y+'q35 -4 '+f(10+rand()*80)+' 0',i%3?cream:'#1d5658',1+rand()*2,.65)}art+='</g>';
+path('M1100 353L950 375L829 407L714 454L591 484Q781 488 844 563L649 637L549 680H1100Z','#8a884c');
+path('M1100 434L954 448L809 478L700 480L865 532L944 535Z','#d6ae6e');
+for(let i=0;i<52;i++){let x=f(922+rand()*194);fir(x,f(475-rand()*45),f(55+rand()*159),i%2?'#153e37':'#254e3d')}
+for(let x of [759,772,793,945]){let y=460,h=f(70+rand()*59);path('M'+x+' '+y+'q-18 -26 0 -'+h+'q18 82 0 '+h,ink)}
+// Chapel and open belfry
+art+='<g transform="translate(799 474)">';
+path('M0 0V-91L45 -137L89 -91V0Z','#f4e3ba');path('M89 0H195V-91H89Z','#bfa37a');
+path('M-9 -87L44 -145H155L205 -87H87L44 -134L1 -87Z','#893e2d');
+path('M49 -141H154L195 -95H91Z','#b95733');
+for(let x=50;x<155;x+=6)line('M'+x+' -140l40 44','#632e22',1,.62);
+let brick='';for(let i=0;i<140;i++){let x=f(rand()*182),y=f(-rand()*83);brick+='M'+x+' '+y+'h'+f(rand()*12)}
+line(brick,'#77452c',1,.46);path('M30 0V-43a14 14 0 0 1 28 0V0Z M109 -25V-59a7 7 0 0 1 14 0V-25Z M152 -25V-59a7 7 0 0 1 14 0V-25Z',ink);
+circle(44,-90,10,'#96603e');circle(44,-90,6,ink);
+path('M28 -122V-168Q44 -195 60 -168V-122Z','#f6e5bc');path('M60 -122H72V-169H60Z','#ad906a');path('M36 -136V-161a8 8 0 0 1 16 0V-136Z',ink);path('M37 -143L42 -154H46L51 -143Z','#e7ba6a');
+path('M22 -167L44 -190H59L77 -167H61L44 -182L29 -167Z','#92452e');line('M44 -188V-211M36 -203H52',ink,3);
+path('M-8 0H202L207 7H-12Z','#6a5538');art+='</g>';
+path('M828 477L861 477Q720 506 943 523L879 541Q692 500 828 477',cream);
+for(let i=0;i<80;i++){let x=f(615+rand()*507),y=f(695-(x-615)*.36+rand()*40);fir(x,y,f(50+rand()*102),i%4?'#153f36':'#31543a')}
+path('M540 680Q699 571 842 574L1100 522V680Z','#12382f');
+for(let i=0;i<230;i++){let x=f(650+rand()*450),y=f(638-(x-650)*.24+rand()*133);line('M'+x+' '+y+'l14 -9','#c9ad6a',1.5,.4)}
+for(let i=0;i<30;i++){let x=f(60+rand()*253);fir(x,f(621+rand()*100),f(70+rand()*115),ink)}
+for(let [x,y,h] of [[1023,564,262],[1081,600,370],[331,643,131],[287,667,189]])fir(x,y,h,'#10342d');
+function rock(x,y,s){
+ art+='<g transform="translate('+x+' '+y+') scale('+s+')">';
+ path('M-16 0L-10 -9L-4 -12L7 -10L17 -2L8 2Z','#635f4b');path('M-16 0L-10 -9L-4 -12L7 -10L-2 -7L-6 0Z','#e7c892');line('M-21 1Q-9 5 19 1',cream,1.8);art+='</g>'
+}
+for(let [x,y,a] of [[450,621,1.5],[479,622,.75],[523,589,.6],[571,545,.6],[591,549,.4],[633,551,.7],[614,517,.34],[683,523,.46],[534,485,.36],[573,495,.3],[355,653,1.4],[385,660,.6],[711,548,.7],[470,505,.5]])rock(x,y,a)
+for(let i=0;i<130;i++){
+ let x=f(322+rand()*224),y=f(581-(x-322)*.116+rand()*6);rock(x,y,.22+rand()*.45)
+}
+for(let i=0;i<85;i++){
+ let x=f(645+rand()*122),y=f(507+(x-645)*.28+rand()*10);rock(x,y,.16+rand()*.36)
+}
+for(let i=0;i<4;i++){let x=694+i*31;fir(x,476+i*3,40+f(rand()*27),'#305342')}
+for(let i=0;i<270;i++){let x=f(rand()*450+652),y=f(654-(x-652)*.25+rand()*135);line('M'+x+' '+y+'q-3 -8 3 -14m-3 14l-6 -9m6 9l8 -8',i%3?'#8f995c':'#dcb763',1.2,.7)}
+return art
+}
+document.getElementById('landscape').innerHTML=riverPrint();
+</script>
+<div class="loom" aria-hidden="true"></div>
+<div class="memory" id="memory">
+<nav aria-label="Αρχείο χωριού">
+<a href="#village"><i data-lucide="mountain-snow"></i>Ο τόπος</a>
+<a href="#history"><i data-lucide="scroll-text"></i>Ιστορία</a>
+<a href="#families"><i data-lucide="network"></i>Οικογένειες</a>
+<a href="#archive"><i data-lucide="book-open"></i>Ψηφιακό αρχείο</a>
+<a href="#ideas"><i data-lucide="sprout"></i>Προτάσεις</a>
+<a href="#sources"><i data-lucide="library-big"></i>Πηγές</a>
+</nav>
+<section id="village"><span class="tag">01　/　ΣΚΑΡΠΑΡΙ ΑΡΤΑΣ</span><h2>Το χωριό μας</h2><div class="pair"><div><p>Στη δεξιά όχθη του Αχελώου, λίγο πιο πέρα από τα Θεοδώριανα, τα σπίτια του Σκαρπαρίου κοιτάζουν προς το ποτάμι. Οι παλιότεροι το λένε Άσπρο. Χαμηλά, κοντά στο νερό, η αυλή της Αγίας Παρασκευής είναι ο τόπος όπου ξαναβρισκόμαστε στο πανηγύρι. <sup><a href="#p6">[6]</a></sup><sup><a href="#p12">[12]</a></sup><sup><a href="#p27">[27]</a></sup></p><p>Τα Θεοδώριανα βρίσκονται δυτικά, περίπου τέσσερα χιλιόμετρα σε ευθεία γραμμή. Από την Άρτα ο δρόμος περνά από το Βουργαρέλι, το Αθαμάνιο και τα Κάψαλα. <sup><a href="#p25">[25]</a></sup><sup><a href="#p27">[27]</a></sup></p>
+<a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=39.41608,21.26350" target="_blank" rel="noopener">Χάρτης οικισμού <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></div>
+<article><h3>Μόνιμοι κάτοικοι</h3><div class="numbers"><div>2001<strong>18</strong><sup><a href="#p4">[4]</a></sup></div><div>2011<strong>10</strong><sup><a href="#p3">[3]</a></sup></div><div>2021<strong>16</strong><sup><a href="#p2">[2]</a></sup></div></div>Στις απογραφές το χωριό μας καταγράφεται ως «Σκαρπάριον», στην Κοινότητα Θεοδωριάνων του Δήμου Κεντρικών Τζουμέρκων. <sup><a href="#p1">[1]</a></sup><sup><a href="#p2">[2]</a></sup></article></div><details><summary>Τα χειμαδιά και το βοϊδολίβαδο</summary><p>Για αρκετές οικογένειες από τα Θεοδώριανα ο χρόνος μοιραζόταν ανάμεσα στο βουνό και το ποτάμι. Όταν βάραινε ο χειμώνας, κατέβαζαν τα μεγάλα ζώα χαμηλότερα, στο πιο ήπιο κλίμα του Σκαρπαρίου. Από εκείνη την εποχή έμεινε στη μνήμη των κατοίκων μια λέξη που λέει πολλά για τη χρήση του τόπου, το «βοϊδολίβαδο». <sup><a href="#p6">[6]</a></sup><sup><a href="#p7">[7]</a></sup></p></details><details><summary>Πηγές και πέστροφες</summary><p>Ο Βαγγέλης Μπουργάνης, μιλώντας στο αρχείο Istorima, θυμάται πού έβρισκαν πέστροφες όταν ήταν παιδιά. Στο Σκαρπάρι κατέβαιναν εκεί όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Στην αφήγησή του χωρούν και τα χέλια που ζούσαν ανάμεσα στα χαλίκια του ποταμού. <sup><a href="#p13">[13]</a></sup></p></details><details><summary>Η Λισιά και τα παλιά περάσματα</summary><p>Στις 15 Σεπτεμβρίου 1976 η εφημερίδα «Τα Θεοδώριανα» έβαλε στην πρώτη της σελίδα μια φωτογραφία από το Σκαρπάρι. Πάνω από τον Γκούρα διακρίνεται μια ξύλινη πεζογέφυρα. Η λεζάντα τη λέει «Λισιά». Όταν φούσκωναν τα νερά και το πέρασμα προς τα Θεοδώριανα δυσκόλευε, οι κάτοικοι είχαν άλλο δρόμο. Από τη Σκάλα του Κουρλίγκα πήγαιναν προς τα Κάψαλα και το Αθαμάνιο. <sup><a href="#p8">[8]</a></sup><sup><a href="#p6">[6]</a></sup></p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το μικρό πανηγύρι στην αυλή της Αγίας Παρασκευής είναι από τις εικόνες που κατέγραψε ο Δημήτρης Στεργιούλης το 2007. Λίγο παραπέρα, κοντά στο σμίξιμο των δύο ποταμών, περιγράφει το καφενείο κάτω από τα πλατάνια. Για τους ταξιδιώτες του δρόμου Άρτας–Τρικάλων η στάση εκεί συνδέθηκε με τη φρέσκια πέστροφα. <sup><a href="#p6">[6]</a></sup><sup><a href="#p18">[18]</a></sup><sup><a href="#p19">[19]</a></sup></p></details><details><summary>Τοπωνύμια και μονοπάτια</summary><p>Τα Καραχαλέικα είναι μια μικρή ομάδα σπιτιών στην απόληξη του φαραγγιού της Αγίας Τριάδας. Η παλιά διαδρομή από το Σκαρπάρι προς τον Ξέρακα και τα Θεοδώριανα πέρασε και στις καταγραφές της Terra Pindus. Οι αναφορές σε προσήμανση αφορούν την εποχή της καταγραφής. Ελέγξτε την κατάσταση της διαδρομής πριν ξεκινήσετε. <sup><a href="#p6">[6]</a></sup><sup><a href="#p15">[15]</a></sup><sup><a href="#p16">[16]</a></sup></p><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=54&amp;l=el" target="_blank" rel="noopener">Φωτογραφίες της διαδρομής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Αρχές 16ου αιώνα · Πιθανή αναφορά</b><p>Η Αναστασία Γ. Καρρά προτείνει την ταύτιση του μεζρά İskrapar με το Σκαρπάρι. Η ερμηνεία αυτή αφήνει ανοιχτό το πότε άρχισε η μόνιμη κατοίκηση.<sup><a href="#p11">[11]</a></sup></p></div><div><b>Γύρω στο 1865 · Προφορική παράδοση</b><p>Στην τοπική διήγηση που κατέγραψε ο Δημήτρης Στεργιούλης ο Γιώργος Μακρής συνδέεται με το τοπωνύμιο «ο βρος του Μακρή». Ο ίδιος συγγραφέας μεταφέρει και την ονομασία «Κλεφτοχώρι».<sup><a href="#p6">[6]</a></sup></p></div><div><b>1940 · Διοικητική αναγνώριση</b><p>Η ΕΕΤΑΑ καταγράφει την αναγνώριση του Σκαρπαρίου και την προσάρτησή του στην Κοινότητα Θεοδωριάνων. Η ημερομηνία αφορά τη διοικητική καταγραφή. Η Κοινότητα Θεοδωριάνων είχε ήδη συσταθεί το 1912. <sup><a href="#p1">[1]</a></sup></p></div><div><b>1965–1986 · Τηλέφωνο, δρόμος και ρεύμα</b><p>Ο Στεργιούλης χρονολογεί το πρώτο χειροκίνητο τηλέφωνο στο 1965, την οδική σύνδεση με τα Θεοδώριανα στο 1985 και την ηλεκτροδότηση στο 1986. Η φωτογραφία του 1976 και η ανάμνηση για το τηλέφωνο στο μαγαζί φωτίζουν την περίοδο. Για τις ακριβείς ημερομηνίες η βασική πηγή παραμένει το αφιέρωμα. Η διάνοιξη του άξονα Άρτας–Τρικάλων έγινε σε στάδια. <sup><a href="#p6">[6]</a></sup><sup><a href="#p8">[8]</a></sup><sup><a href="#p9">[9]</a></sup><sup><a href="#p10">[10]</a></sup></p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Η «Ορεινή» διηγείται πώς μια ανώνυμη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα το φθινόπωρο. Την άνοιξη εμφανίστηκαν φύλλα και λουλούδια.<sup><a href="#p10">[10]</a></sup></p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.<sup><a href="#p1">[1]</a></sup></p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
 <span class="tag">03　/　ΟΙΚΟΓΕΝΕΙΑΚΗ ΜΝΗΜΗ</span>
 <h2>Οι οικογένειες του Σκαρπαρίου</h2>
 <p>Πώς θα έμοιαζε ένα γενεαλογικό δέντρο για κάθε οικογένεια του χωριού; Στο παράδειγμα βλέπετε ένα ζευγάρι, τα δύο παιδιά του και τέσσερα εγγόνια. Επιλέξτε ένα όνομα για να δείτε τις συγγένειες.</p>
@@ -433,12 +528,12 @@
 <button id="saveTree">Λήψη δέντρου σε TXT</button>
 <p>Για το δημόσιο αρχείο προτείνουμε ξεχωριστή σελίδα ανά οικογένεια, με πηγές και έλεγχο από την ίδια. Για ζώντα πρόσωπα ζητάμε πρώτα τη συγκατάθεσή τους. Στα δημόσια παραδείγματα παραλείπουμε στοιχεία ανηλίκων.</p>
 </section>
-<section id="archive"><span class="tag">04　/　ΨΗΦΙΑΚΟ ΑΡΧΕΙΟ</span><h2>Οι άνθρωποι και οι φωνές του χωριού</h2><div class="pair"><article><h3>Το τηλέφωνο στο μαγαζί</h3>«Εδώ Σκαρπάρι, εδώ Μπάρμπα Κώστας, λέγετε». Έτσι θυμούνται οι δικοί του τον Κωνσταντίνο Κουτσούκη να σηκώνει το τηλέφωνο στο μαγαζί του. Σε αποχαιρετιστήριο κείμενο που δημοσίευσαν «Τα Θεοδώριανα» μετά τον θάνατό του το 1996, η φωνή αυτή σώζεται μαζί με τις αναμνήσεις από τη φιλοξενία του. <sup><a href="#p9">[9]</a></sup></article><article><h3>Το σχολείο και το κλαρίνο</h3>Εργασία του Ιωάννη Κρανίδη στο Πανεπιστήμιο Ιωαννίνων αναφέρει σχολείο στο Σκαρπάρι που είχε σταματήσει να λειτουργεί κατά τη συγγραφή, καθώς και την ενορία της Αγίας Παρασκευής. Στην ίδια εργασία ο Βαγγέλης Κουτσοκόστας καταγράφεται ως κλαρινίστας από το Σκαρπάρι που έπαιζε στο πανηγύρι των Θεοδωριάνων.<sup><a href="#p12">[12]</a></sup></article></div><h3 style="margin-top:32px">Από το αρχείο</h3><div class="tiles"><article><h3>1976 · Η Λισιά</h3>Η ξύλινη πεζογέφυρα στο πρωτοσέλιδο της εφημερίδας «Τα Θεοδώριανα».<p><a href="https://ehm-admin.repository.gr/files/original/2bcb06b536bb1d23d3b1c05c41d708c7f96d864f.pdf#page=1" target="_blank" rel="noopener">Άνοιγμα πηγής ↗</a></p></article><article><h3>2007 · Το χωριό</h3>Ο Δημήτρης Στεργιούλης φωτογραφίζει τον οικισμό, την εκκλησία και τους ανθρώπους του.<p><a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">Άνοιγμα πηγής ↗</a></p></article><article><h3>2011 · Ο Άσπρος</h3>Βίντεο του Αυγούστου από τις όχθες του Αχελώου στο Σκαρπάρι.<p><a href="https://www.youtube.com/watch?v=GJp40HXygHA" target="_blank" rel="noopener">Άνοιγμα πηγής ↗</a></p></article><article><h3>Μαρτυρία</h3>Ο Βαγγέλης Μπουργάνης θυμάται τα παιδικά του χρόνια και το ψάρεμα στην πηγή.<p><a href="https://archive.istorima.org/interviews/EL-19269" target="_blank" rel="noopener">Άνοιγμα πηγής ↗</a></p></article><article><h3>Τα σπίτια μας</h3>Η «Ορεινή» καταγράφει 26 κατοικίες στο Σκαρπάρι στην απογραφή του 2011.<p><a href="https://theodoriana.com/wp-content/uploads/2007/03/28.pdf#page=8" target="_blank" rel="noopener">Άνοιγμα πηγής ↗</a></p></article><article><h3>Παλιές στράτες</h3>Η Terra Pindus καταγράφει τη σύνδεση του χωριού με τα Θεοδώριανα και το Αυτί.<p><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=123&amp;l=el" target="_blank" rel="noopener">Άνοιγμα πηγής ↗</a></p></article></div><details><summary>Περιβάλλον και δημόσια έργα</summary><h3>Ύδρευση</h3><p>Το 2007 αναφέρονταν δυσκολίες υδροδότησης. Υπάρχει δημοτική διακήρυξη για εξωτερικό δίκτυο, υδρομάστευση και προσβάσεις. Σε κείμενο του 2019 ο Δημήτριος Σφώρος αναφέρει δεξαμενή και 1.500 μέτρα νέου δικτύου. Οι πηγές έχουν διαφορετικό χαρακτήρα και δεν αρκούν για να συνδεθούν όλες οι παρεμβάσεις με μία σύμβαση ή να περιγραφεί η σημερινή κατάσταση. <sup><a href="#p6">[6]</a></sup><sup><a href="#p20">[20]</a></sup><sup><a href="#p21">[21]</a></sup></p><h3>Ρέμα Σκαρπάρι · Δεκέμβριος 2025</h3><p>Για το έργο 0,31 MW, το EpirusPost στις 5 Δεκεμβρίου 2025 αναφέρει αρνητικές θέσεις του τοπικού και του δημοτικού συμβουλίου. Στις 12 Δεκεμβρίου η αρμόδια επιτροπή της Περιφέρειας Ηπείρου γνωμοδότησε θετικά επί της μελέτης περιβαλλοντικών επιπτώσεων. Η ΕΡΤ συνοψίζει και τις επισημάνσεις για τη θερινή λειτουργία και την απομάκρυνση κατασκευών. <sup><a href="#p22">[22]</a></sup><sup><a href="#p23">[23]</a></sup><sup><a href="#p24">[24]</a></sup></p><p>Οι παραπάνω γνωμοδοτήσεις αφορούν τη μελέτη με ΠΕΤ 2509010621. Η καταγραφή δεν επιβεβαιώνει τελική αδειοδότηση ή κατασκευή.</p></details></section><section id="ideas"><span class="tag">05　/　ΙΔΕΕΣ ΠΡΟΣ ΣΥΖΗΤΗΣΗ</span><h2>Πώς μπορούμε να εμπλουτίσουμε το αρχείο;</h2><p>Οι παρακάτω ιδέες είναι ανοιχτές για συζήτηση με τον Σύλλογο. Δεν έχουν οριστεί ημερομηνίες.</p><div class="tiles"><article><h3>Μία οικογένεια, ένα δέντρο</h3>Ένα μέλος κάθε οικογένειας συγκεντρώνει τις συγγένειες, καταγράφει τις πηγές και ελέγχει τις άδειες πριν από τη δημοσίευση.</article><article><h3>Τότε και σήμερα</h3>Να βρούμε το σημείο της Λισιάς και να το φωτογραφίσουμε από τη γωνία της λήψης του 1976.</article><article><h3>Οι φωνές των παλιών</h3>Με άδεια των αφηγητών, να ηχογραφήσουμε ιστορίες για το σχολείο, το πρώτο τηλέφωνο και το πανηγύρι.</article><article><h3>Χάρτης τοπωνυμίων</h3>Μια κοινή βόλτα για να σημειώσουμε τα Καραχαλέικα, τις πηγές και τις παλιές ονομασίες των περασμάτων.</article><article><h3>Το τραπέζι της γιορτής</h3>Να συγκεντρώσουμε συνταγές και αναμνήσεις από τις οικογένειες που ετοίμαζαν το πανηγύρι.</article><article><h3>Τα δέντρα στον δρόμο</h3>Ποιος έχει φωτογραφίες από τα ζωγραφισμένα δέντρα πριν και μετά την άνοιξη του 2009;</article></div><p>Για μια φωτογραφία σημειώστε τον δημιουργό, τον τόπο, τη χρονολογία και ποιος επιτρέπει τη δημοσίευση. Παραδώστε το υλικό στην Προσωρινή Διοικούσα Επιτροπή.</p><button onclick="switchPage('contact')">Ετοιμάστε μια πρόταση</button></section><section id="sources"><span class="tag">06　/　ΤΕΚΜΗΡΙΩΣΗ</span><h2>Πηγές και αναγνώσματα</h2><details><summary>Εμφάνιση πηγών και συνδέσμων</summary><ol><li id="p1"><a href="https://eetaa.gr/eetaa/metaboles/dkmet_details.php?id=2470" target="_blank" rel="noopener">ΕΕΤΑΑ • Διοικητικές μεταβολές Κοινότητας Θεοδωριάνων ↗</a></li><li id="p2"><a href="https://www.statistics.gr/documents/20181/17286366/FEK-2024-Tefxos-B-02090.pdf#page=1" target="_blank" rel="noopener">ΕΛΣΤΑΤ • ΦΕΚ Β΄ 2090/7.4.2024 ↗</a></li><li id="p3"><a href="https://www.statistics.gr/documents/20181/1210503/FEK_monimos_rev.pdf/125204a0-726f-46fe-a141-302d9e7a38dc#page=1" target="_blank" rel="noopener">ΕΛΣΤΑΤ • Αναθεωρημένα αποτελέσματα 2011 ↗</a></li><li id="p4"><a href="https://mirc.ntua.gr/foundation/db/epirus_db/4%20Arta/4_k1_K_Theodorianwn/4_k1_K_Theodorianwn.htm" target="_blank" rel="noopener">ΕΜΠ • Βάση δεδομένων Ηπείρου ↗</a></li><li id="p5"><a href="https://theodoriana.com/wp-content/uploads/2007/03/28.pdf#page=8" target="_blank" rel="noopener">Ορεινή • Άνοιξη–Καλοκαίρι 2011, σ. 8 ↗</a></li><li id="p6"><a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">Δημήτρης Στεργιούλης • Σκαρπάρι, 11.10.2007 ↗</a></li><li id="p7"><a href="https://theodoriana.com/wp-content/uploads/2007/03/%CE%A6%CE%A5%CE%9B%CE%9B%CE%9F-20.pdf#page=5" target="_blank" rel="noopener">Ορεινή • Φύλλο 20, σ. 5 ↗</a></li><li id="p8"><a href="https://ehm-admin.repository.gr/files/original/2bcb06b536bb1d23d3b1c05c41d708c7f96d864f.pdf#page=1" target="_blank" rel="noopener">Τα Θεοδώριανα • Φύλλο 57, 15.9.1976 ↗</a></li><li id="p9"><a href="https://ehm-admin.repository.gr/files/original/ae73821f70f0c09af84d5bff870f8ed9629b037f.pdf#page=2" target="_blank" rel="noopener">Τα Θεοδώριανα • Μνήμη Κωνσταντίνου Κουτσούκη ↗</a></li><li id="p10"><a href="https://theodoriana.com/wp-content/uploads/2007/03/oreini-24.pdf#page=2" target="_blank" rel="noopener">Ορεινή • Φύλλο 24, 2009 ↗</a></li><li id="p11"><a href="https://doxesdespotatou.com/wp-content/uploads/2024/03/%CE%9F%CE%B8%CF%89%CE%BC%CE%B1%CE%BD%CE%B9%CE%BA%CF%8C-%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B9%CF%87%CE%BF-TD367.pdf#page=19" target="_blank" rel="noopener">Αναστασία Γ. Καρρά • Ο Καζάς της Άρτας ↗</a></li><li id="p12"><a href="https://olympias.lib.uoi.gr/jspui/bitstream/123456789/39646/1/%CE%9A%CE%A1%CE%91%CE%9D%CE%99%CE%94%CE%97%CE%A3%20%CE%99%CE%A9%CE%91%CE%9D%CE%9D%CE%97%CE%A3%20-%20%CE%9C%CE%9F%CE%A5%CE%A3%CE%99%CE%9A%CE%A9%CE%9D%20%CE%A3%CE%A0%CE%9F%CE%A5%CE%94%CE%A9%CE%9D.pdf#page=63" target="_blank" rel="noopener">Ιωάννης Κρανίδης • Πανεπιστήμιο Ιωαννίνων, Μουσικές Σπουδές ↗</a></li><li id="p13"><a href="https://archive.istorima.org/interviews/EL-19269" target="_blank" rel="noopener">Istorima • Συνέντευξη EL-19269 ↗</a></li><li id="p14"><a href="https://www.youtube.com/watch?v=GJp40HXygHA" target="_blank" rel="noopener">Αχελώος – Θεοδώριανα • Αύγουστος 2011 ↗</a></li><li id="p15"><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=54&amp;l=el" target="_blank" rel="noopener">Terra Pindus • Σταυρός – Ξέρακας – Σκαρπάρι ↗</a></li><li id="p16"><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=123&amp;l=el" target="_blank" rel="noopener">Terra Pindus • Σκαρπάρι – Θεοδώριανα – Αυτί ↗</a></li><li id="p17"><a href="https://epirusexplorer.com/el/tzoumerka-el/theodoriana/" target="_blank" rel="noopener">Epirus Explorer • Θεοδώριανα ↗</a></li><li id="p18"><a href="https://theodoriana.com/ass/" target="_blank" rel="noopener">Οι Ορεινοί • Ταβέρνες και καφενεία ↗</a></li><li id="p19"><a href="https://www.travel.gr/experiences/travel/theodoriana-i-elliniki-proteyoysa-to/" target="_blank" rel="noopener">Travel.gr • Θεοδώριανα ↗</a></li><li id="p20"><a href="https://www.dhmosktzoumerkwn.gr/enhmerwsh/proskliseis-prokirykseis.html?start=624" target="_blank" rel="noopener">Δήμος Κεντρικών Τζουμέρκων • Προκηρύξεις ↗</a></li><li id="p21"><a href="https://theodoriana.com/sforos-dimitrios-ypopsifios-proedros-topikis-koinotitas-theodorianon/" target="_blank" rel="noopener">Δημήτριος Σφώρος • Απολογισμός υποψηφίου ↗</a></li><li id="p22"><a href="https://www.epiruspost.gr/dimotiko-symvoylio-kentrikon-tzoyme/" target="_blank" rel="noopener">EpirusPost • 5.12.2025 ↗</a></li><li id="p23"><a href="https://php.gov.gr/wp-content/uploads/2025/12/%CF%80%CF%81%CE%B1%CE%BA%CF%84%CE%B9%CE%BA%CF%8C-%CE%BC%CE%B5-%CE%B1%CE%B4%CE%B1-9%CF%873%CE%B67%CE%BB9-%CE%B3%CF%85%CE%B2.pdf#page=31" target="_blank" rel="noopener">Περιφέρεια Ηπείρου • Πρακτικό 11, 12.12.2025 ↗</a></li><li id="p24"><a href="https://www.ertnews.gr/perifereiakoi-stathmoi/ioanina/arnitiki-gnomodotisi-gia-to-myie-mouzaki-kai-thetiki-gia-to-skarpari-apo-tin-perifereia-ipeirou/" target="_blank" rel="noopener">ΕΡΤ • Μουζάκι και Σκαρπάρι ↗</a></li><li id="p25"><a href="https://ixotisartas.gr/%CE%B1%CF%80%CE%BF%CF%86%CE%AC%CF%83%CE%B5%CE%B9%CF%82-%CF%80%CE%B5%CF%81%CE%B9%CF%86%CE%B5%CF%81%CE%B5%CE%B9%CE%B1%CE%BA%CE%AE%CF%82-%CE%B5%CF%80%CE%B9%CF%84%CF%81%CE%BF%CF%80%CE%AE%CF%82-%CF%84-4/" target="_blank" rel="noopener">Ηχώ της Άρτας • 23.7.2026 ↗</a></li><li id="p26"><a href="https://mapcarta.com/12853044" target="_blank" rel="noopener">Mapcarta • Skarpari ↗</a></li><li id="p27"><a href="https://theodoriana.com/2014-07-12-07-22-232/" target="_blank" rel="noopener">Οι Ορεινοί • Γενικά ↗</a></li></ol></details><a href="#memory">↑ Επιστροφή στο μενού του χωριού</a></section></div>
+<section id="archive"><span class="tag">04　/　ΨΗΦΙΑΚΟ ΑΡΧΕΙΟ</span><h2>Οι άνθρωποι και οι φωνές του χωριού</h2><div class="pair"><article><h3>Το τηλέφωνο στο μαγαζί</h3>«Εδώ Σκαρπάρι, εδώ Μπάρμπα Κώστας, λέγετε». Έτσι θυμούνται οι δικοί του τον Κωνσταντίνο Κουτσούκη να σηκώνει το τηλέφωνο στο μαγαζί του. Σε αποχαιρετιστήριο κείμενο που δημοσίευσαν «Τα Θεοδώριανα» μετά τον θάνατό του το 1996, η φωνή αυτή σώζεται μαζί με τις αναμνήσεις από τη φιλοξενία του. <sup><a href="#p9">[9]</a></sup></article><article><h3>Το σχολείο και το κλαρίνο</h3>Εργασία του Ιωάννη Κρανίδη στο Πανεπιστήμιο Ιωαννίνων αναφέρει σχολείο στο Σκαρπάρι που είχε σταματήσει να λειτουργεί κατά τη συγγραφή, καθώς και την ενορία της Αγίας Παρασκευής. Στην ίδια εργασία ο Βαγγέλης Κουτσοκόστας καταγράφεται ως κλαρινίστας από το Σκαρπάρι που έπαιζε στο πανηγύρι των Θεοδωριάνων.<sup><a href="#p12">[12]</a></sup></article></div><h3 style="margin-top:32px">Από το αρχείο</h3><div class="tiles"><article><h3>1976 · Η Λισιά</h3>Η ξύλινη πεζογέφυρα στο πρωτοσέλιδο της εφημερίδας «Τα Θεοδώριανα».<p><a href="https://ehm-admin.repository.gr/files/original/2bcb06b536bb1d23d3b1c05c41d708c7f96d864f.pdf#page=1" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>2007 · Το χωριό</h3>Ο Δημήτρης Στεργιούλης φωτογραφίζει τον οικισμό, την εκκλησία και τους ανθρώπους του.<p><a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>2011 · Ο Άσπρος</h3>Βίντεο του Αυγούστου από τις όχθες του Αχελώου στο Σκαρπάρι.<p><a href="https://www.youtube.com/watch?v=GJp40HXygHA" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>Μαρτυρία</h3>Ο Βαγγέλης Μπουργάνης θυμάται τα παιδικά του χρόνια και το ψάρεμα στην πηγή.<p><a href="https://archive.istorima.org/interviews/EL-19269" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>Τα σπίτια μας</h3>Η «Ορεινή» καταγράφει 26 κατοικίες στο Σκαρπάρι στην απογραφή του 2011.<p><a href="https://theodoriana.com/wp-content/uploads/2007/03/28.pdf#page=8" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article><article><h3>Παλιές στράτες</h3>Η Terra Pindus καταγράφει τη σύνδεση του χωριού με τα Θεοδώριανα και το Αυτί.<p><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=123&amp;l=el" target="_blank" rel="noopener">Άνοιγμα πηγής <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></p></article></div><details><summary>Περιβάλλον και δημόσια έργα</summary><h3>Ύδρευση</h3><p>Το 2007 αναφέρονταν δυσκολίες υδροδότησης. Υπάρχει δημοτική διακήρυξη για εξωτερικό δίκτυο, υδρομάστευση και προσβάσεις. Σε κείμενο του 2019 ο Δημήτριος Σφώρος αναφέρει δεξαμενή και 1.500 μέτρα νέου δικτύου. Οι πηγές έχουν διαφορετικό χαρακτήρα και δεν αρκούν για να συνδεθούν όλες οι παρεμβάσεις με μία σύμβαση ή να περιγραφεί η σημερινή κατάσταση. <sup><a href="#p6">[6]</a></sup><sup><a href="#p20">[20]</a></sup><sup><a href="#p21">[21]</a></sup></p><h3>Ρέμα Σκαρπάρι · Δεκέμβριος 2025</h3><p>Για το έργο 0,31 MW, το EpirusPost στις 5 Δεκεμβρίου 2025 αναφέρει αρνητικές θέσεις του τοπικού και του δημοτικού συμβουλίου. Στις 12 Δεκεμβρίου η αρμόδια επιτροπή της Περιφέρειας Ηπείρου γνωμοδότησε θετικά επί της μελέτης περιβαλλοντικών επιπτώσεων. Η ΕΡΤ συνοψίζει και τις επισημάνσεις για τη θερινή λειτουργία και την απομάκρυνση κατασκευών. <sup><a href="#p22">[22]</a></sup><sup><a href="#p23">[23]</a></sup><sup><a href="#p24">[24]</a></sup></p><p>Οι παραπάνω γνωμοδοτήσεις αφορούν τη μελέτη με ΠΕΤ 2509010621. Η καταγραφή δεν επιβεβαιώνει τελική αδειοδότηση ή κατασκευή.</p></details></section><section id="ideas"><span class="tag">05　/　ΙΔΕΕΣ ΠΡΟΣ ΣΥΖΗΤΗΣΗ</span><h2>Πώς μπορούμε να εμπλουτίσουμε το αρχείο;</h2><p>Οι παρακάτω ιδέες είναι ανοιχτές για συζήτηση με τον Σύλλογο. Δεν έχουν οριστεί ημερομηνίες.</p><div class="tiles"><article><h3>Μία οικογένεια, ένα δέντρο</h3>Ένα μέλος κάθε οικογένειας συγκεντρώνει τις συγγένειες, καταγράφει τις πηγές και ελέγχει τις άδειες πριν από τη δημοσίευση.</article><article><h3>Τότε και σήμερα</h3>Να βρούμε το σημείο της Λισιάς και να το φωτογραφίσουμε από τη γωνία της λήψης του 1976.</article><article><h3>Οι φωνές των παλιών</h3>Με άδεια των αφηγητών, να ηχογραφήσουμε ιστορίες για το σχολείο, το πρώτο τηλέφωνο και το πανηγύρι.</article><article><h3>Χάρτης τοπωνυμίων</h3>Μια κοινή βόλτα για να σημειώσουμε τα Καραχαλέικα, τις πηγές και τις παλιές ονομασίες των περασμάτων.</article><article><h3>Το τραπέζι της γιορτής</h3>Να συγκεντρώσουμε συνταγές και αναμνήσεις από τις οικογένειες που ετοίμαζαν το πανηγύρι.</article><article><h3>Τα δέντρα στον δρόμο</h3>Ποιος έχει φωτογραφίες από τα ζωγραφισμένα δέντρα πριν και μετά την άνοιξη του 2009;</article></div><p>Για μια φωτογραφία σημειώστε τον δημιουργό, τον τόπο, τη χρονολογία και ποιος επιτρέπει τη δημοσίευση. Παραδώστε το υλικό στην Προσωρινή Διοικούσα Επιτροπή.</p><button onclick="switchPage('contact')">Ετοιμάστε μια πρόταση</button></section><section id="sources"><span class="tag">06　/　ΤΕΚΜΗΡΙΩΣΗ</span><h2>Πηγές και αναγνώσματα</h2><details><summary>Εμφάνιση πηγών και συνδέσμων</summary><ol><li id="p1"><a href="https://eetaa.gr/eetaa/metaboles/dkmet_details.php?id=2470" target="_blank" rel="noopener">ΕΕΤΑΑ • Διοικητικές μεταβολές Κοινότητας Θεοδωριάνων <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p2"><a href="https://www.statistics.gr/documents/20181/17286366/FEK-2024-Tefxos-B-02090.pdf#page=1" target="_blank" rel="noopener">ΕΛΣΤΑΤ • ΦΕΚ Β΄ 2090/7.4.2024 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p3"><a href="https://www.statistics.gr/documents/20181/1210503/FEK_monimos_rev.pdf/125204a0-726f-46fe-a141-302d9e7a38dc#page=1" target="_blank" rel="noopener">ΕΛΣΤΑΤ • Αναθεωρημένα αποτελέσματα 2011 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p4"><a href="https://mirc.ntua.gr/foundation/db/epirus_db/4%20Arta/4_k1_K_Theodorianwn/4_k1_K_Theodorianwn.htm" target="_blank" rel="noopener">ΕΜΠ • Βάση δεδομένων Ηπείρου <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p5"><a href="https://theodoriana.com/wp-content/uploads/2007/03/28.pdf#page=8" target="_blank" rel="noopener">Ορεινή • Άνοιξη–Καλοκαίρι 2011, σ. 8 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p6"><a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">Δημήτρης Στεργιούλης • Σκαρπάρι, 11.10.2007 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p7"><a href="https://theodoriana.com/wp-content/uploads/2007/03/%CE%A6%CE%A5%CE%9B%CE%9B%CE%9F-20.pdf#page=5" target="_blank" rel="noopener">Ορεινή • Φύλλο 20, σ. 5 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p8"><a href="https://ehm-admin.repository.gr/files/original/2bcb06b536bb1d23d3b1c05c41d708c7f96d864f.pdf#page=1" target="_blank" rel="noopener">Τα Θεοδώριανα • Φύλλο 57, 15.9.1976 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p9"><a href="https://ehm-admin.repository.gr/files/original/ae73821f70f0c09af84d5bff870f8ed9629b037f.pdf#page=2" target="_blank" rel="noopener">Τα Θεοδώριανα • Μνήμη Κωνσταντίνου Κουτσούκη <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p10"><a href="https://theodoriana.com/wp-content/uploads/2007/03/oreini-24.pdf#page=2" target="_blank" rel="noopener">Ορεινή • Φύλλο 24, 2009 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p11"><a href="https://doxesdespotatou.com/wp-content/uploads/2024/03/%CE%9F%CE%B8%CF%89%CE%BC%CE%B1%CE%BD%CE%B9%CE%BA%CF%8C-%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B9%CF%87%CE%BF-TD367.pdf#page=19" target="_blank" rel="noopener">Αναστασία Γ. Καρρά • Ο Καζάς της Άρτας <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p12"><a href="https://olympias.lib.uoi.gr/jspui/bitstream/123456789/39646/1/%CE%9A%CE%A1%CE%91%CE%9D%CE%99%CE%94%CE%97%CE%A3%20%CE%99%CE%A9%CE%91%CE%9D%CE%9D%CE%97%CE%A3%20-%20%CE%9C%CE%9F%CE%A5%CE%A3%CE%99%CE%9A%CE%A9%CE%9D%20%CE%A3%CE%A0%CE%9F%CE%A5%CE%94%CE%A9%CE%9D.pdf#page=63" target="_blank" rel="noopener">Ιωάννης Κρανίδης • Πανεπιστήμιο Ιωαννίνων, Μουσικές Σπουδές <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p13"><a href="https://archive.istorima.org/interviews/EL-19269" target="_blank" rel="noopener">Istorima • Συνέντευξη EL-19269 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p14"><a href="https://www.youtube.com/watch?v=GJp40HXygHA" target="_blank" rel="noopener">Αχελώος – Θεοδώριανα • Αύγουστος 2011 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p15"><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=54&amp;l=el" target="_blank" rel="noopener">Terra Pindus • Σταυρός – Ξέρακας – Σκαρπάρι <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p16"><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=123&amp;l=el" target="_blank" rel="noopener">Terra Pindus • Σκαρπάρι – Θεοδώριανα – Αυτί <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p17"><a href="https://epirusexplorer.com/el/tzoumerka-el/theodoriana/" target="_blank" rel="noopener">Epirus Explorer • Θεοδώριανα <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p18"><a href="https://theodoriana.com/ass/" target="_blank" rel="noopener">Οι Ορεινοί • Ταβέρνες και καφενεία <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p19"><a href="https://www.travel.gr/experiences/travel/theodoriana-i-elliniki-proteyoysa-to/" target="_blank" rel="noopener">Travel.gr • Θεοδώριανα <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p20"><a href="https://www.dhmosktzoumerkwn.gr/enhmerwsh/proskliseis-prokirykseis.html?start=624" target="_blank" rel="noopener">Δήμος Κεντρικών Τζουμέρκων • Προκηρύξεις <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p21"><a href="https://theodoriana.com/sforos-dimitrios-ypopsifios-proedros-topikis-koinotitas-theodorianon/" target="_blank" rel="noopener">Δημήτριος Σφώρος • Απολογισμός υποψηφίου <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p22"><a href="https://www.epiruspost.gr/dimotiko-symvoylio-kentrikon-tzoyme/" target="_blank" rel="noopener">EpirusPost • 5.12.2025 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p23"><a href="https://php.gov.gr/wp-content/uploads/2025/12/%CF%80%CF%81%CE%B1%CE%BA%CF%84%CE%B9%CE%BA%CF%8C-%CE%BC%CE%B5-%CE%B1%CE%B4%CE%B1-9%CF%873%CE%B67%CE%BB9-%CE%B3%CF%85%CE%B2.pdf#page=31" target="_blank" rel="noopener">Περιφέρεια Ηπείρου • Πρακτικό 11, 12.12.2025 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p24"><a href="https://www.ertnews.gr/perifereiakoi-stathmoi/ioanina/arnitiki-gnomodotisi-gia-to-myie-mouzaki-kai-thetiki-gia-to-skarpari-apo-tin-perifereia-ipeirou/" target="_blank" rel="noopener">ΕΡΤ • Μουζάκι και Σκαρπάρι <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p25"><a href="https://ixotisartas.gr/%CE%B1%CF%80%CE%BF%CF%86%CE%AC%CF%83%CE%B5%CE%B9%CF%82-%CF%80%CE%B5%CF%81%CE%B9%CF%86%CE%B5%CF%81%CE%B5%CE%B9%CE%B1%CE%BA%CE%AE%CF%82-%CE%B5%CF%80%CE%B9%CF%84%CF%81%CE%BF%CF%80%CE%AE%CF%82-%CF%84-4/" target="_blank" rel="noopener">Ηχώ της Άρτας • 23.7.2026 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p26"><a href="https://mapcarta.com/12853044" target="_blank" rel="noopener">Mapcarta • Skarpari <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p27"><a href="https://theodoriana.com/2014-07-12-07-22-232/" target="_blank" rel="noopener">Οι Ορεινοί • Γενικά <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li></ol></details><a href="#memory">↑ Επιστροφή στο μενού του χωριού</a></section></div>
 
-        <!-- 3 Κάρτες Προεπισκόπησης Ενοτήτων -->
+        <!-- Ο Σύλλογος -->
         <section class="py-14 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div style="text-align:center;margin:0 auto 34px"><img loading="lazy" src="assets/theodoron-logo.jpg" alt="Έμβλημα Σκαρπαρίου Θεοδωριάνων" style="width:min(380px,90%);margin:0 auto 20px;mix-blend-mode:multiply"><h2 style="font:600 clamp(28px,3vw,44px)/1.3 var(--serif)">Ο Σύλλογός μας</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="heritage-card rounded-3xl p-7 flex flex-col justify-between">
                         <div class="space-y-3">
                             <div class="w-12 h-12 rounded-2xl bg-forest/10 text-forest flex items-center justify-center">
@@ -819,7 +914,7 @@
                         </h3>
                     </div>
                     <p class="text-sm text-cream/80 leading-relaxed">
-                        Σκαρπάρι Άρτας, Ήπειρος. Διαφυλάσσουμε την παράδοση, προστατεύουμε το φυσικό περιβάλλον και ενώνουμε τους ανθρώπους του τόπου μας.
+                        Σκαρπάρι Θεοδωριάνων, Δήμος Κεντρικών Τζουμέρκων, Άρτα.<br><br>Η εικονογράφηση της αρχικής σελίδας είναι ελεύθερη απόδοση του τοπίου.
                     </p>
                 </div>
 
@@ -1091,8 +1186,10 @@
 
             const mobileMenu = document.getElementById('mobile-menu');
             if (mobileMenu) mobileMenu.classList.add('hidden');
+            document.getElementById('mobile-menu-btn').setAttribute('aria-expanded','false');
+            document.getElementById('explore').open=false;
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: "instant" });
             window.lucide?.createIcons();
         }
 
@@ -1331,11 +1428,34 @@
             renderSavedDrawer();
             document.getElementById('saved-count-badge').textContent = savedInterests.length;
 
-            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-                document.getElementById('mobile-menu').classList.toggle('hidden');
-            });
-
-            document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => {
+            const menu=document.getElementById('mobile-menu');
+const trigger=document.getElementById('mobile-menu-btn');
+const explore=document.getElementById('explore');
+function closeNavigation(){
+ menu.classList.add('hidden');
+ trigger.setAttribute('aria-expanded','false');
+ explore.open=false
+}
+trigger.addEventListener('click',()=>{
+ const closed=menu.classList.toggle('hidden');
+ trigger.setAttribute('aria-expanded',String(!closed));
+ if(closed) explore.open=false
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#mast'))closeNavigation();
+ else if(!e.target.closest('#explore'))explore.open=false
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(explore.open){explore.open=false;explore.querySelector('summary').focus()}
+  else if(!menu.classList.contains('hidden')){closeNavigation();trigger.focus()}
+ }
+});
+explore.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+ closeNavigation();
+ if(document.getElementById('page-home').classList.contains('hidden'))switchPage('home');
+}));
+document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => {
                 isEditingBios = !isEditingBios;
                 document.getElementById('edit-bios-label').textContent = isEditingBios ? 'Ολοκλήρωση Επεξεργασίας' : 'Επεξεργασία Βιογραφικών';
                 renderBoardMembers();
