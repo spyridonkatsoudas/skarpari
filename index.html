@@ -388,7 +388,7 @@ footer{border-top-color:#a67d4d!important}
 #tour-map .spot{background:none;border:none}
 .spot div{position:relative;text-align:center;padding:8px 0;background:#133e34;color:white;font:600 13px/1.5 var(--sans);border:2px solid #fff;border-radius:6px;box-shadow:0 3px 9px #102f2955}
 .spot div:after{content:'';position:absolute;bottom:-9px;left:calc(50% - 8px);border:8px solid transparent;border-top-color:inherit;border-bottom:0}
-.spot .selected,.spot div:hover{background:#973d26}
+.spot .village-pin,.spot div:hover{background:#973d26}
 .spot em{font:500 11px var(--sans);display:block}
 #album-dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;width:min(890px,94vw);max-height:93dvh;overflow:auto;background:#112f29;color:#fff;border-radius:10px}
 #album-dialog::backdrop{background:#031510dd}
@@ -396,6 +396,7 @@ body:has(#album-dialog[open]){overflow:hidden}
 .view-head,.view-foot{padding:10px 16px}
 .view-head{font:600 14px var(--sans);color:#f0d7a8}
 .view-foot{padding-block:20px;text-align:center}
+.viewer button:disabled{visibility:hidden}
 .viewer button{border:1px solid #fff6;background:transparent;color:white;font:24px/1 var(--sans);width:44px;height:44px;padding:0;flex-shrink:0}
 #album-title{margin:0 0 5px;color:#fff;font-size:clamp(17px,2vw,24px)}
 .viewer #media-source{color:#ecd7a8;font:13px var(--sans)}
@@ -1626,7 +1627,7 @@ const base='https://theodoriana.com/wp-content/uploads/2007/10/';
 const article='https://theodoriana.com/3022/';
 const places=[['Σκαρπάρι',39.41608,21.2635],['Θεοδώριανα',39.43563,21.21003]];
 const gallery=[
- ['Το Σκαρπάρι','skarpar-5'],['Αγία Παρασκευή','skaroar-4'],['Στην όχθη','skarpar-2'],['Η κοιλάδα','skarpar-3'],
+ ['Το Σκαρπάρι','skarpar-5'],['Αγία Παρασκευή','skaroar-4'],['Πέτρινη πρόσοψη','skarpar-2'],['Πέτρινο σπίτι','skarpar-3'],
  ['Αχελώος · Σκαρπάρι',null,'GJp40HXygHA','dsterg12 · Αύγουστος 2011',0],
  ['Θεοδώριανα Άρτας',null,'ytLqmWCvg7M','Ελληνικός Ήλιος · 2018',1]
 ].map(([title,file,yt,credit,place=0],id)=>({title,yt,credit,place,id,kind:yt?'video':'photo',thumb:yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':base+file+'-300x225.jpg',full:file?base+file+'.jpg':''}));
@@ -1648,7 +1649,7 @@ function show(){
  stage.append(frame)
  }else{
  const pic=new Image();pic.alt=item.title;
- pic.onerror=()=>{if(pic.src!==item.thumb)pic.src=item.thumb;else stage.replaceChildren('Ανοίξτε τη φωτογραφία στην πηγή παρακάτω.')};
+ pic.onerror=()=>{if(!pic.isConnected)return;if(pic.src!==item.thumb)pic.src=item.thumb;else stage.replaceChildren('Ανοίξτε τη φωτογραφία στην πηγή παρακάτω.')};
  pic.src=item.full;stage.append(pic)
  }
  by('next-item').disabled=by('back-item').disabled=sequence.length===1;
@@ -1685,7 +1686,8 @@ function fallback(){
 }
 function startMap(){
  if(!window.L){fallback();return}
- const map=L.map(box,{scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
+ const map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
+ L.control.zoom({position:'bottomleft',zoomInTitle:'Μεγέθυνση',zoomOutTitle:'Σμίκρυνση'}).addTo(map);
  const bounds=places.map(p=>p.slice(1));
  const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[76,85],paddingBottomRight:[76,50],maxZoom:14,animate:false});
  reset();by('reset-view').onclick=reset;
@@ -1696,7 +1698,7 @@ function startMap(){
  }).addTo(map);
  places.forEach(([name,lat,lon],i)=>{
  const set=gallery.filter(x=>x.place===i);
- const icon=L.divIcon({className:'spot',iconSize:[122,58],iconAnchor:[61,58],html:'<div class="'+(i?'':'selected')+'">'+name+'<em>'+(i?'Βίντεο':'Φωτογραφίες · Βίντεο')+'</em></div>'});
+ const icon=L.divIcon({className:'spot',iconSize:[122,58],iconAnchor:[61,58],html:'<div class="'+(i?'':'village-pin')+'">'+name+'<em>'+(i?'Βίντεο':'Φωτογραφίες · Βίντεο')+'</em></div>'});
  const m=L.marker([lat,lon],{icon,title:name,keyboard:true}).addTo(map);
  m.getElement().setAttribute('aria-label',name+' · άνοιγμα λευκώματος');
  m.on('click',()=>openSet(set))
