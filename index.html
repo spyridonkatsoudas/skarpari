@@ -390,7 +390,12 @@ body:has(#album-dialog[open]){overflow:hidden}
 #media-stage img{width:100%;height:min(58dvh,68vw);object-fit:contain}
 #media-stage video{display:block;width:100%;height: min(64dvh,780px);object-fit:contain;background:#061a17}
 #tour-map .village-pin .pin-name{line-height:14px;padding:2px 0;white-space:normal}
-#tour-map .village-pin[title="Δημοτικό Σχολείο"] img{height:26px}
+#tour-map .village-pin .pin-pictures{display:flex;position:relative}
+#tour-map .village-pin .pin-pictures img{min-width:0;flex:1}
+#tour-map .village-pin.two-lines img{height:26px}
+#tour-map .village-pin .pin-pictures b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#123c33cc;border-radius:50%;width:20px;line-height:20px}
+#tour-map .village-pin .pin-name{font-size:10px;overflow-wrap:normal}
+
 #media-stage iframe{border:0;width:100%;aspect-ratio:16/9;max-height:60dvh}
 @media(max-width:980px){.tour-grid{grid-template-columns:1fr}#tour-map{min-height:335px}#choices{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:590px){#choices{grid-template-columns:1fr 1fr}.album{padding:10px}.map-bar{flex-wrap:wrap;font-size:12px}.map-bar button,.filter-media button{font-size:12px;padding:10px}.view-foot{padding:12px 8px}.viewer button{width:38px;height:38px}}
@@ -493,7 +498,7 @@ body:has(#album-dialog[open]){overflow:hidden}
 <section id="tour" aria-labelledby="tour-heading">
 <span class="tag">ΦΩΤΟΓΡΑΦΙΕΣ &amp; ΒΙΝΤΕΟ</span>
 <h2 id="tour-heading">Το Σκαρπάρι στον χάρτη</h2>
-<p>Πατήστε μια μικρογραφία για να ανοίξετε τη φωτογραφία ή το βίντεο. Οι κεραμιδί κουκκίδες δείχνουν τα τέσσερα σημεία λήψης. Οι πράσινες πινέζες δείχνουν κατά προσέγγιση τις τοποθεσίες των υπόλοιπων λήψεων.</p>
+<p>Πατήστε μια μικρογραφία για να ανοίξετε τη φωτογραφία ή το βίντεο. Οι κεραμιδί κουκκίδες δείχνουν τα σημεία λήψης και τη θέση του εστιατορίου. Οι πράσινες πινέζες δείχνουν κατά προσέγγιση τις τοποθεσίες των υπόλοιπων λήψεων.</p>
 <div class="tour-grid">
 <div class="map-frame">
 <div id="tour-map" aria-label="Διαδραστικός χάρτης Σκαρπαρίου"></div>
@@ -1657,10 +1662,10 @@ const by=id=>document.getElementById(id);
 const base='https://theodoriana.com/wp-content/uploads/2007/10/';
 const article='https://theodoriana.com/3022/';
 const pins=[
- {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0],offset:[47,-36]},
- {label:'Αγία Παρασκευή',point:[39.41965,21.26192],ids:[1]},
- {label:'Πέτρινα κτίσματα',point:[39.41789,21.26195],ids:[2,3]},
- {label:'Αχελώος',point:[39.41776,21.2654],ids:[4,5,6]}
+ {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0],offset:[50,-5]},
+ {label:'Αγία Παρασκευή',point:[39.41965,21.26192],ids:[1],offset:[24,-66]},
+ {label:'Πέτρινα κτίσματα',point:[39.41789,21.26195],ids:[2,3],offset:[-56,-31]},
+ {label:'Αχελώος',point:[39.41776,21.2654],ids:[4,5,6],offset:[24,-41]}
 ];
 const gallery=[
  ['Το Σκαρπάρι','skarpar-5'],['Αγία Παρασκευή','skaroar-4'],['Πέτρινη πρόσοψη','skarpar-2'],['Πέτρινο σπίτι','skarpar-3'],
@@ -1672,12 +1677,13 @@ const river=[
 ];
 gallery.push(...river,{title:'Θεοδώριανα Άρτας',kind:'video',yt:'ytLqmWCvg7M',credit:'Ελληνικός Ήλιος · 2018',place:1,thumb:'https://i.ytimg.com/vi/ytLqmWCvg7M/hqdefault.jpg'});
 const recent=[
- ['path','Στενό','Στο στενό με τα πέτρινα σπίτια',[39.41612855234166, 21.262851646982046],[-70,48]],
- ['stone','Δημοτικό Σχολείο','Δημοτικό Σχολείο',[39.41684068679678, 21.262932398620954],[-47,8]],
- ['balcony','Μπαλκόνι','Τα βουνά από το μπαλκόνι',[39.41604603866601, 21.26342090481249],[70,48]],
- ['garden','Κήπος','Από τον κήπο στην απέναντι πλαγιά',[39.41608907038135, 21.263318670295018],[0,56]],
-].map(([file,label,title,point,offset])=>{
- const photo={title,point,kind:'photo',thumb:'photos/'+file+'-small.jpg',full:'photos/'+file+'.jpg'};
+ ['path','Στενό','Στο στενό με τα πέτρινα σπίτια',[39.41612855234166, 21.262851646982046],[-70,72]],
+ ['stone','Δημοτικό Σχολείο','Δημοτικό Σχολείο',[39.41684068679678, 21.262932398620954],[-40,17]],
+ ['balcony','Μπαλκόνι','Τα βουνά από το μπαλκόνι',[39.41604603866601, 21.26342090481249],[70,72]],
+ ['garden','Κήπος','Από τον κήπο στην απέναντι πλαγιά',[39.41608907038135, 21.263318670295018],[0,76]],
+ ['petrino','Το Πέτρινο<br>Εστιατόριο','Το Πέτρινο του Αχελώου · Εστιατόριο',[39.41998963083383,21.25878756837392],[0,-59],'png'],
+].map(([file,label,title,point,offset,ext='jpg'])=>{
+ const photo={title,point,kind:'photo',thumb:'photos/'+file+'-small.jpg',full:'photos/'+file+'.'+ext};
  pins.push({label,point,offset,ids:[gallery.length]});
  gallery.push(photo);
  return photo;
@@ -1747,7 +1753,7 @@ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>display(b.data
 display('all');
 const box=by('tour-map');
 function fallback(){
- box.innerHTML='<iframe title="Χάρτης Σκαρπαρίου" src="https://www.openstreetmap.org/export/embed.html?bbox=21.258%2C39.412%2C21.271%2C39.422&amp;layer=mapnik&amp;marker=39.41608%2C21.2635"></iframe>';
+ box.innerHTML='<iframe title="Χάρτης Σκαρπαρίου" src="https://www.openstreetmap.org/export/embed.html?bbox=21.257%2C39.412%2C21.271%2C39.422&amp;layer=mapnik&amp;marker=39.41608%2C21.2635"></iframe>';
  by('reset-view').textContent='Λεύκωμα';by('reset-view').onclick=()=>openSet(gallery)
 }
 function startMap(){
@@ -1755,7 +1761,7 @@ function startMap(){
  const map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,zoomSnap:.25});
  L.control.zoom({position:'bottomleft',zoomInTitle:'Μεγέθυνση',zoomOutTitle:'Σμίκρυνση'}).addTo(map);
  const bounds=pins.map(p=>p.point);
- const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[78,85],paddingBottomRight:[56,130],maxZoom:17,animate:false});
+ const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[40,104],paddingBottomRight:[98,115],maxZoom:17,animate:false});
  reset();by('reset-view').onclick=reset;
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=0,errors=0;
@@ -1768,8 +1774,9 @@ function startMap(){
  const title=exact?set[0].title:label+' · ενδεικτική περιοχή';
  const [x,y]=offset||[0,0];
  const line=offset?'<i style="width:'+Math.hypot(x,y)+'px;transform:rotate('+Math.atan2(y,x)+'rad)"></i><em></em>':'';
- const icon=L.divIcon({className:offset?'village-pin'+(exact?' exact':''):'photo-pin',
- iconSize:offset?[64,58]:[100,74],iconAnchor:offset?[32-x,29-y]:[50,74],
+ const twoLines=['Δημοτικό Σχολείο','Αγία Παρασκευή','Πέτρινα κτίσματα'].includes(label)||label.includes('<br>');
+ const icon=L.divIcon({className:'village-pin'+(exact?' exact':'')+(twoLines?' two-lines':''),
+ iconSize:[64,58],iconAnchor:[32-x,29-y],
  html:(offset?'<span class="anchor" style="left:'+(32-x)+'px;top:'+(29-y)+'px">'+line+'</span>':'')+
  '<span class="pin-pictures">'+set.slice(0,2).map(x=>'<img alt="" src="'+x.thumb+'">').join('')+(set[0].kind==='video'?'<b>▶</b>':'')+'</span><span class="pin-name">'+label+'</span>'});
  const m=L.marker(point,{icon,title,keyboard:true,riseOnHover:true}).addTo(map);
