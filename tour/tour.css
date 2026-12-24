@@ -1,0 +1,151 @@
+/* Περιήγηση με τα πόδια στο Σκαρπάρι */
+:root{--paper:#fffaf0;--fir:#123c33;--tile:#98412a;--hair:#d6cbb6;--thread:#c4161c;--sans:'Noto Sans',system-ui,sans-serif;--serif:'Noto Serif',Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#26483f;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid #e8ac55;outline-offset:2px}
+#tour{position:fixed;inset:0;font:400 15px/1.5 var(--sans);color:var(--fir);background:#26483f;overflow:hidden;user-select:none;-webkit-user-select:none}
+#world{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+.turning #world{cursor:grabbing}
+.finger{display:none}
+
+/* Πάνω: πίσω, και δεξιά όσα κάνεις */
+.back,#tools>button,#help summary{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);color:var(--fir);border:0;border-radius:5px;font:600 15px/1 var(--sans);text-decoration:none;box-shadow:0 2px 8px #0a1f1a4d;white-space:nowrap}
+.back{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));padding-left:10px}
+.back:hover,#tools>button:hover,#help summary:hover{color:var(--tile)}
+#tools{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));display:flex;gap:8px}
+#tools #places{background:var(--fir);color:var(--paper)}
+#tools #places:hover{background:#1c5346;color:var(--paper)}
+#tools>.ic,#help summary{width:44px;padding:0;justify-content:center}
+.riding #ride{background:var(--tile);color:#fff}
+#tools.riding #ride:hover{color:#fff}
+#sound .w{display:none}
+#sound.on .w{display:inline}
+#sound.on .x{display:none}
+#help{position:relative}
+#help summary{list-style:none;cursor:pointer;font:600 21px/1 var(--serif)}
+#help summary::-webkit-details-marker{display:none}
+#help>div{position:absolute;right:0;top:54px;width:min(420px,calc(100vw - 36px));max-height:calc(100vh - 100px);overflow:auto;background:var(--paper);border-radius:5px;padding:20px 24px 16px;box-shadow:0 10px 34px #0a1f1a66;z-index:5}
+#help h2{font:600 21px/1.3 var(--serif);margin:0 0 10px}
+#help ul{margin:0 0 14px;padding:0 0 0 18px}
+#help li{margin:5px 0}
+#help p{margin:0 0 10px;font-size:14px;color:#3b574a}
+#help .src{font-size:11.5px;line-height:1.55;border-top:1px solid var(--hair);padding-top:10px;color:#5c6f63}
+#help a{color:inherit}
+
+/* Η πινακίδα κάθε σημείου */
+#sign{position:absolute;left:50%;top:max(84px,calc(env(safe-area-inset-top) + 74px));width:max-content;max-width:min(540px,88vw);transform:translate(-50%,-26px);opacity:0;transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1.1);pointer-events:none;text-align:center}
+#sign.on{opacity:1;transform:translate(-50%,0)}
+#sign b{display:inline-block;background:#0b4a92;color:#ffd91f;font:700 clamp(18px,1.7vw,25px)/1.2 var(--sans);padding:10px 22px 11px;border-radius:7px;box-shadow:inset 0 0 0 2.5px #0b4a92,inset 0 0 0 4.5px #fff,0 4px 14px #0a1f1a66}
+#sign p{margin:9px auto 0;color:#fff;font:500 15px/1.45 var(--sans);text-shadow:0 0 4px #0a1f1a,0 1px 12px #0a1f1a,0 0 2px #0a1f1a}
+
+/* Ο χάρτης */
+#mini{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:196px;height:196px;padding:0;border:5px solid var(--paper);border-radius:5px;background:#dfe5c4;box-shadow:0 3px 12px #0a1f1a59;overflow:hidden}
+#mini canvas{display:block;width:100%;height:100%}
+#mini:hover{border-color:#fff}
+
+#hint{position:absolute;left:50%;bottom:max(30px,calc(env(safe-area-inset-bottom) + 24px));transform:translate(-50%,12px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;background:#0f2f28e0;color:#fffaf0;border-radius:5px;padding:12px 20px;font:500 16px/1.4 var(--sans);text-align:center;max-width:min(660px,calc(100vw - 460px));width:max-content}
+#hint.on{opacity:1;transform:translate(-50%,0)}
+#tip{position:absolute;left:0;top:0;background:var(--paper);color:var(--fir);font:600 13px/1.3 var(--sans);padding:5px 10px;border-radius:3px;box-shadow:0 2px 8px #0a1f1a4d;pointer-events:none;white-space:nowrap}
+#stick{display:none;position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:124px;height:124px;border-radius:50%;background:#fffaf038;box-shadow:inset 0 0 0 2px #fffaf0b8;touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px #0a1f1a66}
+#stick.on{background:#fffaf05c}
+
+/* Λίστα και μεγάλος χάρτης */
+dialog{border:0;padding:0;color:var(--fir);background:var(--paper);user-select:text}
+dialog::backdrop{background:#071d17b8}
+#sheet{width:min(980px,calc(100vw - 32px));max-width:none;height:min(840px,calc(100vh - 32px));height:min(840px,calc(100dvh - 32px));max-height:none;border-radius:6px;overflow:hidden}
+#sheet .in{display:flex;flex-direction:column;height:100%}
+#sheet header{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px 28px;border-bottom:1px solid var(--hair)}
+#sheet h2{font:600 26px/1.3 var(--serif);margin:0;letter-spacing:-.01em}
+.shut{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:4px}
+.shut:hover{color:var(--tile)}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto}
+.names{overflow:auto;padding:16px 20px 20px 28px}
+#ride2{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hair);padding:4px 0 15px;font:600 15px/1.4 var(--sans);color:var(--tile);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#ride2:hover{color:var(--fir)}
+#stops{list-style:none;margin:8px 0 0;padding:0;position:relative}
+#stops:before{content:"";position:absolute;left:7px;top:22px;bottom:34px;width:2px;background:var(--thread)}
+#stops li{position:relative}
+#stops li:before{content:"";position:absolute;left:1px;top:17px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2.5px solid var(--thread)}
+#stops li.here:before{background:var(--thread)}
+#stops button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0 9px 32px}
+#stops b{display:block;font:600 16.5px/1.35 var(--sans)}
+#stops span{display:block;font:400 13.5px/1.45 var(--sans);color:#4c6558;margin-top:1px}
+#stops button:hover b{color:var(--tile)}
+#stops .here b:after{content:"Είσαι εδώ";font:500 12px/1 var(--sans);color:var(--thread);margin-left:10px}
+#big{background:#dfe5c4;height:100%;aspect-ratio:3/5;cursor:pointer;overflow:hidden}
+#big>div{position:relative}
+#big img{display:block;width:100%;height:auto}
+#you{position:absolute;width:22px;height:22px;margin:-11px;background:var(--thread);clip-path:polygon(50% 0,92% 96%,50% 74%,8% 96%);filter:drop-shadow(0 0 1px #fff)}
+.pin{position:absolute;height:26px;margin-top:-13px;border:0;background:none;padding:0;font:600 13px/26px var(--sans);color:#3b1a10;white-space:nowrap;width:0}
+.pin:before{content:"";position:absolute;left:-6px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--tile)}
+.pin{text-indent:0}
+.pin span{position:absolute;top:0;padding:0 7px;background:#fffaf0e6;border-radius:3px}
+.pin[data-side=r] span{left:13px}
+.pin[data-side=l] span{right:13px}
+.pin:hover span{background:var(--tile);color:#fff}
+
+/* Οι φωτογραφίες */
+#photo{background:#0f2f28;color:var(--paper);border-radius:6px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden}
+#photo-stage{display:grid;place-items:center;min-width:min(340px,86vw);min-height:220px}
+#photo-stage>*{display:block;max-width:calc(100vw - 24px);max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);width:auto;height:auto}
+#photo footer{display:flex;align-items:center;gap:6px;padding:8px 10px;min-height:62px}
+#photo footer p{flex:1;margin:0;text-align:center;min-width:0}
+#photo footer b{display:block;font:600 16px/1.35 var(--serif)}
+#photo footer span{font:400 13px/1.3 var(--sans);opacity:.8}
+.turn{width:44px;height:44px;border:1px solid #fffaf055;border-radius:4px;background:none;display:grid;place-items:center}
+.turn:hover,#photo .shut:hover{color:#ffd9a0}
+
+/* Όσο φορτώνει */
+#load{position:absolute;inset:0;background:#26483f;transition:opacity .85s;z-index:9}
+#load.off{opacity:0;pointer-events:none}
+#load img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#load .box{position:absolute;left:0;right:0;bottom:0;padding:clamp(120px,24vh,220px) max(6vw,24px) max(5vh,30px);background:linear-gradient(#0d2a2300,#0d2a23c9 55%,#0d2a23f0);color:var(--paper)}
+#load h1,#plain h1{font:600 clamp(32px,4.6vw,68px)/1.15 var(--serif);letter-spacing:-.025em;margin:0 0 10px}
+#load p{font:400 clamp(16px,1.3vw,20px)/1.5 var(--sans);margin:0;max-width:36em}
+#load .line{height:3px;background:#fffaf03d;margin:22px 0 10px;max-width:640px}
+#load .line i{display:block;height:100%;background:#e0393f;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+#load #load-text{font-size:14.5px;opacity:.9;font-variant-numeric:tabular-nums}
+
+#plain{position:absolute;inset:0;overflow:auto;background:var(--paper);user-select:text}
+#plain .box{max-width:900px;margin:0 auto;padding:max(9vh,40px) 24px 60px}
+#plain ul{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+#plain a{color:var(--fir)}
+#plain li img{display:block;width:100%;height:170px;object-fit:cover;margin-bottom:7px;border-radius:3px}
+
+@media(max-width:1080px){#ride span{display:none}#tools #ride{width:44px;padding:0;justify-content:center}}
+@media(pointer:coarse){
+ .mouse{display:none}.finger{display:block}
+ #stick{display:block}
+ #hint{max-width:calc(100vw - 40px)}
+}
+@media(pointer:coarse),(max-width:760px){
+ #mini{width:128px;height:128px;border-width:4px}
+ #hint{bottom:max(176px,calc(env(safe-area-inset-bottom) + 168px))}
+}
+@media(max-width:760px){
+ .back span{display:none}
+ .back{width:44px;padding:0;justify-content:center}
+ #tools{gap:6px}
+ #tools #places{padding:0 12px;font-size:14.5px}
+ #places svg{display:none}
+ .back{width:42px}
+ #tools>.ic,#help summary,#tools #ride{width:42px}
+ #sign{top:max(76px,calc(env(safe-area-inset-top) + 70px))}
+ #sign p{font-size:14px}
+ #hint{max-width:calc(100vw - 40px);font-size:15px}
+ #sheet{width:100vw;height:100vh;height:100dvh;border-radius:0}
+ #sheet header{padding:8px 8px 8px 20px}
+ #sheet h2{font-size:22px}
+ .cols{display:block;overflow:auto}
+ .names{padding:12px 20px 18px;overflow:visible}
+ #big{height:auto;width:100%}
+ .pin{font-size:12px}
+}
+@media(max-width:480px){#full{display:none!important}}
+@media(max-width:374px){.back,#tools>.ic,#help summary,#tools #ride{width:36px}.back{left:12px}#tools{right:12px;gap:5px}}
+@media(max-height:520px){#mini{width:112px;height:112px}#sign{top:66px}#stick{width:104px;height:104px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
