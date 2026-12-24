@@ -676,6 +676,11 @@ body:has(#christmas-dialog[open]){overflow:hidden}
  body.print-christmas .christmas-main{grid-template-columns:1fr 1.15fr}
 }
 </style>
+<link rel="stylesheet" href="flight/film.css?v=1">
+<script defer src="flight/delaunay.js?v=1"></script>
+<script defer src="flight/engine.js?v=1"></script>
+<script defer src="flight/film-data.js?v=1"></script>
+<script defer src="flight/film.js?v=1"></script>
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
 
@@ -703,6 +708,22 @@ body:has(#christmas-dialog[open]){overflow:hidden}
 </div>
 </header>
 <main id="page-home" class="page-section flex-1">
+<section id="flight" aria-label="Η διαδρομή από την Άρτα στο Σκαρπάρι">
+<div class="fl-view">
+<picture class="fl-start"><source media="(max-aspect-ratio:1/1)" srcset="flight/start-tall.webp"><img src="flight/start.webp" width="1600" height="800" alt="Το γεφύρι της Άρτας πάνω από τον Άραχθο, εκεί που ξεκινά ο δρόμος για το Σκαρπάρι"></picture>
+<canvas role="img" aria-label="Πτήση πάνω από τον δρόμο Άρτας, Βουργαρελίου και Αθαμανίου, γύρω από το βουνό και μέσα στο Σκαρπάρι"></canvas>
+<img class="fl-end" alt="Το στενό με τα πέτρινα σπίτια στο Σκαρπάρι" hidden>
+<div class="fl-signs" aria-hidden="true"></div>
+<div class="fl-arrival" aria-hidden="true"><div class="fl-plate"><b>Σκαρπάρι</b><small lang="en">Skarpari</small></div><i></i></div>
+<details class="fl-note"><summary>Πηγές χαρτών</summary><div>Ο δρόμος και τα σπίτια: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Τα χρώματα του εδάφους: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless - https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, επεξεργασμένα. Το ανάγλυφο: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</div></details>
+</div>
+<div class="fl-bar">
+<button type="button" id="fl-play"></button>
+<div id="fl-line" role="slider" tabindex="0" aria-label="Θέση στη διαδρομή" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg aria-hidden="true"></svg><div id="fl-ball" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.4" fill="#c4161c"/><path d="M2.5 7.5Q10 2 17.2 7.2M1.3 11.5Q9 5.5 18.6 10.8M3 15.5Q8 10.5 17.5 14.5M6 18Q3.5 10 8.5 1.5M12.5 18.4Q8.5 10 13.5 1.8" fill="none" stroke="#7d0b10" stroke-width="1.1"/></svg></div></div>
+<button type="button" id="fl-go"></button>
+</div>
+<noscript><style>.fl-bar{display:none!important}</style></noscript>
+</section>
 <section class="vista" aria-labelledby="front-title">
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><defs>
 <filter id="fine-detail" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
