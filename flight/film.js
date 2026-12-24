@@ -1,7 +1,7 @@
 /* Η διαδρομή Άρτα - Σκαρπάρι: παίζει στην αρχή της αρχικής σελίδας. */
 (()=>{'use strict';
 const root=document.getElementById('flight');if(!root)return;
-const $=q=>root.querySelector(q),F=window.SkFilm,D=59.8,V='?v=1',base='flight/';
+const $=q=>root.querySelector(q),F=window.SkFilm,D=59.8,V='?v=2',base='flight/';
 const view=$('.fl-view'),canvas=$('canvas'),endPic=$('.fl-end'),arrival=$('.fl-arrival'),bPlay=$('#fl-play'),bGo=$('#fl-go'),lineBox=$('#fl-line'),ball=$('#fl-ball');
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const interp=(T,x,a=0,b=1)=>{if(x<=T[0][a])return T[0][b];for(let i=1;i<T.length;i++)if(x<=T[i][a]){const u=(x-T[i-1][a])/((T[i][a]-T[i-1][a])||1);return T[i-1][b]+(T[i][b]-T[i-1][b])*u}return T[T.length-1][b]};
