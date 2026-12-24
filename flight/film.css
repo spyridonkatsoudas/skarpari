@@ -1,0 +1,70 @@
+/* Η διαδρομή Άρτα - Σκαρπάρι, στην αρχή της αρχικής σελίδας */
+#flight{--thread:#c4161c;--ink:#2c4a40;position:relative;display:flex;flex-direction:column;height:calc(100vh - 89px);height:calc(100svh - 89px);min-height:460px;max-height:1300px;background:#20424a;color:#fffaf0;overflow:hidden;isolation:isolate}
+#flight [hidden]{display:none!important}
+.fl-view{position:relative;flex:1;min-height:0;overflow:hidden;background:#3b6d86}
+.fl-view img,.fl-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fl-start img{object-fit:cover;object-position:50% 50%}
+.fl-end{object-fit:cover;object-position:62% 32%;opacity:0;transition:opacity .7s}
+.fl-end.on{opacity:1}
+.fl-view canvas{opacity:0;transition:opacity .9s}
+.fl-view canvas.on{opacity:1}
+
+
+/* Πινακίδες του δρόμου */
+.fl-post{position:absolute;left:0;top:0;opacity:0;transition:opacity .45s;will-change:transform;pointer-events:none}
+.fl-post.on{opacity:1}
+.fl-plate{position:absolute;left:0;bottom:44px;transform:translateX(-50%);white-space:nowrap;padding:7px 13px 8px;text-align:center;background:#0b4a92;border-radius:5px;box-shadow:inset 0 0 0 2px #0b4a92,inset 0 0 0 3.5px #fff,0 3px 9px #06202a66;font:700 17px/1.18 var(--sans);color:#ffd91f}
+.fl-plate b{display:block;font-weight:700}
+.fl-plate small{display:block;font:600 11.5px/1.25 var(--sans);color:#fff}
+.fl-post:before{content:"";position:absolute;left:-1.5px;bottom:0;width:3px;height:46px;background:linear-gradient(90deg,#f2f4f3,#8f9a9a)}
+
+/* Η πινακίδα της άφιξης */
+.fl-arrival{position:absolute;left:max(5vw,20px);bottom:-14px;transform:translateY(115%);transition:transform 1s cubic-bezier(.2,.9,.25,1.12);pointer-events:none}
+.fl-arrival.on{transform:none}
+.fl-arrival .fl-plate{position:relative;bottom:auto;transform:none;display:block;padding:clamp(12px,1.3vw,20px) clamp(22px,2.3vw,38px) clamp(13px,1.4vw,21px);border-radius:9px;box-shadow:inset 0 0 0 4px #0b4a92,inset 0 0 0 7px #fff,0 8px 24px #06202a80;font-size:clamp(31px,3.6vw,60px);line-height:1.12;letter-spacing:-.01em}
+.fl-arrival small{font-size:.52em;margin-top:.08em}
+.fl-arrival i{display:block;position:relative;height:clamp(70px,13vh,132px)}
+.fl-arrival i:before,.fl-arrival i:after{content:"";position:absolute;top:0;bottom:0;width:9px;background:linear-gradient(90deg,#eef1f0,#7f8b8b);left:21%}
+.fl-arrival i:after{left:auto;right:21%}
+
+/* Το υψόμετρο του δρόμου: η κλωστή που ξετυλίγεται */
+.fl-bar{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2vw,34px);height:104px;padding:0 max(5vw,16px);background:#fffaf0;color:var(--fir);border-bottom:1px solid var(--hair);box-shadow:0 -4px 18px #10282d30}
+.fl-bar button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;font:600 15px/1.25 var(--sans);color:var(--fir);background:none;border:0;padding:8px 4px;white-space:nowrap}
+.fl-bar button:hover{color:var(--tile)}
+.fl-bar button svg{width:15px;height:15px;fill:currentColor;flex:none}
+#fl-play{min-width:104px;justify-content:flex-start}
+#fl-go.arrived{background:var(--fir);color:#fffaf0;border-radius:5px;padding:12px 20px}
+#fl-go.arrived:hover{background:#235847;color:#fffaf0}
+#fl-line{position:relative;height:84px;cursor:pointer;touch-action:pan-y;border-radius:4px}
+#fl-line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#fl-line .ground{fill:#e9e0c9}
+#fl-line .peak{fill:#dfd5ba}
+#fl-line .ink{fill:none;stroke:#8b8a72;stroke-width:1.3}
+#fl-line .red{fill:none;stroke:var(--thread);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#fl-line text{font:500 11.5px var(--sans);fill:#5a6a5c}
+#fl-line .last{font-weight:700;fill:var(--fir)}
+#fl-ball{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px}
+#fl-ball svg{position:static;width:20px;height:20px}
+.fl-note{position:absolute;right:10px;bottom:6px;z-index:1;margin:0;font:400 10.5px/1.35 var(--sans);color:#fff;text-shadow:0 0 3px #0a262b,0 0 7px #0a262b;opacity:.88}
+.fl-note summary{list-style:none;cursor:pointer;text-align:right;padding:4px}
+.fl-note summary::-webkit-details-marker{display:none}
+.fl-note div{background:#fffaf0;color:#26382d;text-shadow:none;padding:12px 14px;max-width:min(400px,82vw);border-radius:4px;font-size:11.5px;line-height:1.55}
+.fl-note a{text-decoration:underline}
+
+@media(max-width:880px){
+ #flight{height:calc(100vh - 77px);height:calc(100svh - 77px)}
+ .fl-bar{grid-template-columns:1fr 1fr;gap:3px 12px;height:134px;padding:6px 18px 6px;align-content:center}
+ #fl-line{grid-column:1/-1;grid-row:1;height:70px}
+ #fl-play{justify-content:flex-start;min-width:0}
+ #fl-go{justify-self:end}
+ #fl-go.arrived{padding:9px 16px;min-height:40px}
+ .fl-bar button{min-height:42px}
+ .fl-plate{font-size:15px;padding:6px 11px 7px;bottom:36px}
+ .fl-plate small{font-size:10.5px}
+ .fl-post:before{height:38px}
+}
+@media(max-width:620px){#flight{height:calc(100vh - 71px);height:calc(100svh - 71px)}}
+@media(min-width:881px) and (max-height:800px){.fl-bar{height:86px}#fl-line{height:72px}.fl-arrival i{height:58px}.fl-arrival .fl-plate{font-size:clamp(28px,3vw,46px)}}
+@media(max-height:520px){#flight{min-height:300px}.fl-arrival .fl-plate{font-size:25px;padding:9px 20px 10px}.fl-arrival i{height:42px}.fl-bar{height:78px;grid-template-columns:auto minmax(0,1fr) auto;padding:0 18px}#fl-line{grid-column:auto;grid-row:auto;height:66px}}
+@media(prefers-reduced-motion:reduce){#flight *{transition:none!important}}
+@media print{#flight{display:none}}
