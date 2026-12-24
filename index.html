@@ -676,11 +676,11 @@ body:has(#christmas-dialog[open]){overflow:hidden}
  body.print-christmas .christmas-main{grid-template-columns:1fr 1.15fr}
 }
 </style>
-<link rel="stylesheet" href="flight/film.css?v=1">
-<script defer src="flight/delaunay.js?v=1"></script>
-<script defer src="flight/engine.js?v=1"></script>
-<script defer src="flight/film-data.js?v=1"></script>
-<script defer src="flight/film.js?v=1"></script>
+<link rel="stylesheet" href="flight/film.css?v=2">
+<script defer src="flight/delaunay.js?v=2"></script>
+<script defer src="flight/engine.js?v=2"></script>
+<script defer src="flight/film-data.js?v=2"></script>
+<script defer src="flight/film.js?v=2"></script>
 </head>
 <body class="font-sans antialiased selection:bg-forest selection:text-cream-light flex flex-col min-h-screen">
 
@@ -2171,7 +2171,6 @@ const base='https://theodoriana.com/wp-content/uploads/2007/10/';
 const article='https://theodoriana.com/3022/';
 const pins=[
  {label:'Το Σκαρπάρι',point:[39.41608,21.2635],ids:[0],offset:[50,-5]},
- {label:'Αγία Παρασκευή',point:[39.41965,21.26192],ids:[1],offset:[24,-66]},
  {label:'Πέτρινα κτίσματα',point:[39.41789,21.26195],ids:[2,3],offset:[-56,-31]},
  {label:'Αχελώος',point:[39.41776,21.2654],ids:[4,5,6],offset:[24,-41]}
 ];
@@ -2191,9 +2190,10 @@ const recent=[
  ['garden','Κήπος','Από τον κήπο στην απέναντι πλαγιά',[39.41608907038135, 21.263318670295018],[0,76]],
  ['petrino','Το Πέτρινο<br>Εστιατόριο','Το Πέτρινο του Αχελώου · Εστιατόριο',[39.41998963083383,21.25878756837392],[0,-59],'png'],
  ['christmas-tree','Στολισμένο<br>δέντρο','Χριστουγεννιάτικο δέντρο στο Σκαρπάρι',[39.41588888888889,21.263694444444443],[0,-64]],
-].map(([file,label,title,point,offset,ext='jpg'])=>{
+ ['agia-paraskevi','Αγία Παρασκευή','Η εκκλησία της Αγίας Παρασκευής',[39.41971,21.2619],[24,-66],'jpg',[1]],
+].map(([file,label,title,point,offset,ext='jpg',more=[]])=>{
  const photo={title,point,kind:'photo',thumb:'photos/'+file+'-small.jpg',full:'photos/'+file+'.'+ext};
- pins.push({label,point,offset,ids:[gallery.length]});
+ pins.push({label,point,offset,ids:[gallery.length,...more]});
  gallery.push(photo);
  return photo;
 });
@@ -2288,10 +2288,10 @@ function startMap(){
  const icon=L.divIcon({className:'village-pin'+(exact?' exact':'')+(twoLines?' two-lines':''),
  iconSize:[64,58],iconAnchor:[32-x,29-y],
  html:(offset?'<span class="anchor" style="left:'+(32-x)+'px;top:'+(29-y)+'px">'+line+'</span>':'')+
- '<span class="pin-pictures">'+set.slice(0,2).map(x=>'<img alt="" src="'+x.thumb+'">').join('')+(set[0].kind==='video'?'<b>▶</b>':'')+'</span><span class="pin-name">'+label+'</span>'});
+ '<span class="pin-pictures">'+set.slice(0,exact?1:2).map(x=>'<img alt="" src="'+x.thumb+'">').join('')+(set[0].kind==='video'?'<b>▶</b>':'')+'</span><span class="pin-name">'+label+'</span>'});
  const m=L.marker(point,{icon,title,keyboard:true,riseOnHover:true}).addTo(map);
  m.getElement().setAttribute('aria-label',title+' · '+(set[0].kind==='video'?'βίντεο και δύο φωτογραφίες':set.length===1?'φωτογραφία':'δύο φωτογραφίες'));
- m.on('click',()=>exact?openSet(recent,recent.indexOf(set[0])):openSet(set))
+ m.on('click',()=>exact&&set.length===1?openSet(recent,recent.indexOf(set[0])):openSet(set))
  });
  let lastWidth=box.clientWidth;
  new ResizeObserver(()=>{
