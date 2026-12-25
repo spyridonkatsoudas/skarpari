@@ -8,7 +8,7 @@ const interp=(T,x,a=0,b=1)=>{if(x<=T[0][a])return T[0][b];for(let i=1;i<T.length
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{},thrifty=!!net.saveData||/(^|-)2g|3g/.test(net.effectiveType||'');
 const able=(()=>{try{return !!window.WebGL2RenderingContext&&typeof DecompressionStream==='function'&&typeof createImageBitmap==='function'}catch{return false}})();
 let played=false,E=null,t=0,mode='idle',raf=0,last=0,seen=true,loading=null,scale=1,wantPlay=false;       // idle, load, play, pause, end, still
-const rate=t=>1+.32*ss(22,24,t)*(1-ss(45,47.5,t));
+const rate=t=>t>=30&&t<50 ? .38 : 1+.32*ss(22,24,t)*(1-ss(45,47.5,t));
 
 /* ---------- προφίλ διαδρομής ---------- */
 const NS='http://www.w3.org/2000/svg',svg=lineBox.querySelector('svg');let segs=[],prog=0;
@@ -35,12 +35,22 @@ function place(){if(!segs.length)return;let pos=null,hid=false;const x0=interp(F
   s.e.style.strokeDashoffset=s.L*(1-u);s.e.style.visibility=u>0?'':'hidden';if(u>0||!i){pos=s.e.getPointAtLength(s.L*u);hid=s.back}});
  const k=1-.62*t/D;ball.style.transform=`translate(${pos.x.toFixed(1)}px,${pos.y.toFixed(1)}px) scale(${k.toFixed(3)}) rotate(${(t*70).toFixed(0)}deg)`;
  ball.style.opacity=hid?.38:1;lineBox.setAttribute('aria-valuenow',Math.round(t/D*100));lineBox.setAttribute('aria-valuetext',place_name(t))}
-const place_name=t=>{let n='Άρτα';for(const s of F.signs)if(t>=s.a)n=s.el;return t>=31.4&&t<48?'Γύρω από το βουνό':n};
+const stopAt=t=>t>=31.4&&t<47?Math.min(12,Math.floor((t-31.4)/1.2)):-1;
+const caption=document.createElement('div');caption.className='flight-name';caption.hidden=true;view.append(caption);
+const place_name=t=>{if(stopAt(t)>=0)return window.skarpariStops[stopAt(t)][0];let n='Άρτα';for(const s of F.signs)if(t>=s.a)n=s.el;return t>=31.4&&t<48?'Προς το κέντρο του χωριού':n};
 const timeAt=x=>{const W=lineBox.clientWidth,u=clamp((x-6)/(W-12),0,1);if(u<F.xr)return interp(F.head,u,1,0);return 28.4+(u-F.xr)/(F.xv-F.xr)*(D-28.4)};
 
 /* ---------- πινακίδες ---------- */
 const layer=$('.fl-signs'),posts=F.signs.map(s=>{const p=document.createElement('div');p.className='fl-post';p.innerHTML='<div class="fl-plate"><b></b><small lang="en"></small></div>';p.querySelector('b').textContent=s.el;p.querySelector('small').textContent=s.la;layer.append(p);return p});
-function signs(){const w=view.clientWidth,h=view.clientHeight;F.signs.forEach((s,i)=>{const p=posts[i];let on=t>=s.a&&t<s.b;if(on){const q=E.project(...s.p);on=!!q&&q[0]>.05&&q[0]<.95&&q[1]>.16&&q[1]<.97;if(q){const k=clamp(1.22-q[2]/14000,.72,1.12);p.style.transform=`translate(${(q[0]*w).toFixed(1)}px,${(q[1]*h).toFixed(1)}px) scale(${k.toFixed(3)})`}}p.classList.toggle('on',on)})}
+function signs(){
+ const idx=stopAt(t);
+ caption.hidden=idx<0;
+ if(idx>=0){
+ const s=window.skarpariStops[idx];
+ if(caption.dataset.stop!==String(idx)){caption.dataset.stop=idx;caption.innerHTML='<small>Ενδεικτική θέση · '+(idx+1)+' / 13</small>'+s[0]+(s[4]?'<small>'+s[4]+'</small>':'')}
+ caption.style.opacity=Math.min(1,Math.abs(((t-31.4)%1.2)-.6)*-1/.14+.6/.14)
+ }
+ const w=view.clientWidth,h=view.clientHeight;F.signs.forEach((s,i)=>{const p=posts[i];let on=idx<0&&t>=s.a&&t<s.b;if(on){const q=E.project(...s.p);on=!!q&&q[0]>.05&&q[0]<.95&&q[1]>.16&&q[1]<.97;if(q){const k=clamp(1.22-q[2]/14000,.72,1.12);p.style.transform=`translate(${(q[0]*w).toFixed(1)}px,${(q[1]*h).toFixed(1)}px) scale(${k.toFixed(3)})`}}p.classList.toggle('on',on)})}
 
 /* ---------- καρέ ---------- */
 const small=Math.min(screen.width,screen.height)<640||(navigator.deviceMemory||8)<4;
@@ -48,7 +58,7 @@ function size(){const w=view.clientWidth,h=view.clientHeight,r=Math.min(devicePi
 const mouse=[0,0],par=[0,0];
 function paint(){size();E.st.par=t>55?par.map(v=>v*ss(55,57,t)):null;E.render(t);signs();place()}
 const full=()=>{if(!E)return;const k=scale;scale=1;paint();scale=k};        // a standing picture is always drawn at full sharpness
-let slow=[],was=0,fixed=false,gate=[[19,'t2'],[44,'t3'],[52,'photo']];
+let slow=[],was=0,fixed=false,gate=[[19,'t2'],[30,'t3'],[52,'photo']];
 function tick(now){raf=0;if(mode!=='play'||!seen){last=0;return}
  const dt=last?Math.min((now-last)/1000,.25):0;if(last){slow.push(now-last);if(slow.length>=18){const a=slow.slice().sort((x,y)=>x-y)[9];slow=[];if(!fixed){if(was&&a>was*.93){scale/=.84;fixed=true}else if(a>25&&scale>.42){was=a;scale*=.84}else was=0}if(a>330&&(fixed||scale<=.42)){stillEnd();return}}}
  last=now;let n=Math.min(t+dt*rate(t),D);for(const [g,x] of gate)if(!E.tex[x]&&n>g)n=g;t=n;
@@ -62,7 +72,7 @@ const ICON={pause:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v1
 function ui(){const end=mode==='end'||mode==='still';bPlay.innerHTML=mode==='play'?ICON.pause+'<span>Παύση</span>':end?(able?ICON.again+'<span>'+(played?'Ξανά από την Άρτα':'Δες τη διαδρομή')+'</span>':''):mode==='load'?'<span>Φορτώνει</span>':ICON.play+`<span>${t>0?'Συνέχεια':'Ξεκίνα τη διαδρομή'}</span>`;bPlay.disabled=mode==='load';bPlay.hidden=mode==='still'&&!able;
  bGo.textContent=end?'Μπες στο χωριό':'Παράλειψη';bGo.classList.toggle('arrived',end);arrival.classList.toggle('on',end||t>55.6);root.dataset.mode=mode}
 function finish(){t=D;mode='end';cancelAnimationFrame(raf);raf=0;full();ui()}
-function stillEnd(){cancelAnimationFrame(raf);raf=0;mode='still';t=D;endPic.src=endPic.src||base+'photo.webp'+V;endPic.hidden=false;requestAnimationFrame(()=>endPic.classList.add('on'));posts.forEach(p=>p.classList.remove('on'));setProg(1);place();ui()}
+function stillEnd(){caption.hidden=true;cancelAnimationFrame(raf);raf=0;mode='still';t=D;endPic.src=endPic.src||base+'photo.webp'+V;endPic.hidden=false;requestAnimationFrame(()=>endPic.classList.add('on'));posts.forEach(p=>p.classList.remove('on'));setProg(1);place();ui()}
 async function load(){if(loading)return loading;mode='load';ui();return loading=(async()=>{
  E=await SkFlight.boot(canvas,{base,v:V});setProg(.45);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();E=null;loading=null;stillEnd()},{once:true});
  const half=small||E.gl.getParameter(E.gl.MAX_TEXTURE_SIZE)<4096,pic=(n,o={})=>E.pic(n,n+'.webp',{half:half&&!o.full,...o});

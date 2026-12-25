@@ -175,7 +175,7 @@ API.boot=async function(cv,opt){
   tex[n]=t;return t}
  /* ---- camera ---- */
  const K=D('cam'),nc=H.cam.cols,fps=H.cam.fps,dur=H.cam.dur,cn=K.length/nc;
- function sample(t){const f=Math.min(Math.max(t*fps,0),cn-1.001),i=f|0,u=f-i,r=new Float64Array(nc),g=(j,c)=>K[Math.min(Math.max(j,0),cn-1)*nc+c];
+ function originalSample(t){const f=Math.min(Math.max(t*fps,0),cn-1.001),i=f|0,u=f-i,r=new Float64Array(nc),g=(j,c)=>K[Math.min(Math.max(j,0),cn-1)*nc+c];
   for(let c=0;c<nc;c++){const a=g(i-1,c),b=g(i,c),d=g(i+1,c),e=g(i+2,c);r[c]=c==6?b+(d-b)*u:.5*(2*b+(d-a)*u+(2*a-5*b+4*d-e)*u*u+(3*b-a-3*d+e)*u*u*u)}return r}
  const D2=Math.PI/180,clamp=(x,a,b)=>Math.min(Math.max(x,a),b),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
  const interp=(T,V,x)=>{if(x<=T[0])return V[0];for(let i=1;i<T.length;i++)if(x<=T[i]){const u=(x-T[i-1])/(T[i]-T[i-1]);return V[i-1]+(V[i]-V[i-1])*u}return V[V.length-1]};
@@ -214,6 +214,18 @@ API.boot=async function(cv,opt){
   let l=Math.hypot(...F);F=F.map(v=>v/l);let R=[-F[2],0,F[0]];l=Math.hypot(...R);R=R.map(v=>v/l);let U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]];const rl=clamp(sx*1.15+(st.roll||0)*2.4+.10*Math.sin(t*2.3),-1.05,1.05),cr=Math.cos(rl),sr=Math.sin(rl);const R2=R.map((v,i)=>v*cr-U[i]*sr),U2=U.map((v,i)=>v*cr+R[i]*sr);
   const burst=ss(-.1,.45,Math.sin(t*1.25+.6)+.5*Math.sin(t*.61+1)+(t<2.2||(t>6&&t<9)||t>54.6?.8:0)),ph=t*14.2,sw=Math.sin(ph),lag=Math.sin(ph-1.05),lg2=Math.sin(ph-1.75);gl.uniformMatrix3fv(p.u.BM,false,[...R2,...U2,...F].map(v=>v*1.3));gl.uniform3f(p.u.bp,p0[0]-st.cam[0],p0[1]-st.cam[1],p0[2]-st.cam[2]);{const B2=new Float32Array(st.VP),n=.25,fa=400,A2=-(fa+n)/(fa-n),B3=-2*fa*n/(fa-n);B2[2]=-st.F[0]*A2;B2[6]=-st.F[1]*A2;B2[10]=-st.F[2]*A2;B2[14]=B3;gl.uniformMatrix4fv(p.u.BP,false,B2)}gl.uniform4f(p.u.fl,.13+burst*(.50*sw+.04),-.05+burst*(.30*lag-.10),.03+burst*.26*lg2,.34-burst*.55*Math.cos(ph-1.2));
   gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindVertexArray(bird.v);gl.drawArrays(gl.TRIANGLES,0,bird.n)}
+ // Local metres relative to the village, north along -Z. Illustrative stops only.
+ function sample(t){
+  const c=originalSample(t), stops=window.skarpariStops;
+  if(!stops||t<=30||t>=50)return c;
+  const u=clamp((t-32)/1.2,0,12), k=Math.min(11,Math.floor(u)), a=stops[k], b=stops[k+1];
+  const f=ss(.08,.92,u-k), mix=j=>a[j]+(b[j]-a[j])*f;
+  const x=(mix(2)-21.2635)*86000,z=(39.41608-mix(1))*111000,y=mix(3);
+  const w=ss(30,32,t)*(1-ss(46.4,50,t));
+  const pose=[x,y+1150+230*Math.sin(Math.PI*f),z+650-85*(u-k-f),x,y,z,c[6],0,52];
+  for(let j=0;j<pose.length;j++)c[j]+=(pose[j]-c[j])*w;
+  return c
+ }
  const sampleCam=t=>{const c=sample(t);return [c[0],c[1],c[2]]};
  function render(t,off){const W=cv.width,Hh=cv.height,c=sample(t);const alt=c[1];st.near=t<9?.35+Math.max(0,t-6)*3:t>48?Math.max(.12,6-(t-48)*1.6):20;st.hz=t>47?3.1e-5:3.4e-5;view(c,W,Hh,off,t);let p;
   const wet=water&&t<8;if(wet){const r=target(W>>1,Hh>>1);gl.bindFramebuffer(gl.FRAMEBUFFER,r.f);st.mir=true;scene(t,r.w,r.h);st.mir=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
