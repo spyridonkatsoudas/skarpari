@@ -699,7 +699,13 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 #toponyms article:target{border-color:#915823;background:#fff7e6}
 #toponyms article a{font-size:14px;text-decoration:underline}
 .map-bar{flex-wrap:wrap}
-#show-places[hidden]{display:none}
+#tour .area-tabs{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:4px;padding:8px}
+#tour .area-tabs button{font:600 clamp(11px,2.7vw,14px)/1.25 var(--sans);padding:11px 1px;background:#e6ede7;color:#143e36}
+#tour .area-tabs button[aria-pressed=true]{background:#153e37;color:white}
+#tour-map .local-name.mountain{background:#304932}
+#tour-map .local-name.river{background:#164a67}
+#tour-map .local-name.selected-area.selected-area{background:#a50c16}
+#tour-map .village-center{white-space:nowrap;font:bold 12px sans-serif;text-shadow:1px 1px white,-1px -1px white;color:#1b3226}
 #tour-map .local-name{background:#153e37;color:white;border:1px solid white;font:600 12px/22px sans-serif;text-align:center;width:max-content!important;padding:0 6px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 5px #0005}
 #tour-map .local-name.selected-area{background:#a50c16;outline:2px solid white}
 #tour-map .local-name:hover,#tour-map .local-name:focus{z-index:9999!important;background:#823c1b}
@@ -790,11 +796,12 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <section id="tour" aria-labelledby="tour-heading">
 <span class="tag">ΦΩΤΟΓΡΑΦΙΕΣ &amp; ΒΙΝΤΕΟ</span>
 <h2 id="tour-heading">Το Σκαρπάρι στον χάρτη</h2>
-<p>Πατήστε μια μικρογραφία για να ανοίξετε τη φωτογραφία ή το βίντεο. Οι κεραμιδί κουκκίδες δείχνουν τα σημεία λήψης και τη θέση του εστιατορίου. Οι πράσινες πινέζες δείχνουν κατά προσέγγιση τις τοποθεσίες των υπόλοιπων λήψεων.</p>
+<p>Πατήστε ένα όνομα για να δείτε την περιοχή του με κόκκινο κύκλο. Οι στάσεις 1–10 ακολουθούν το βουνό και οι 11–13 τον Αχελώο. Για τις φωτογραφίες και τα βίντεο επιλέξτε «Χωριό».</p>
 <div class="tour-grid">
 <div class="map-frame">
+<div class="map-bar area-tabs" aria-label="Προβολή χάρτη"><button type="button" id="show-places" aria-pressed="false">Τοπωνύμια</button><button type="button" id="mountain-view" aria-pressed="false">Βουνό</button><button type="button" id="river-view" aria-pressed="false">Ποτάμι</button><button type="button" id="reset-view" aria-pressed="false">Χωριό</button></div>
 <div id="tour-map" aria-label="Διαδραστικός χάρτης Σκαρπαρίου"></div>
-<div class="map-bar"><button type="button" id="show-places" aria-pressed="false" hidden>Τοπωνύμια</button><a href="#toponyms">Τοπωνύμια Σκαρπαρίου</a><button type="button" id="reset-view">Όλες οι πινέζες</button><a href="https://www.google.com/maps/search/?api=1&amp;query=39.41608,21.26350" target="_blank" rel="noopener">Άνοιγμα στους Χάρτες</a></div>
+<div class="map-bar"><a href="#toponyms">Τοπωνύμια Σκαρπαρίου</a><a href="https://www.google.com/maps/search/?api=1&amp;query=39.41608,21.26350" target="_blank" rel="noopener">Άνοιγμα στους Χάρτες</a></div>
 </div>
 <div class="album">
 <div class="filter-media" aria-label="Είδος υλικού"><button data-kind="all" aria-pressed="true">Όλα</button><button data-kind="photo" aria-pressed="false">Φωτογραφίες</button><button data-kind="video" aria-pressed="false">Βίντεο</button></div>
@@ -2324,7 +2331,7 @@ function startMap(){
  }
  const markers=stops.map(([name,lat,lng,,alt],j)=>{
  const title=name+(alt?' ('+alt+')':'');
- const icon=L.divIcon({className:'local-name',iconSize:[24,24],iconAnchor:[12,12],html:'<span>'+(j+1)+'</span> '+name});
+ const icon=L.divIcon({className:'local-name '+(j<10?'mountain':'river'),iconSize:[24,24],iconAnchor:[12,12],html:'<span>'+(j+1)+'</span> '+name});
  return L.marker([lat,lng],{icon,title,riseOnHover:true}).addTo(names).bindPopup('<strong>'+title+'</strong><br>Ενδεικτική θέση<br><a href="#place-'+(j+1)+'">Διάβασε για το όνομα</a>',{autoPan:false,offset:[0,-10]})
  .on('popupopen',()=>{
  focusArea(j);map.fitBounds(rings[j].getBounds(),{paddingTopLeft:[32,155],paddingBottomRight:[50,48],maxZoom:17,animate:false})
@@ -2332,9 +2339,10 @@ function startMap(){
  });
  function layoutNames(){
  if(!map.hasLayer(names))return;
- const used=[];
+ const cp=map.latLngToContainerPoint(center.getLatLng());
+ const used=map.hasLayer(center)?[[cp.x-75,cp.x+5,cp.y-10]]:[];
  markers.forEach(m=>{
- const n=m.getElement();if(!n)return;
+ const n=m.getElement();if(!n||!map.hasLayer(m))return;
  const p=map.latLngToContainerPoint(m.getLatLng());
  const x=p.x-12,w=n.offsetWidth;
  let y=p.y-12;
@@ -2346,18 +2354,34 @@ function startMap(){
  })
  }
  map.on('zoomend moveend',layoutNames);
- const overview=()=>map.fitBounds(coords,{paddingTopLeft:[28,70],paddingBottomRight:[Math.min(126,box.clientWidth*.36),65],maxZoom:16,animate:false});
+ const center=L.marker([39.41589,21.26369],{icon:L.divIcon({className:'village-center',iconSize:[76,20],iconAnchor:[75,10],html:'Σκαρπάρι ◆'}),title:'Κέντρο Σκαρπαρίου'}).on('click',()=>by('reset-view').click());
+ let mode='all';
+ function selectMode(next){
+ mode=next;
+ for(const [id,value] of [['show-places','all'],['mountain-view','mountain'],['river-view','river'],['reset-view','village']])by(id).setAttribute('aria-pressed',String(mode===value))
+ }
+ const overview=()=>map.fitBounds(mode==='mountain'?coords.slice(0,10):mode==='river'?coords.slice(10):coords,{paddingTopLeft:[28,70],paddingBottomRight:[Math.min(126,box.clientWidth*.36),65],maxZoom:16,animate:false});
  function showNames(which){
  if(!map.hasLayer(names)){map.removeLayer(photos);names.addTo(map);note.addTo(map)}
- toggle.setAttribute('aria-pressed','true');map.closePopup();map.invalidateSize();
- if(which==='all')overview();else{markers[which].openPopup()}
+ map.closePopup();map.invalidateSize();
+ const single=Number.isInteger(Number(which));
+ selectMode(single?'all':which);
+ markers.forEach((m,j)=>{
+ const visible=mode==='all'||(mode==='mountain'?j<10:j>=10);
+ if(visible){names.addLayer(m);areas.addLayer(rings[j])}
+ else{names.removeLayer(m);areas.removeLayer(rings[j])}
+ });
+ if(mode==='mountain')names.removeLayer(center);else names.addLayer(center);
+ if(single)markers[which].openPopup();else overview();
  layoutNames()
  }
+ by('mountain-view').onclick=()=>showNames('mountain');
+ by('river-view').onclick=()=>showNames('river');
  toggle.hidden=false;toggle.onclick=()=>showNames('all');
  document.querySelectorAll('[data-stop]').forEach(a=>a.addEventListener('click',()=>showNames(a.dataset.stop)));
  const bounds=pins.map(p=>p.point);
  const reset=()=>map.fitBounds(bounds,{paddingTopLeft:[40,104],paddingBottomRight:[98,115],maxZoom:17,animate:false});
- reset();by('reset-view').onclick=()=>{map.removeLayer(names);note.remove();photos.addTo(map);toggle.setAttribute('aria-pressed','false');reset()};
+ reset();by('reset-view').onclick=()=>{map.closePopup();map.removeLayer(names);note.remove();photos.addTo(map);selectMode('village');reset()};
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
  let ok=0,errors=0;
  tiles.on('tileload',()=>ok++).on('tileerror',()=>errors++).once('load',()=>{
@@ -2378,6 +2402,7 @@ function startMap(){
  m.getElement().setAttribute('aria-label',title+' · '+(set[0].kind==='video'?'βίντεο και δύο φωτογραφίες':set.length===1?'φωτογραφία':'δύο φωτογραφίες'));
  m.on('click',()=>exact&&set.length===1?openSet(recent,recent.indexOf(set[0])):openSet(set))
  });
+ showNames('all');
  let lastWidth=box.clientWidth;
  new ResizeObserver(()=>{
  if(!box.clientWidth)return;
