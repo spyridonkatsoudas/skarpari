@@ -7,8 +7,8 @@ const clamp=(x,a,b)=>Math.min(Math.max(x,a),b),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),
 const interp=(T,x,a=0,b=1)=>{if(x<=T[0][a])return T[0][b];for(let i=1;i<T.length;i++)if(x<=T[i][a]){const u=(x-T[i-1][a])/((T[i][a]-T[i-1][a])||1);return T[i-1][b]+(T[i][b]-T[i-1][b])*u}return T[T.length-1][b]};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{},thrifty=!!net.saveData||/(^|-)2g|3g/.test(net.effectiveType||'');
 const able=(()=>{try{return !!window.WebGL2RenderingContext&&typeof DecompressionStream==='function'&&typeof createImageBitmap==='function'}catch{return false}})();
-let played=false,E=null,t=0,mode='idle',raf=0,last=0,seen=true,loading=null,scale=1,wantPlay=false;       // idle, load, play, pause, end, still
-const rate=t=>t>=30&&t<50 ? .38 : 1+.32*ss(22,24,t)*(1-ss(45,47.5,t));
+let detailReady,played=false,E=null,t=0,mode='idle',raf=0,last=0,seen=true,loading=null,scale=1,wantPlay=false;       // idle, load, play, pause, end, still
+const rate=t=>t>=30&&t<50 ? .30 : 1+.32*ss(22,24,t)*(1-ss(45,47.5,t));
 
 /* ---------- προφίλ διαδρομής ---------- */
 const NS='http://www.w3.org/2000/svg',svg=lineBox.querySelector('svg');let segs=[],prog=0;
@@ -55,10 +55,10 @@ function signs(){
  if(idx>=0){
  const s=window.skarpariStops[idx];
  const width=view.clientWidth,height=view.clientHeight;
- const outline=window.skarpariRings[idx].map(([lat,lng])=>E.project((lng-21.2635)*86000,s[3],(39.41608-lat)*111000));
+ const outline=E.sights[idx].ring.map(point=>E.project(...point));
  ring.setAttribute('points',outline.every(Boolean)?outline.map(p=>(p[0]*width).toFixed(1)+','+(p[1]*height).toFixed(1)).join(' '):'');
  if(caption.dataset.stop!==String(idx)){caption.dataset.stop=idx;caption.innerHTML='<small>Ενδεικτική θέση · '+(idx+1)+' / 13</small>'+s[0]+(s[4]?'<small>'+s[4]+'</small>':'')}
- overlay.style.opacity=caption.style.opacity=Math.min(1,Math.abs(((t-31.4)%1.2)-.6)*-1/.14+.6/.14)
+ const phase=Math.abs(t-32-idx*1.2);overlay.style.opacity=1-ss(.26,.46,phase);caption.style.opacity=1-ss(.4,.59,phase)
  }
  const w=view.clientWidth,h=view.clientHeight;F.signs.forEach((s,i)=>{const p=posts[i];let on=idx<0&&t>=s.a&&t<s.b;if(on){const q=E.project(...s.p);on=!!q&&q[0]>.05&&q[0]<.95&&q[1]>.16&&q[1]<.97;if(q){const k=clamp(1.22-q[2]/14000,.72,1.12);p.style.transform=`translate(${(q[0]*w).toFixed(1)}px,${(q[1]*h).toFixed(1)}px) scale(${k.toFixed(3)})`}}p.classList.toggle('on',on)})}
 
@@ -87,11 +87,32 @@ async function load(){if(loading)return loading;mode='load';ui();return loading=
  E=await SkFlight.boot(canvas,{base,v:V});setProg(.45);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();E=null;loading=null;stillEnd()},{once:true});
  const half=small||E.gl.getParameter(E.gl.MAX_TEXTURE_SIZE)<4096,pic=(n,o={})=>E.pic(n,n+'.webp',{half:half&&!o.full,...o});
  let k=0;const first=[pic('t4'),pic('t0'),pic('t1'),pic('td',{wrap:true,full:true}),pic('sky',{wx:true,mip:false}),pic('trees',{full:true}),pic('atlas')].map(p=>p.then(()=>setProg(.45+.55*++k/7)));
- await Promise.all(first);(async()=>{for(const n of ['t2','t3','photo'])try{await pic(n)}catch{await pic(n)}})().catch(()=>{gate=[]});
+ await Promise.all(first);
+ const fetchDetail=async n=>{try{await pic(n)}catch{await pic(n)}};
+ detailReady=fetchDetail('t2').then(()=>fetchDetail('t3'));
+ detailReady.then(()=>fetchDetail('photo')).catch(()=>{gate=[]});
  size();E.render(t);canvas.classList.add('on')})().catch(e=>{console.warn('flight',e);loading=null;E=null;stillEnd();throw e})}
 async function play(){if(!able){stillEnd();return}wantPlay=true;try{await load()}catch{return}if(!wantPlay)return;if(t>=D){t=0;par[0]=par[1]=0}endPic.classList.remove('on');mode='play';played=true;slow=[];ui();go()}
 function pause(){wantPlay=false;if(mode==='play'){mode='pause';full();ui()}}
 function seek(x){t=clamp(x,0,D);if(!E){if(mode!=='load')play();return}const was=mode;for(const [g,n] of gate)if(!E.tex[n]&&t>g)t=g;if(t>=D-.02){finish();return}if(was==='end'||was==='still'){endPic.classList.remove('on');mode='pause'}paint();ui()}
+const jumpStop=document.getElementById('view-stop');
+if(jumpStop&&able){
+ window.skarpariStops.forEach(([name],i)=>jumpStop.add(new Option((i+1)+'. '+name,i)));
+ jumpStop.parentElement.hidden=false;
+ jumpStop.onchange=async()=>{
+  if(jumpStop.value==='')return;
+  const j=Number(jumpStop.value);
+  jumpStop.value='';jumpStop.disabled=true;
+  root.scrollIntoView({block:'start',behavior:'instant'});
+  pause();cancelAnimationFrame(raf);raf=0;mode='load';ui();
+  try{
+   await load();await detailReady;
+   if(!E)return;
+   endPic.classList.remove('on');mode='pause';played=true;scale=1;
+   t=32+1.2*j;full();ui()
+  }catch{stillEnd()}finally{jumpStop.disabled=false}
+ }
+}
 bPlay.onclick=()=>mode==='play'?pause():play();
 bGo.onclick=()=>{if(mode==='end'||mode==='still'){const m=document.getElementById('mast');scrollTo({top:root.getBoundingClientRect().bottom+scrollY-(m?m.offsetHeight:0),behavior:calm?'instant':'smooth'});return}
  wantPlay=false;if(E&&E.tex.photo)finish();else stillEnd()};
