@@ -36,6 +36,12 @@ function place(){if(!segs.length)return;let pos=null,hid=false;const x0=interp(F
  const k=1-.62*t/D;ball.style.transform=`translate(${pos.x.toFixed(1)}px,${pos.y.toFixed(1)}px) scale(${k.toFixed(3)}) rotate(${(t*70).toFixed(0)}deg)`;
  ball.style.opacity=hid?.38:1;lineBox.setAttribute('aria-valuenow',Math.round(t/D*100));lineBox.setAttribute('aria-valuetext',place_name(t))}
 const stopAt=t=>t>=31.4&&t<47?Math.min(12,Math.floor((t-31.4)/1.2)):-1;
+const overlay=document.createElementNS(NS,'svg');
+overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden';
+overlay.setAttribute('aria-hidden','true');
+const ring=el('polygon',{fill:'#ff0012','fill-opacity':'.14',stroke:'#ff1522','stroke-width':4,'stroke-linejoin':'round'},overlay);
+ring.style.filter='drop-shadow(0 1px 2px #31000099)';
+view.append(overlay);
 const caption=document.createElement('div');caption.className='flight-name';caption.hidden=true;view.append(caption);
 const place_name=t=>{if(stopAt(t)>=0)return window.skarpariStops[stopAt(t)][0];let n='Άρτα';for(const s of F.signs)if(t>=s.a)n=s.el;return t>=31.4&&t<48?'Προς το κέντρο του χωριού':n};
 const timeAt=x=>{const W=lineBox.clientWidth,u=clamp((x-6)/(W-12),0,1);if(u<F.xr)return interp(F.head,u,1,0);return 28.4+(u-F.xr)/(F.xv-F.xr)*(D-28.4)};
@@ -45,10 +51,14 @@ const layer=$('.fl-signs'),posts=F.signs.map(s=>{const p=document.createElement(
 function signs(){
  const idx=stopAt(t);
  caption.hidden=idx<0;
+ overlay.style.display=idx<0?'none':'block';
  if(idx>=0){
  const s=window.skarpariStops[idx];
+ const width=view.clientWidth,height=view.clientHeight;
+ const outline=window.skarpariRings[idx].map(([lat,lng])=>E.project((lng-21.2635)*86000,s[3],(39.41608-lat)*111000));
+ ring.setAttribute('points',outline.every(Boolean)?outline.map(p=>(p[0]*width).toFixed(1)+','+(p[1]*height).toFixed(1)).join(' '):'');
  if(caption.dataset.stop!==String(idx)){caption.dataset.stop=idx;caption.innerHTML='<small>Ενδεικτική θέση · '+(idx+1)+' / 13</small>'+s[0]+(s[4]?'<small>'+s[4]+'</small>':'')}
- caption.style.opacity=Math.min(1,Math.abs(((t-31.4)%1.2)-.6)*-1/.14+.6/.14)
+ overlay.style.opacity=caption.style.opacity=Math.min(1,Math.abs(((t-31.4)%1.2)-.6)*-1/.14+.6/.14)
  }
  const w=view.clientWidth,h=view.clientHeight;F.signs.forEach((s,i)=>{const p=posts[i];let on=idx<0&&t>=s.a&&t<s.b;if(on){const q=E.project(...s.p);on=!!q&&q[0]>.05&&q[0]<.95&&q[1]>.16&&q[1]<.97;if(q){const k=clamp(1.22-q[2]/14000,.72,1.12);p.style.transform=`translate(${(q[0]*w).toFixed(1)}px,${(q[1]*h).toFixed(1)}px) scale(${k.toFixed(3)})`}}p.classList.toggle('on',on)})}
 
@@ -72,7 +82,7 @@ const ICON={pause:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v1
 function ui(){const end=mode==='end'||mode==='still';bPlay.innerHTML=mode==='play'?ICON.pause+'<span>Παύση</span>':end?(able?ICON.again+'<span>'+(played?'Ξανά από την Άρτα':'Δες τη διαδρομή')+'</span>':''):mode==='load'?'<span>Φορτώνει</span>':ICON.play+`<span>${t>0?'Συνέχεια':'Ξεκίνα τη διαδρομή'}</span>`;bPlay.disabled=mode==='load';bPlay.hidden=mode==='still'&&!able;
  bGo.textContent=end?'Μπες στο χωριό':'Παράλειψη';bGo.classList.toggle('arrived',end);arrival.classList.toggle('on',end||t>55.6);root.dataset.mode=mode}
 function finish(){t=D;mode='end';cancelAnimationFrame(raf);raf=0;full();ui()}
-function stillEnd(){caption.hidden=true;cancelAnimationFrame(raf);raf=0;mode='still';t=D;endPic.src=endPic.src||base+'photo.webp'+V;endPic.hidden=false;requestAnimationFrame(()=>endPic.classList.add('on'));posts.forEach(p=>p.classList.remove('on'));setProg(1);place();ui()}
+function stillEnd(){overlay.style.display='none';caption.hidden=true;cancelAnimationFrame(raf);raf=0;mode='still';t=D;endPic.src=endPic.src||base+'photo.webp'+V;endPic.hidden=false;requestAnimationFrame(()=>endPic.classList.add('on'));posts.forEach(p=>p.classList.remove('on'));setProg(1);place();ui()}
 async function load(){if(loading)return loading;mode='load';ui();return loading=(async()=>{
  E=await SkFlight.boot(canvas,{base,v:V});setProg(.45);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();E=null;loading=null;stillEnd()},{once:true});
  const half=small||E.gl.getParameter(E.gl.MAX_TEXTURE_SIZE)<4096,pic=(n,o={})=>E.pic(n,n+'.webp',{half:half&&!o.full,...o});

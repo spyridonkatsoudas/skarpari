@@ -678,10 +678,18 @@ body:has(#christmas-dialog[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="flight/film.css?v=2">
 <script defer src="flight/delaunay.js?v=2"></script>
-<script>window.skarpariStops=[["Κακόπετρη",39.4166,21.266,650,""],["Σπηλιά",39.4206,21.256,820,""],["Ξέρακας",39.4077,21.2411,1428,""],["Αβζιάς",39.412,21.257,910,""],["Σμίξη",39.42,21.263,600,""],["Κρανιές",39.417,21.252,1040,""],["Τσιούμα",39.416,21.259,820,""],["Περδικόβρυση",39.405,21.244,1270,""],["Κομπολούλα",39.402,21.24,1380,"Κορομυλουλιά"],["Πηγαούλα",39.403,21.248,1170,""],["Σέλιο",39.411,21.25,1060,""],["Φτέρη",39.414,21.24,1400,""],["Χιλιμόδου",39.413,21.265,650,"Χίλια μόδια"]]</script>
+<script>window.skarpariStops=[["Κομπολούλα",39.402,21.24,1380,"Κορομυλουλιά"],["Πηγαούλα",39.403,21.248,1170,""],["Περδικόβρυση",39.405,21.244,1270,""],["Ξέρακας",39.4077,21.2411,1428,""],["Φτέρη",39.414,21.24,1400,""],["Σέλιο",39.411,21.25,1060,""],["Αβζιάς",39.412,21.257,910,""],["Τσιούμα",39.416,21.259,820,""],["Κρανιές",39.417,21.252,1040,""],["Σπηλιά",39.4206,21.256,820,""],["Σμίξη",39.42,21.263,600,""],["Κακόπετρη",39.4166,21.266,650,""],["Χιλιμόδου",39.413,21.265,650,"Χίλια μόδια"]];
+/* Illustrative focus rings in metres, not surveyed boundaries. */
+window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
+ const r=j>=10?75:115;
+ return Array.from({length:48},(_,k)=>{
+ const angle=k*Math.PI/24;
+ return [lat+r*Math.cos(angle)/111000,lng+r*Math.sin(angle)/86000]
+ })
+});</script>
 <script defer src="flight/engine.js?v=13"></script>
 <script defer src="flight/film-data.js?v=2"></script>
-<script defer src="flight/film.js?v=13"></script>
+<script defer src="flight/film.js?v=14"></script>
 <style>
 .flight-name{position:absolute;pointer-events:none;left:5%;bottom:8%;color:white;background:#103b33ed;border-left:4px solid #e6bf77;padding:10px 18px;font:700 clamp(20px,3vw,38px)/1.25 Georgia,serif;border-radius:4px}
 .flight-name small{display:block;font:500 14px/1.6 sans-serif}
@@ -693,6 +701,7 @@ body:has(#christmas-dialog[open]){overflow:hidden}
 .map-bar{flex-wrap:wrap}
 #show-places[hidden]{display:none}
 #tour-map .local-name{background:#153e37;color:white;border:1px solid white;font:600 12px/22px sans-serif;text-align:center;width:max-content!important;padding:0 6px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 5px #0005}
+#tour-map .local-name.selected-area{background:#a50c16;outline:2px solid white}
 #tour-map .local-name:hover,#tour-map .local-name:focus{z-index:9999!important;background:#823c1b}
 #tour-map .local-name span{color:#ffe0a2}
 #tour-map .local-note{background:white;padding:5px 9px;border-radius:6px;color:#153e37;font:600 12px/1.4 sans-serif}
@@ -835,21 +844,21 @@ body:has(#christmas-dialog[open]){overflow:hidden}
 <button id="saveTree">Λήψη δέντρου σε TXT</button>
 <p>Για το δημόσιο αρχείο προτείνουμε ξεχωριστή σελίδα ανά οικογένεια, με πηγές και έλεγχο από την ίδια. Για ζώντα πρόσωπα ζητάμε πρώτα τη συγκατάθεσή τους. Το δέντρο της οικογένειας Κουτσούκη βασίζεται σε οικογενειακά στοιχεία. Η οικογένεια Πλατανιώτη είναι φανταστικό παράδειγμα. Οι επιλογές και το σκορ του κουίζ δεν αποθηκεύονται.</p>
 </section>
-<section id="toponyms"><span class="tag">ΑΧΕΛΩΟΣ　/　ΞΕΡΑΚΑΣ</span><h2>Τοπωνύμια Σκαρπαρίου</h2>
-<p>Από τις όχθες του Αχελώου ως τη ράχη του βουνού, ακολουθούμε τις 13 στάσεις της πτήσης. Τα ονόματα και οι παραλλαγές τους προέρχονται από την τοπική καταγραφή. Οι ερμηνείες είναι προτάσεις, εκτός όπου υπάρχει ειδική τεκμηρίωση.</p>
+<section id="toponyms"><span class="tag">ΒΟΥΝΟ　/　ΑΧΕΛΩΟΣ</span><h2>Τοπωνύμια Σκαρπαρίου</h2>
+<p>Από την Κομπολούλα πετάμε στις ράχες και στις πλαγιές του βουνού. Στη Σμίξη ακολουθούμε τον Αχελώο προς την Κακόπετρη και τη Χιλιμόδου και καταλήγουμε στο κέντρο του χωριού. Οι κόκκινοι κύκλοι δείχνουν περίπου πού βρίσκεται κάθε τοπωνύμιο. Τα όρια των περιοχών δεν έχουν αποτυπωθεί. Τα ονόματα και οι παραλλαγές τους προέρχονται από την τοπική καταγραφή. Οι ερμηνείες είναι προτάσεις, εκτός όπου υπάρχει ειδική τεκμηρίωση.</p>
 <p><a class="cta" href="#tour" data-stop="all">Όλα τα ονόματα στον χάρτη</a></p>
-<div class="tiles"><article id="place-1"><span class="tag">01 / 13</span><h3>Κακόπετρη</h3><p>Το «κακο-» και η «πέτρα» παραπέμπουν σε δύσβατο, πετρώδες πέρασμα. Η ονομασία εδώ αφορά την όχθη του Αχελώου.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%AD%CF%84%CF%81%CE%B1">Λεξικό της Κοινής Νεοελληνικής · πέτρα</a></p><a href="#tour" data-stop="0">Θέση στον χάρτη ↗</a></article>
-<article id="place-2"><span class="tag">02 / 13</span><h3>Σπηλιά</h3><p>Η λέξη δηλώνει κοιλότητα στον βράχο ή στο έδαφος. Μένει να καταγραφεί ποια σπηλιά έδωσε το όνομά της στην πλαγιά.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%80%CE%B7%CE%BB%CE%B9%CE%AC">Λεξικό της Κοινής Νεοελληνικής · σπηλιά</a></p><a href="#tour" data-stop="1">Θέση στον χάρτη ↗</a></article>
-<article id="place-3"><span class="tag">03 / 13</span><h3>Ξέρακας</h3><p>Η κορυφή καταγράφεται στα 1.428 μέτρα. Η ομοιότητα με το «ξερός» υποδηλώνει ίσως γυμνό ή άνυδρο ύψωμα. Η προέλευση παραμένει αβέβαιη.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BE%CE%B5%CF%81%CF%8C%CF%82">Λεξικό της Κοινής Νεοελληνικής · ξερός</a></p><p><a href="https://mapcarta.com/el/N6427669510">Χαρτογράφηση της κορυφής</a></p><a href="#tour" data-stop="2">Θέση στον χάρτη ↗</a></article>
-<article id="place-4"><span class="tag">04 / 13</span><h3>Αβζιάς</h3><p>Δεν βρέθηκε ασφαλής ετυμολογία. Μια παλιότερη γραφή του ονόματος σε συμβόλαιο ή η προφορά του από κατοίκους θα βοηθούσε στην έρευνα.</p><a href="#tour" data-stop="3">Θέση στον χάρτη ↗</a></article>
-<article id="place-5"><span class="tag">05 / 13</span><h3>Σμίξη</h3><p>Από το «σμίγω», δηλαδή ενώνομαι. Στη θέση που σημειώνουν οι κάτοικοι, το ρέμα συναντά τον Αχελώο κοντά στην Αγία Παρασκευή.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CE%BC%CE%AF%CE%B3%CF%89">Λεξικό της Κοινής Νεοελληνικής · σμίγω</a></p><a href="#tour" data-stop="4">Θέση στον χάρτη ↗</a></article>
-<article id="place-6"><span class="tag">06 / 13</span><h3>Κρανιές</h3><p>Πληθυντικός της κρανιάς, του δέντρου που δίνει τα κράνα. Ίσως οι κρανιές ξεχώριζαν κάποτε στο ξέφωτο.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CF%81%CE%B1%CE%BD%CE%B9%CE%AC">Λεξικό της Κοινής Νεοελληνικής · κρανιά</a></p><a href="#tour" data-stop="5">Θέση στον χάρτη ↗</a></article>
-<article id="place-7"><span class="tag">07 / 13</span><h3>Τσιούμα</h3><p>Στο Κεράσοβο της Κόνιτσας απαντά και ο τύπος «Τζιούμα» για δέντρα σε μυτερή κορυφή. Πρόκειται για ηπειρώτικο παράλληλο. Η σημασία στο Σκαρπάρι παραμένει ανοιχτή.</p><p><a href="https://www.kerasovo.gr/toponymia">Τοπωνύμια Κερασόβου</a></p><a href="#tour" data-stop="6">Θέση στον χάρτη ↗</a></article>
-<article id="place-8"><span class="tag">08 / 13</span><h3>Περδικόβρυση</h3><p>Το όνομα συνδυάζει την πέρδικα και τη βρύση. Ίσως οι πέρδικες έρχονταν εδώ για νερό.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%AD%CF%81%CE%B4%CE%B9%CE%BA%CE%B1">Λεξικό της Κοινής Νεοελληνικής · πέρδικα</a></p><a href="#tour" data-stop="7">Θέση στον χάρτη ↗</a></article>
-<article id="place-9"><span class="tag">09 / 13</span><h3>Κομπολούλα (Κορομυλουλιά)</h3><p>Η δεύτερη ονομασία παραπέμπει στην κορομηλιά. Δεν γνωρίζουμε αν το «Κομπολούλα» προήλθε από τον ίδιο τύπο.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%BF%CF%81%CE%BF%CE%BC%CE%B7%CE%BB%CE%B9%CE%AC">Λεξικό της Κοινής Νεοελληνικής · κορομηλιά</a></p><a href="#tour" data-stop="8">Θέση στον χάρτη ↗</a></article>
-<article id="place-10"><span class="tag">10 / 13</span><h3>Πηγαούλα</h3><p>Πιθανό υποκοριστικό από την οικογένεια της «πηγής» ή του «πηγαδιού». Χρειάζεται τοπική μαρτυρία για το είδος του νερού που υπήρχε εδώ.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B7%CE%B3%CE%AE">Λεξικό της Κοινής Νεοελληνικής · πηγή</a></p><a href="#tour" data-stop="9">Θέση στον χάρτη ↗</a></article>
-<article id="place-11"><span class="tag">11 / 13</span><h3>Σέλιο</h3><p>Το σημάδι δείχνει ένα άνοιγμα στο δάσος. Η μορφή του εδάφους από μόνη της δεν αρκεί για να εξηγήσει το όνομα.</p><a href="#tour" data-stop="10">Θέση στον χάρτη ↗</a></article>
-<article id="place-12"><span class="tag">12 / 13</span><h3>Φτέρη</h3><p>Η λέξη προέρχεται από την αρχαία «πτέρις». Πιθανόν το φυτό να έδωσε το όνομά του σε ολόκληρη τη ράχη.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%86%CF%84%CE%AD%CF%81%CE%B7">Λεξικό της Κοινής Νεοελληνικής · φτέρη</a></p><a href="#tour" data-stop="11">Θέση στον χάρτη ↗</a></article>
+<div class="tiles"><article id="place-1"><span class="tag">01 / 13</span><h3>Κομπολούλα (Κορομυλουλιά)</h3><p>Η δεύτερη ονομασία παραπέμπει στην κορομηλιά. Δεν γνωρίζουμε αν το «Κομπολούλα» προήλθε από τον ίδιο τύπο.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%BF%CF%81%CE%BF%CE%BC%CE%B7%CE%BB%CE%B9%CE%AC">Λεξικό της Κοινής Νεοελληνικής · κορομηλιά</a></p><a href="#tour" data-stop="0">Θέση στον χάρτη ↗</a></article>
+<article id="place-2"><span class="tag">02 / 13</span><h3>Πηγαούλα</h3><p>Πιθανό υποκοριστικό από την οικογένεια της «πηγής» ή του «πηγαδιού». Χρειάζεται τοπική μαρτυρία για το είδος του νερού που υπήρχε εδώ.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B7%CE%B3%CE%AE">Λεξικό της Κοινής Νεοελληνικής · πηγή</a></p><a href="#tour" data-stop="1">Θέση στον χάρτη ↗</a></article>
+<article id="place-3"><span class="tag">03 / 13</span><h3>Περδικόβρυση</h3><p>Το όνομα συνδυάζει την πέρδικα και τη βρύση. Ίσως οι πέρδικες έρχονταν εδώ για νερό.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%AD%CF%81%CE%B4%CE%B9%CE%BA%CE%B1">Λεξικό της Κοινής Νεοελληνικής · πέρδικα</a></p><a href="#tour" data-stop="2">Θέση στον χάρτη ↗</a></article>
+<article id="place-4"><span class="tag">04 / 13</span><h3>Ξέρακας</h3><p>Η κορυφή καταγράφεται στα 1.428 μέτρα. Η ομοιότητα με το «ξερός» υποδηλώνει ίσως γυμνό ή άνυδρο ύψωμα. Η προέλευση παραμένει αβέβαιη.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BE%CE%B5%CF%81%CF%8C%CF%82">Λεξικό της Κοινής Νεοελληνικής · ξερός</a></p><p><a href="https://mapcarta.com/el/N6427669510">Χαρτογράφηση της κορυφής</a></p><a href="#tour" data-stop="3">Θέση στον χάρτη ↗</a></article>
+<article id="place-5"><span class="tag">05 / 13</span><h3>Φτέρη</h3><p>Η λέξη προέρχεται από την αρχαία «πτέρις». Πιθανόν το φυτό να έδωσε το όνομά του σε ολόκληρη τη ράχη.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%86%CF%84%CE%AD%CF%81%CE%B7">Λεξικό της Κοινής Νεοελληνικής · φτέρη</a></p><a href="#tour" data-stop="4">Θέση στον χάρτη ↗</a></article>
+<article id="place-6"><span class="tag">06 / 13</span><h3>Σέλιο</h3><p>Το σημάδι δείχνει ένα άνοιγμα στο δάσος. Η μορφή του εδάφους από μόνη της δεν αρκεί για να εξηγήσει το όνομα.</p><a href="#tour" data-stop="5">Θέση στον χάρτη ↗</a></article>
+<article id="place-7"><span class="tag">07 / 13</span><h3>Αβζιάς</h3><p>Δεν βρέθηκε ασφαλής ετυμολογία. Μια παλιότερη γραφή του ονόματος σε συμβόλαιο ή η προφορά του από κατοίκους θα βοηθούσε στην έρευνα.</p><a href="#tour" data-stop="6">Θέση στον χάρτη ↗</a></article>
+<article id="place-8"><span class="tag">08 / 13</span><h3>Τσιούμα</h3><p>Στο Κεράσοβο της Κόνιτσας απαντά και ο τύπος «Τζιούμα» για δέντρα σε μυτερή κορυφή. Πρόκειται για ηπειρώτικο παράλληλο. Η σημασία στο Σκαρπάρι παραμένει ανοιχτή.</p><p><a href="https://www.kerasovo.gr/toponymia">Τοπωνύμια Κερασόβου</a></p><a href="#tour" data-stop="7">Θέση στον χάρτη ↗</a></article>
+<article id="place-9"><span class="tag">09 / 13</span><h3>Κρανιές</h3><p>Πληθυντικός της κρανιάς, του δέντρου που δίνει τα κράνα. Ίσως οι κρανιές ξεχώριζαν κάποτε στο ξέφωτο.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CF%81%CE%B1%CE%BD%CE%B9%CE%AC">Λεξικό της Κοινής Νεοελληνικής · κρανιά</a></p><a href="#tour" data-stop="8">Θέση στον χάρτη ↗</a></article>
+<article id="place-10"><span class="tag">10 / 13</span><h3>Σπηλιά</h3><p>Η λέξη δηλώνει κοιλότητα στον βράχο ή στο έδαφος. Μένει να καταγραφεί ποια σπηλιά έδωσε το όνομά της στην πλαγιά.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%80%CE%B7%CE%BB%CE%B9%CE%AC">Λεξικό της Κοινής Νεοελληνικής · σπηλιά</a></p><a href="#tour" data-stop="9">Θέση στον χάρτη ↗</a></article>
+<article id="place-11"><span class="tag">11 / 13</span><h3>Σμίξη</h3><p>Από το «σμίγω», δηλαδή ενώνομαι. Στη θέση που σημειώνουν οι κάτοικοι, το ρέμα συναντά τον Αχελώο κοντά στην Αγία Παρασκευή.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CE%BC%CE%AF%CE%B3%CF%89">Λεξικό της Κοινής Νεοελληνικής · σμίγω</a></p><a href="#tour" data-stop="10">Θέση στον χάρτη ↗</a></article>
+<article id="place-12"><span class="tag">12 / 13</span><h3>Κακόπετρη</h3><p>Το «κακο-» και η «πέτρα» παραπέμπουν σε δύσβατο, πετρώδες πέρασμα. Η ονομασία εδώ αφορά την όχθη του Αχελώου.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%AD%CF%84%CF%81%CE%B1">Λεξικό της Κοινής Νεοελληνικής · πέτρα</a></p><a href="#tour" data-stop="11">Θέση στον χάρτη ↗</a></article>
 <article id="place-13"><span class="tag">13 / 13</span><h3>Χιλιμόδου (Χίλια μόδια)</h3><p>Η τοπική εξήγηση «χίλια μόδια» θυμίζει το μόδι, παλιό μέτρο για σιτηρά. Δεν τεκμηριώνεται συγκεκριμένη ποσότητα συγκομιδής ή έκταση χωραφιών.</p><p><a target="_blank" rel="noopener" href="https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BC%CF%8C%CE%B4%CE%B9%CE%BF">Λεξικό της Κοινής Νεοελληνικής · μόδιο</a></p><a href="#tour" data-stop="12">Θέση στον χάρτη ↗</a></article></div></section>
 <section id="words" aria-labelledby="words-title">
 <span class="tag">Η ΝΤΟΠΙΟΛΑΛΙΑ ΤΩΝ ΤΖΟΥΜΕΡΚΩΝ</span>
@@ -2303,12 +2312,23 @@ function startMap(){
  L.control.zoom({position:'bottomleft',zoomInTitle:'Μεγέθυνση',zoomOutTitle:'Σμίκρυνση'}).addTo(map);
  const photos=L.layerGroup().addTo(map), names=L.layerGroup(), stops=window.skarpariStops, toggle=by('show-places');
  const note=L.control({position:'topleft'});
- note.onAdd=()=>{const n=L.DomUtil.create('div','local-note');n.textContent='Ενδεικτικές θέσεις · Όχι για πλοήγηση';return n};
+ note.onAdd=()=>{const n=L.DomUtil.create('div','local-note');n.textContent='Κόκκινος κύκλος · Ενδεικτική περιοχή';return n};
  const coords=stops.map(s=>s.slice(1,3));
+ const rings=window.skarpariRings.map(points=>L.polygon(points,{interactive:false,color:'#dc111b',weight:3,fillColor:'#ff1422',fillOpacity:.11}));
+ const areas=L.layerGroup(rings).addTo(names);
+ let focused=-1;
+ function focusArea(j){
+ focused=j;
+ rings.forEach((r,k)=>r.setStyle({opacity:j<0 ? .85:j===k?1:.26,weight:j===k?4:2.5,fillOpacity:j===k ? .22:j<0 ? .11:.025}));
+ markers.forEach((m,k)=>m.getElement()?.classList.toggle('selected-area',k===j))
+ }
  const markers=stops.map(([name,lat,lng,,alt],j)=>{
  const title=name+(alt?' ('+alt+')':'');
  const icon=L.divIcon({className:'local-name',iconSize:[24,24],iconAnchor:[12,12],html:'<span>'+(j+1)+'</span> '+name});
- return L.marker([lat,lng],{icon,title,riseOnHover:true}).addTo(names).bindPopup('<strong>'+title+'</strong><br>Ενδεικτική θέση<br><a href="#place-'+(j+1)+'">Διάβασε για το όνομα</a>')
+ return L.marker([lat,lng],{icon,title,riseOnHover:true}).addTo(names).bindPopup('<strong>'+title+'</strong><br>Ενδεικτική θέση<br><a href="#place-'+(j+1)+'">Διάβασε για το όνομα</a>',{autoPan:false,offset:[0,-10]})
+ .on('popupopen',()=>{
+ focusArea(j);map.fitBounds(rings[j].getBounds(),{paddingTopLeft:[32,155],paddingBottomRight:[50,48],maxZoom:17,animate:false})
+ }).on('popupclose',()=>{if(focused===j)focusArea(-1)})
  });
  function layoutNames(){
  if(!map.hasLayer(names))return;
@@ -2330,7 +2350,7 @@ function startMap(){
  function showNames(which){
  if(!map.hasLayer(names)){map.removeLayer(photos);names.addTo(map);note.addTo(map)}
  toggle.setAttribute('aria-pressed','true');map.closePopup();map.invalidateSize();
- if(which==='all')overview();else{map.setView(coords[which],16,{animate:false});markers[which].openPopup()}
+ if(which==='all')overview();else{markers[which].openPopup()}
  layoutNames()
  }
  toggle.hidden=false;toggle.onclick=()=>showNames('all');
@@ -2362,7 +2382,7 @@ function startMap(){
  new ResizeObserver(()=>{
  if(!box.clientWidth)return;
  map.invalidateSize({pan:false});
- if(Math.abs(box.clientWidth-lastWidth)>70){lastWidth=box.clientWidth;map.hasLayer(names)?overview():reset()}
+ if(Math.abs(box.clientWidth-lastWidth)>70){lastWidth=box.clientWidth;map.hasLayer(names)?(focused<0?overview():showNames(focused)):reset()}
  }).observe(box)
 }
 const lib=document.createElement('script');lib.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
