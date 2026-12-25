@@ -56,8 +56,8 @@ function signs(){
  const s=window.skarpariStops[idx];
  const width=view.clientWidth,height=view.clientHeight;
  const outline=E.sights[idx].ring.map(point=>E.project(...point));
- ring.setAttribute('points',outline.every(Boolean)?outline.map(p=>(p[0]*width).toFixed(1)+','+(p[1]*height).toFixed(1)).join(' '):'');
- if(caption.dataset.stop!==String(idx)){caption.dataset.stop=idx;caption.innerHTML='<small>Ενδεικτική θέση · '+(idx+1)+' / 13</small>'+s[0]+(s[4]?'<small>'+s[4]+'</small>':'')}
+ ring.setAttribute('stroke-dasharray',idx<10&&idx!==3?'7 5':'none');ring.setAttribute('points',outline.every(Boolean)?outline.map(p=>(p[0]*width).toFixed(1)+','+(p[1]*height).toFixed(1)).join(' '):'');
+ if(caption.dataset.stop!==String(idx)){caption.dataset.stop=idx;caption.innerHTML='<small>'+(idx<10&&idx!==3?'Πιθανή θέση':'Ενδεικτική θέση')+' · '+(idx+1)+' / 13</small>'+s[0]+(s[4]?'<small>'+s[4]+'</small>':'')}
  const phase=Math.abs(t-32-idx*1.2);overlay.style.opacity=1-ss(.26,.46,phase);caption.style.opacity=1-ss(.4,.59,phase)
  }
  const w=view.clientWidth,h=view.clientHeight;F.signs.forEach((s,i)=>{const p=posts[i];let on=idx<0&&t>=s.a&&t<s.b;if(on){const q=E.project(...s.p);on=!!q&&q[0]>.05&&q[0]<.95&&q[1]>.16&&q[1]<.97;if(q){const k=clamp(1.22-q[2]/14000,.72,1.12);p.style.transform=`translate(${(q[0]*w).toFixed(1)}px,${(q[1]*h).toFixed(1)}px) scale(${k.toFixed(3)})`}}p.classList.toggle('on',on)})}
@@ -79,7 +79,15 @@ view.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm)return;
 
 /* ---------- καταστάσεις ---------- */
 const ICON={pause:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>',play:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>',again:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1-5.7 4.1l1.9.6A4 4 0 1 0 8 4v2.6L3.900 3.300 8 0z"/></svg>'};
-function ui(){const end=mode==='end'||mode==='still';bPlay.innerHTML=mode==='play'?ICON.pause+'<span>Παύση</span>':end?(able?ICON.again+'<span>'+(played?'Ξανά από την Άρτα':'Δες τη διαδρομή')+'</span>':''):mode==='load'?'<span>Φορτώνει</span>':ICON.play+`<span>${t>0?'Συνέχεια':'Ξεκίνα τη διαδρομή'}</span>`;bPlay.disabled=mode==='load';bPlay.hidden=mode==='still'&&!able;
+const aerial=$('#aerial'),frame=aerial.querySelector('iframe');
+function satellite(mode){
+ aerial.classList.toggle('photo-only',mode==='photo');
+ for(const b of aerial.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.map===mode));
+ if(mode!=='photo'&&frame.getAttribute('src')!==frame.dataset[mode])frame.src=frame.dataset[mode]
+}
+for(const b of aerial.querySelectorAll('button'))b.onclick=()=>satellite(b.dataset.map);
+document.getElementById('see-village').onclick=()=>{wantPlay=false;stillEnd();satellite('village');root.scrollIntoView({block:'start'})};
+function ui(){const end=mode==='end'||mode==='still';aerial.hidden=!end;if(end)satellite('village');bPlay.innerHTML=mode==='play'?ICON.pause+'<span>Παύση</span>':end?(able?ICON.again+'<span>'+(played?'Ξανά από την Άρτα':'Δες τη διαδρομή')+'</span>':''):mode==='load'?'<span>Φορτώνει</span>':ICON.play+`<span>${t>0?'Συνέχεια':'Ξεκίνα τη διαδρομή'}</span>`;bPlay.disabled=mode==='load';bPlay.hidden=mode==='still'&&!able;
  bGo.textContent=end?'Μπες στο χωριό':'Παράλειψη';bGo.classList.toggle('arrived',end);arrival.classList.toggle('on',end||t>55.6);root.dataset.mode=mode}
 function finish(){t=D;mode='end';cancelAnimationFrame(raf);raf=0;full();ui()}
 function stillEnd(){overlay.style.display='none';caption.hidden=true;cancelAnimationFrame(raf);raf=0;mode='still';t=D;endPic.src=endPic.src||base+'photo.webp'+V;endPic.hidden=false;requestAnimationFrame(()=>endPic.classList.add('on'));posts.forEach(p=>p.classList.remove('on'));setProg(1);place();ui()}

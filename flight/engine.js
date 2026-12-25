@@ -243,7 +243,8 @@ API.boot=async function(cv,opt){
   const ring=window.skarpariRings[j].map(([a,b])=>{const p=local(a,b,y);p[1]+=5;return p});
   // Search around the intended view for the lowest unobstructed angle.
   let best=null;
-  for(const offset of [0,12,-12,25,-25,40,-40,60,-60,85,-85,120,-120,180]){
+  for(const offset of [0,10,-10,20,-20,32,-32]){
+   if(heading+offset<211||heading+offset>295)continue;
    const az=(heading+offset)*D2,dx=-Math.sin(az)*range,dz=Math.cos(az)*range;
    let rise=range/Math.tan(tilt*D2);
    for(let d=40;d<=range;d+=25){
@@ -257,14 +258,26 @@ API.boot=async function(cv,opt){
  });
  function sample(t){
   const c=originalSample(t);
-  if(!sights.length||t<=30||t>=50)return c;
+  if(!sights.length||t<=30||t>=54.5)return c;
+  if(t>46.4){
+   // Stay on the village side of the river, then approach the fountain from the SE.
+   const last=sights[12],u=ss(46.4,51.8,t),h=ss(48,52.8,t),v=ss(51.8,54.5,t);
+   const cx=last.x-Math.sin(last.az)*last.range,cz=last.z+Math.cos(last.az)*last.range;
+   const mix=(a,b,f)=>a+(b-a)*f;
+   const x=mix(cx,82,u),z=mix(cz,85,u);
+   const y=Math.max(ground(x,z,650)+105,mix(last.y+last.rise,790,h));
+   const [tx,ty,tz]=local(39.41588889,21.26369444,645);
+   const pose=[x,y,z,mix(last.x,tx,u),mix(last.y+last.range*.035,ty+4,u),mix(last.z,tz,u),c[6],0,39+10*u];
+   for(let j=0;j<pose.length;j++)c[j]=mix(pose[j],c[j],v);
+   return c
+  }
   const u=clamp((t-32)/1.2,0,12), k=Math.min(11,Math.floor(u)), a=sights[k], b=sights[k+1];
   const f=ss(.14,.86,u-k),mix=p=>a[p]+(b[p]-a[p])*f;
   const x=mix('x'),y=mix('y'),z=mix('z'),turn=b.az-a.az;
   const az=a.az+Math.atan2(Math.sin(turn),Math.cos(turn))*f+.06*Math.sin((t-32)*Math.PI/1.2);
   const reach=mix('range'),cx=x-Math.sin(az)*reach,cz=z+Math.cos(az)*reach;
   const arch=Math.sin(Math.PI*f),cy=Math.max(y+mix('rise')+arch*350,ground(cx,cz,0)+135);
-  const w=ss(30,31.72,t)*(1-ss(46.7,50,t));
+  const w=ss(30,31.72,t);
   const pose=[cx,cy,cz,x,y+reach*.035,z,c[6],0,39+arch*6];
   for(let j=0;j<pose.length;j++)c[j]+=(pose[j]-c[j])*w;
   c[1]=Math.max(c[1],ground(c[0],c[2],0)+110*w);
