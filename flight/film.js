@@ -6,7 +6,7 @@ const view=$('.fl-view'),canvas=$('canvas'),endPic=$('.fl-end'),arrival=$('.fl-a
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const interp=(T,x,a=0,b=1)=>{if(x<=T[0][a])return T[0][b];for(let i=1;i<T.length;i++)if(x<=T[i][a]){const u=(x-T[i-1][a])/((T[i][a]-T[i-1][a])||1);return T[i-1][b]+(T[i][b]-T[i-1][b])*u}return T[T.length-1][b]};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{},thrifty=!!net.saveData||/(^|-)2g|3g/.test(net.effectiveType||'');
-const able=(()=>{try{return !!window.WebGL2RenderingContext&&typeof DecompressionStream==='function'&&typeof createImageBitmap==='function'}catch{return false}})();
+const able=(()=>{try{return !!window.WebGL2RenderingContext&&typeof DecompressionStream==='function'&&typeof createImageBitmap==='function'&&!!canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false})}catch{return false}})();
 let detailReady,played=false,E=null,t=0,mode='idle',raf=0,last=0,seen=true,loading=null,scale=1,wantPlay=false;       // idle, load, play, pause, end, still
 const rate=t=>t>=30&&t<50 ? .30 : 1+.32*ss(22,24,t)*(1-ss(45,47.5,t));
 
@@ -96,12 +96,25 @@ async function play(){if(!able){stillEnd();return}wantPlay=true;try{await load()
 function pause(){wantPlay=false;if(mode==='play'){mode='pause';full();ui()}}
 function seek(x){t=clamp(x,0,D);if(!E){if(mode!=='load')play();return}const was=mode;for(const [g,n] of gate)if(!E.tex[n]&&t>g)t=g;if(t>=D-.02){finish();return}if(was==='end'||was==='still'){endPic.classList.remove('on');mode='pause'}paint();ui()}
 const jumpStop=document.getElementById('view-stop');
-if(jumpStop&&able){
+if(jumpStop){
+ const earthLink=document.createElement('a');
+ earthLink.target='_blank';earthLink.rel='noopener';earthLink.hidden=true;
+ jumpStop.parentElement.after(earthLink);
+ function earthView(j){
+  earthLink.href=window.skarpariEarth(j);
+  earthLink.textContent=window.skarpariStops[j][0]+' · Άνοιγμα στο Google Earth 3D ↗';
+  earthLink.style.cssText='display:block;background:#e6ede7;color:#153e37;padding:12px;text-align:center;text-decoration:underline';
+  earthLink.hidden=false
+ }
+ if(!able)jumpStop.parentElement.firstChild.textContent='Θέα 3D στο Google Earth ';
+
  window.skarpariStops.forEach(([name],i)=>jumpStop.add(new Option((i+1)+'. '+name,i)));
  jumpStop.parentElement.hidden=false;
  jumpStop.onchange=async()=>{
   if(jumpStop.value==='')return;
   const j=Number(jumpStop.value);
+  earthView(j);
+  if(!able)return;
   jumpStop.value='';jumpStop.disabled=true;
   root.scrollIntoView({block:'start',behavior:'instant'});
   pause();cancelAnimationFrame(raf);raf=0;mode='load';ui();
@@ -110,7 +123,7 @@ if(jumpStop&&able){
    if(!E)return;
    endPic.classList.remove('on');mode='pause';played=true;scale=1;
    t=32+1.2*j;full();ui()
-  }catch{stillEnd()}finally{jumpStop.disabled=false}
+  }catch{stillEnd();earthLink.scrollIntoView({block:'center'})}finally{jumpStop.disabled=false}
  }
 }
 bPlay.onclick=()=>mode==='play'?pause():play();
