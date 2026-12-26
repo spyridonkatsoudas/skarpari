@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Σκαρπάρι Άρτας | Το χωριό και ο Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος</title>
-<meta name="description" content="Γνωρίστε το Σκαρπάρι Θεοδωριάνων στα Κεντρικά Τζουμέρκα. Ιστορία, Αχελώος, γενεαλογικά δέντρα, φωτογραφίες και δράσεις του Συλλόγου.">
+<meta name="description" content="Γνωρίστε το Σκαρπάρι Θεοδωριάνων στα Κεντρικά Τζουμέρκα. Ιστορία, Αχελώος, γενεαλογικό δέντρο, φωτογραφίες και δράσεις του Συλλόγου.">
 
     
     <!-- Tailwind CSS -->
@@ -290,7 +290,7 @@ body :focus-visible{outline:3px solid #bd7134;outline-offset:4px}
 .memory .treebox{background:radial-gradient(ellipse at 50% 40%,#285545,#10372f);padding:clamp(22px,4vw,60px);box-shadow:inset 0 0 0 6px var(--fir),inset 0 0 0 7px #b3955c}
 .memory .treebox h3{color:#fff7e2;font-size:clamp(22px,2.3vw,37px)}
 .memory .person{font-family:var(--serif);background:#fcf5e5}
-.memory #saveTree,.memory #sources>a{display:inline-block;margin-top:20px}
+.memory #sources>a{display:inline-block;margin-top:20px}
 .memory #archive>.pair article:first-child{background:#e8ecdf}
 .memory #archive .tiles article{display:flex;flex-direction:column;border-top-color:#a8814b}
 .memory #archive .tiles article p{padding-top:16px;margin-top:auto}
@@ -344,7 +344,6 @@ footer{border-top-color:#a67d4d!important}
 .memory nav a{font-size:13px}.memory nav a svg{width:25px;height:25px}
 .memory .line b{font-size:19px}.memory .tag{font-size:10px}
 .memory .line div:before{top:9px}.memory .line p{line-height:1.7}
-#familyForm button{margin:5px 0}
 }
 @media(max-width:365px){.front-actions{font-size:12px;gap:8px}.front-actions a{padding:8px}.signature small{max-width:130px}.signature strong{font-size:16px}.signature img{width:42px;height:42px}.memory nav a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -444,38 +443,50 @@ body:has(#album-dialog[open]){overflow:hidden}
 <style>
 #families *{box-sizing:border-box}
 #families [hidden]{display:none!important}
-#familyMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:22px 0 16px}
-#familyMenu button{display:grid;grid-template-columns:42px 1fr;align-items:center;text-align:left;gap:12px;background:#fffaf0;color:#204c3e;border:1px solid #cbb892;padding:14px 18px;font:600 20px/1.35 var(--serif)}
-#familyMenu button:before{content:attr(data-letter);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:3px double #b19256;font:600 23px/1 var(--serif)}
-#familyMenu button:hover{border-color:#204c3e}
-#familyMenu small{display:block;color:inherit;font:500 13px/1.5 var(--sans);margin-top:3px}
-#familyMenu button[aria-pressed=true]{background:#204c3e;color:#fff9e9}
-#familyMenu button[aria-pressed=true]:before{color:#f5d399;border-color:#e4bb74}
-#familyMenu button[aria-pressed=true] small{color:#f8dfaf}
 #parchment{position:relative;isolation:isolate;text-align:center;padding:34px 22px 24px;color:#422e1d;background:radial-gradient(ellipse at center,#fffbef 20%,#f6edd6 77%,#ead7ad);border:1px solid #b7975a;outline:3px double #b69860;outline-offset:-9px;box-shadow:0 6px 24px #462a1014}
-#treeStatus,#kinQuiz .kinIntro span,#kinCount{font:700 11px/1.6 var(--sans);letter-spacing:.14em;color:#884028;text-transform:uppercase}
+#kinCount{font:700 11px/1.6 var(--sans);letter-spacing:.14em;color:#884028;}
 #parchment #familyTitle{font:600 clamp(25px,3vw,39px)/1.25 var(--serif);color:#293f30;margin:6px auto 26px;max-width:76%}
 #tree{position:relative;isolation:isolate}
 #tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
-#tree .couple,#tree .young{display:flex;align-items:stretch;justify-content:center;gap:20px;position:relative}
-#tree .senior{max-width:388px;margin:auto}
-#tree .limbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:100px}
-#tree .young{margin-top:72px}
-#tree .kin{position:relative;flex:1;min-width:0;max-width:180px;border:1px solid #997142;outline:1px solid #d6b77c;outline-offset:-5px;padding:13px 6px;border-radius:48% / 38%;background:#fffaf0;color:#363c26;font:600 clamp(14px,1.42vw,18px)/1.25 var(--serif);box-shadow:0 4px 8px #612e1414;overflow-wrap:anywhere;min-height:77px;transition:background .18s}
-#tree .kin span{display:block;font:normal .85em/1.4 var(--serif)}
-#tree .senior .kin{font-size:clamp(16px,1.7vw,21px);background:#f4dfb6}
+#tree .eldest{display:flex;justify-content:center;max-width:none;margin:0}
+#tree .sons{display:grid;grid-template-columns:4fr 1fr;gap:18px;margin-top:62px}
+#tree .limb{display:flex;flex-direction:column;align-items:center;min-width:0}
+#tree .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin-top:66px;width:100%}
+#tree .twig{display:flex;flex-direction:column;align-items:center;min-width:0}
+#tree .young{display:grid;gap:10px;margin:36px 0 0;padding-left:18px;width:100%}
+#tree .kin{position:relative;width:100%;max-width:230px;border:1px solid #997142;outline:1px solid #d6b77c;outline-offset:-5px;padding:12px 10px;border-radius:26px;background:#fffaf0;color:#363c26;font:600 17px/1.25 var(--serif);box-shadow:0 4px 8px #612e1414;overflow-wrap:break-word;transition:background .18s;text-align:center}
+#tree .kin b{font-weight:600}
+#tree .kin i{font-style:normal;font-weight:500;margin-left:7px;color:#884028}
+#tree .kin span{display:block;font:normal 13px/1.4 var(--sans);margin-top:3px;color:#5c5138}
+#tree .eldest .kin{max-width:300px;font-size:21px;background:#f4dfb6;padding:16px}
+#tree .limb>.kin{max-width:280px;font-size:19px;background:#f8ebcb}
+#tree .young .kin{background:#f1f0dc;border-radius:14px;padding:9px 10px;font-size:16px;max-width:none}
 #tree .kin:hover,#tree .kin[aria-pressed=true]{color:#fff7de;background:#204c3e}
+#tree .kin:is(:hover,[aria-pressed=true]) :is(i,span){color:#f3dcae}
 #tree .kin:focus-visible{outline:3px solid #ac4423;outline-offset:2px}
-#tree .couple:after{content:'⚭';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#933f25;font:24px/1 Georgia;pointer-events:none}
-#tree .young .kin{min-height:66px;background-color:#f1f0dc}
-#tree .young .kin:is(:hover,[aria-pressed=true]){background:#204c3e}
+#walk a{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none}
+#walk img{display:block;width:100%;height:clamp(300px,29vw,470px);object-fit:cover;object-position:50% 60%;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+#walk a:hover img{transform:scale(1.03)}
+#walk a:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0c2b24d9,#0c2b2470 38%,#0c2b2400 66%)}
+#walk div{position:absolute;z-index:1;left:max(22px,calc(50% - 589px));bottom:clamp(22px,3vw,44px);max-width:min(430px,calc(100% - 44px))}
+#walk h2{white-space:nowrap;font:600 clamp(28px,3.2vw,42px)/1.15 var(--serif);color:#fff;margin:0}
+#walk p{font:400 17px/1.55 var(--sans);margin:10px 0 18px;color:#fff}
+#walk span{display:inline-block;background:#f1ce90;color:#173c31;font:600 16px/1.2 var(--sans);padding:14px 20px;border-radius:7px}
+#walk a:hover span{background:#ffe5b8}#walk a:focus-visible{outline:4px solid #e8bd74;outline-offset:-4px}
+@media(max-width:700px){#walk img{height:420px;object-position:69% 60%}#walk a:after{background:linear-gradient(0deg,#0c2b24eb,#0c2b2480 45%,#0c2b2400 75%)}}
+.clan-intro{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:center;margin:14px 0 24px}
+.old-photo{margin:0}.old-photo img{display:block;width:100%;height:auto;border:7px solid #fffaf0;box-shadow:0 5px 18px #462a1030}
+.old-photo figcaption{font:14px/1.5 var(--sans);margin-top:9px;color:#51483a}
+#village details .old-photo{max-width:560px;margin:18px 0 6px}
 #relation{margin:28px auto 0;border-top:1px solid #b99c6b;padding:15px 4px 0;font:14px/1.7 var(--sans);max-width:850px}
+#relation p{margin:3px auto;max-width:none}
+#tree #relation{margin:12px 0 4px;border:0;border-left:3px solid #b99c6b;padding:4px 0 4px 14px;text-align:left;width:100%}
 #relation strong{display:block;font:600 19px/1.4 var(--serif);color:#863a25}
 #kinQuiz{background:#143f35;color:#fff9e9;padding:clamp(20px,3vw,35px);margin:18px 0 24px;border-radius:8px;scroll-margin-top:110px}
 #kinQuiz .kinIntro{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
 #kinQuiz .kinIntro>div{flex:1 1 260px}
 #kinQuiz h3{margin:4px 0;color:inherit;font:600 29px/1.25 var(--serif)}
-#kinQuiz .kinIntro span,#kinCount{color:#f4ce8d}
+#kinCount{color:#f4ce8d}
 #kinQuiz label{margin:0;min-width:0;flex:1 1 300px;font-size:14px}
 #kinRole{display:block;width:100%;margin-top:6px;background:#fffaf0;color:#143f35;border:0;border-radius:5px;height:46px;padding:0 8px;font-size:16px}
 #kinQuiz button{min-height:46px;background:#f1ce90;border:1px solid transparent;color:#243623;border-radius:6px}
@@ -492,18 +503,16 @@ body:has(#album-dialog[open]){overflow:hidden}
 #families input{margin-top:5px}
 @media(max-width:910px){
 #parchment{padding:26px 15px 20px}
-#tree{max-width:460px;margin:auto}
-#tree .limbs{grid-template-columns:1fr;margin:52px 0 0 25px;gap:55px}
-#tree .young{margin-top:44px}
-#tree .kin{font-size:16px;min-height:66px}
-#tree .young .kin{min-height:60px}
-#tree .couple,#tree .young{gap:17px}
-#tree .senior{max-width:100%}
+#tree{max-width:440px;margin:auto}
+#tree .sons{grid-template-columns:1fr;margin-top:40px;gap:34px;padding-left:16px}
+#tree .row{grid-template-columns:1fr;margin-top:36px;gap:26px;padding-left:18px}
+#tree .kin,#tree .limb>.kin,#tree .eldest .kin{max-width:none}
+#tree .young{margin-top:32px;padding-left:20px}
+.clan-intro{grid-template-columns:1fr;gap:18px}.clan-intro .old-photo{max-width:260px;margin:auto}
 #kinQuiz .kinIntro{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 #kinAnswers{grid-template-columns:1fr}
-#treeStatus{letter-spacing:.05em}
 }
-@media(max-width:390px){#tree .kin{font-size:14px}#tree .limbs{margin-left:17px}}
+
 
 </style>
 <style>#weather{border:1px solid #d5c6a9;border-radius:10px;padding:18px clamp(14px,2.4vw,32px) 13px;background:linear-gradient(115deg,#fffaf0,#f1f0df);margin:22px 0 0;font:14px/1.5 var(--sans);color:#163f35}
@@ -614,13 +623,13 @@ body:has(#album-dialog[open]){overflow:hidden}
  #memory .village-entry{animation:village-rise .5s ease-out var(--entry-delay,0ms) backwards}
  #album-dialog[open]::backdrop,#media-stage .album-ready{animation:album-light .32s ease-out}
  .vista .intro>*:focus-within,#memory .village-entry:focus-within,.cover-frame.photo-ready:focus-within{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important}
- .front-actions a,.cover-tools button,#familyMenu button,#wd-options button,#kinAnswers button{transition:transform .2s ease,background-color .2s ease,color .2s ease}
+ .front-actions a,.cover-tools button,#wd-options button,#kinAnswers button{transition:transform .2s ease,background-color .2s ease,color .2s ease}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (max-width:880px){
  .vista .rule{transform-origin:center}
 }
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .front-actions a:hover,.cover-tools button:hover,#familyMenu button:hover,#wd-options button:enabled:hover,#kinAnswers button:enabled:hover{transform:translateY(-2px)}
+ .front-actions a:hover,.cover-tools button:hover,#wd-options button:enabled:hover,#kinAnswers button:enabled:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){*::before,*::after,*::backdrop{animation:none!important;transition:none!important}}
 </style>
@@ -686,7 +695,7 @@ body:has(#christmas-dialog[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="flight/film.css?v=5">
 <script defer src="flight/delaunay.js?v=2"></script>
-<script>window.skarpariStops=[["Περδικόβρυση",39.4018,21.255,"","Εδώ έρχονταν οι πέρδικες για να πιουν νερό, γι’ αυτό λέγεται Περδικόβρυση."],["Κομπλούλα",39.4089,21.2495,"Κορομυλουλιά","Πήρε το όνομά της από τις άγριες κορομηλιές που φύτρωναν εκεί."],["Πηγαδούλα",39.4098,21.24645,"","Λέγεται έτσι γιατί εκεί πηγάζει νερό."],["Ξέρακας",39.411,21.2351,"","Η κορυφή είναι γυμνή, χωρίς βλάστηση, γι’ αυτό λέγεται Ξέρακας."],["Φτέρη",39.4092,21.239,"","Η ράχη είναι γεμάτη φτέρες, γι’ αυτό λέγεται Φτέρη."],["Σελιό",39.4165,21.255,"","Όταν οι Σουλιώτες έφυγαν κυνηγημένοι από τον Αλή Πασά, οι Ηπειρώτες ονόμασαν τον τόπο Σελιό, επειδή οι κάτοικοί του ήταν από το Σούλι."],["Αβζιάς",39.4107,21.2603,"","Κατά την παράδοση, το όνομα προέρχεται από τις φωλιές των ασβών που υπήρχαν εκεί."],["Τσιούμα",39.4132,21.2604,"","Λέγεται έτσι επειδή το έδαφος σχηματίζει μυτερή, κωνική κορυφή."],["Κρανιές",39.40842,21.25924,"","Λέγεται έτσι επειδή εκεί φύτρωναν πολλές κρανιές."],["Σπηλιά",39.42104,21.25152,"","Πλαγιά πάνω από τον Αχελώο, προς την Αγία Παρασκευή."],["Ποτιστής",39.41246,21.263,"","Ξέφωτο ψηλά στην πλαγιά του βουνού, πάνω από τον δρόμο."],["Σκάλα του Κουρλίγκα",39.3984,21.2693,"","Το παλιό πέρασμα δίπλα στον Αχελώο. Όταν φούσκωνε ο Γκούρας, οι κάτοικοι ανέβαιναν από εδώ προς τα Κάψαλα και το Αθαμάνιο."],["Καραγιώργη",39.41466,21.26533,"εικονίσματα","Η θέση με τα εικονίσματα δίπλα στον δρόμο, νότια του χωριού."],["Σμίξη",39.420965,21.260848,"","Εδώ ο Γκούρας σμίγει με τον Αχελώο, δίπλα στην Αγία Παρασκευή."],["Κακοπέτρι",39.41682,21.26549,"","Λέγεται έτσι επειδή ο τόπος είναι πετρώδης, με βράχους που προεξέχουν."],["Χιλιμόδου",39.412779,21.266965,"Χίλια μόδια","Η λωρίδα ανάμεσα στον δρόμο και τον Αχελώο, νότια του χωριού. Το μόδι ήταν παλιό μέτρο για τα σιτηρά."]];
+<script>window.skarpariStops=[["Περδικόβρυση",39.4018,21.255,"","Εδώ έρχονταν οι πέρδικες για να πιουν νερό, γι’ αυτό λέγεται Περδικόβρυση."],["Κομπλούλα",39.4089,21.2495,"Κορομυλουλιά","Πήρε το όνομά της από τις άγριες κορομηλιές που φύτρωναν εκεί."],["Πηγαδούλα",39.4098,21.24645,"","Λέγεται έτσι γιατί εκεί πηγάζει νερό."],["Ξέρακας",39.411,21.2351,"","Η κορυφή είναι γυμνή, χωρίς βλάστηση, γι’ αυτό λέγεται Ξέρακας."],["Φτέρη",39.4092,21.239,"","Η ράχη είναι γεμάτη φτέρες, γι’ αυτό λέγεται Φτέρη."],["Σελιό",39.4165,21.255,"","Όταν οι Σουλιώτες έφυγαν κυνηγημένοι από τον Αλή Πασά, οι Ηπειρώτες ονόμασαν τον τόπο Σελιό, επειδή οι κάτοικοί του ήταν από το Σούλι."],["Αβζιάς",39.4107,21.2603,"","Κατά την παράδοση, το όνομα προέρχεται από τις φωλιές των ασβών που υπήρχαν εκεί."],["Τσιούμα",39.4132,21.2604,"","Λέγεται έτσι επειδή το έδαφος σχηματίζει μυτερή, κωνική κορυφή."],["Κρανιές",39.40842,21.25924,"","Λέγεται έτσι επειδή εκεί φύτρωναν πολλές κρανιές."],["Σπηλιά",39.42104,21.25152,"","Πλαγιά πάνω από τον Αχελώο, προς την Αγία Παρασκευή."],["Ποτιστής",39.41246,21.263,"","Από εδώ κατέβαινε με αυλάκι το νερό του χωριού, γι’ αυτό λέγεται Ποτιστής."],["Σκάλα του Κουρλίγκα",39.3984,21.2693,"","Το απόκρημνο πέρασμα προς τα Κάψαλα και το Αθαμάνιο. Πήρε το όνομά του από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο."],["Καραγιώργη",39.41466,21.26533,"εικονίσματα","Η θέση με τα εικονίσματα δίπλα στον δρόμο, νότια του χωριού."],["Σμίξη",39.420965,21.260848,"","Εδώ ο Γκούρας σμίγει με τον Αχελώο, δίπλα στην Αγία Παρασκευή."],["Κακοπέτρι",39.41682,21.26549,"","Λέγεται έτσι επειδή ο τόπος είναι πετρώδης, με βράχους που προεξέχουν."],["Χιλιμόδου",39.412779,21.266965,"Χίλια μόδια","Η λωρίδα ανάμεσα στον δρόμο και τον Αχελώο, νότια του χωριού. Το μόδι ήταν παλιό μέτρο για τα σιτηρά."]];
 /* Illustrative focus rings in metres, not surveyed boundaries. */
 window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
  const r=[95,85,80,80,100,75,60,85,90,70,55,60,28,54,38,43][j],long=j===11?260:r; /* Σκάλα του Κουρλίγκα: μακρόστενη λωρίδα */
@@ -742,7 +751,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <button data-page="home" class="page-nav-btn active" onclick="switchPage('home')">Αρχική</button>
 <details id="explore"><summary>Το χωριό <i data-lucide="chevron-down"></i></summary>
 <div>
-<a href="#tour">Χάρτης</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#words">Ξέρεις τι σημαίνει;</a>
+<a href="tour/">Περιήγηση στο χωριό</a><a href="#tour">Χάρτης</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#words">Ξέρεις τι σημαίνει;</a>
 </div></details>
 <button data-page="announcements" class="page-nav-btn" onclick="switchPage('announcements')">Ανακοινώσεις</button>
 <button data-page="board" class="page-nav-btn" onclick="switchPage('board')">Διοίκηση</button>
@@ -791,6 +800,8 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 </div>
 <noscript><style>.fl-bar{display:none!important}</style></noscript>
 </section>
+<section id="walk" aria-labelledby="walk-title"><a href="tour/"><img loading="lazy" src="tour/pano/cover.webp" width="2000" height="613" alt="Η πλατεία του Σκαρπαρίου με τη βρύση, το χριστουγεννιάτικο δέντρο και το πέτρινο σπίτι">
+<div><h2 id="walk-title">Περπάτα στο χωριό</h2><p>Κοίτα γύρω σου στην πλατεία, στα μονοπάτια και στον δρόμο πάνω από τα σπίτια.</p><span>Ξεκίνα από την πλατεία</span></div></a></section>
 
 <div class="memory" id="memory">
 <section id="weather" aria-labelledby="wx-title">
@@ -806,7 +817,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <nav aria-label="Αρχείο χωριού">
 <a href="#village"><i data-lucide="mountain-snow"></i>Ο τόπος</a>
 <a href="#history"><i data-lucide="scroll-text"></i>Ιστορία</a>
-<a href="#families"><i data-lucide="network"></i>Οικογένειες</a>
+<a href="#families"><i data-lucide="network"></i>Γενεαλογικό δέντρο</a>
 <a href="#words"><i data-lucide="message-circle-question"></i>Κουίζ λέξεων</a>
 </nav>
 <section id="tour" aria-labelledby="tour-heading">
@@ -831,33 +842,22 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 </div>
 </dialog>
 <section id="village"><span class="tag">01　/　ΣΚΑΡΠΑΡΙ ΑΡΤΑΣ</span><h2>Το χωριό μας</h2><div class="intro-text"><p>Στη δεξιά όχθη του Αχελώου, λίγο πιο πέρα από τα Θεοδώριανα, τα σπίτια του Σκαρπαρίου κοιτάζουν προς το ποτάμι. Χαμηλά, κοντά στο νερό, η αυλή της Αγίας Παρασκευής είναι ο τόπος όπου ξαναβρισκόμαστε στο πανηγύρι. </p><p>Τα Θεοδώριανα βρίσκονται δυτικά, περίπου τέσσερα χιλιόμετρα σε ευθεία γραμμή. Από την Άρτα ο δρόμος περνά από το Βουργαρέλι, το Αθαμάνιο και τα Κάψαλα. </p>
-</div><details><summary>Πηγές και πέστροφες</summary><p>Ο Βαγγέλης Μπουργάνης, μιλώντας στο αρχείο Istorima, θυμάται πού έβρισκαν πέστροφες όταν ήταν παιδιά. Στο Σκαρπάρι κατέβαιναν εκεί όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Στην αφήγησή του χωρούν και τα χέλια που ζούσαν ανάμεσα στα χαλίκια του ποταμού. </p></details><details><summary>Η Λισιά και τα παλιά περάσματα</summary><p>Στις 15 Σεπτεμβρίου 1976 η εφημερίδα «Τα Θεοδώριανα» έβαλε στην πρώτη της σελίδα μια φωτογραφία από το Σκαρπάρι. Πάνω από τον Γκούρα διακρίνεται μια ξύλινη πεζογέφυρα. Η λεζάντα τη λέει «Λισιά». Όταν φούσκωναν τα νερά και το πέρασμα προς τα Θεοδώριανα δυσκόλευε, οι κάτοικοι είχαν άλλο δρόμο. Από τη Σκάλα του Κουρλίγκα πήγαιναν προς τα Κάψαλα και το Αθαμάνιο. </p><p>Τη γέφυρα στον Γκούρα την έπαιρνε συχνά το ποτάμι με τα ορμητικά νερά. Οι κάτοικοι του Σκαρπαρίου την έφτιαχναν ξανά κάθε χρόνο για το πανηγύρι της Αγίας Κυριακής.</p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το μικρό πανηγύρι στην αυλή της Αγίας Παρασκευής είναι από τις εικόνες που κατέγραψε ο Δημήτρης Στεργιούλης το 2007. Λίγο παραπέρα, κοντά στο σμίξιμο των δύο ποταμών, περιγράφει το καφενείο κάτω από τα πλατάνια. Για τους ταξιδιώτες του δρόμου Άρτας–Τρικάλων η στάση εκεί συνδέθηκε με τη φρέσκια πέστροφα. </p></details><details><summary>Τοπωνύμια και μονοπάτια</summary><p>Τα Καραχαλέικα είναι μια μικρή ομάδα σπιτιών στην απόληξη του φαραγγιού της Αγίας Τριάδας. Η παλιά διαδρομή από το Σκαρπάρι προς τον Ξέρακα και τα Θεοδώριανα πέρασε και στις καταγραφές της Terra Pindus. Οι αναφορές σε προσήμανση αφορούν την εποχή της καταγραφής. Ελέγξτε την κατάσταση της διαδρομής πριν ξεκινήσετε. </p></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Γύρω στο 1865 · Προφορική παράδοση</b><p>Στην τοπική διήγηση που κατέγραψε ο Δημήτρης Στεργιούλης ο Γιώργος Μακρής συνδέεται με το τοπωνύμιο «ο βρος του Μακρή». Ο ίδιος συγγραφέας μεταφέρει και την ονομασία «Κλεφτοχώρι».</p></div><div><b>1940 · Διοικητική αναγνώριση</b><p>Η ΕΕΤΑΑ καταγράφει την αναγνώριση του Σκαρπαρίου και την προσάρτησή του στην Κοινότητα Θεοδωριάνων. Η ημερομηνία αφορά τη διοικητική καταγραφή. Η Κοινότητα Θεοδωριάνων είχε ήδη συσταθεί το 1912. </p></div><div><b>1965–1986 · Τηλέφωνο, δρόμος και ρεύμα</b><p>Ο Στεργιούλης χρονολογεί το πρώτο χειροκίνητο τηλέφωνο στο 1965, την οδική σύνδεση με τα Θεοδώριανα στο 1985 και την ηλεκτροδότηση στο 1986. Η φωτογραφία του 1976 και η ανάμνηση για το τηλέφωνο στο μαγαζί φωτίζουν την περίοδο. Για τις ακριβείς ημερομηνίες η βασική πηγή παραμένει το αφιέρωμα. Η διάνοιξη του άξονα Άρτας–Τρικάλων έγινε σε στάδια. </p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Η «Ορεινή» διηγείται πώς μια ανώνυμη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα το φθινόπωρο. Την άνοιξη εμφανίστηκαν φύλλα και λουλούδια.</p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.</p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
+</div><details><summary>Οι πρώτοι κάτοικοι</summary><p>Πρώτοι έμειναν μόνιμα στο Σκαρπάρι οι Μακραίοι. Ακολούθησαν από τα Θεοδώριανα οι Κουτσουκαίοι και οι δύο οικογένειες συγγένεψαν.</p><p>Κατέβηκαν κι άλλοι από τα Θεοδώριανα: Βεντισταίοι, Καραγεωργαίοι, Παγωναίοι, Παπαποστολαίοι, Μητσαίοι, Κολτουκαίοι και Παπαζαγκαίοι. Έφτιαξαν ξυλοκάλυβα και πέτρινα σπίτια, έμειναν αρκετά χρόνια και σιγά σιγά γύρισαν στα Θεοδώριανα.</p><p>Αργότερα ήρθαν από τα Κάψαλα οι Κονιαραίοι, που παντρεύτηκαν κόρες των Κουτσουκαίων. Γύρω στο 1925 εγκαταστάθηκαν στο χωριό τα αδέλφια Θανάσης, Κώστας και Γιάννης Τζαλοκώστας.</p></details><details><summary>Το Κλεφτοχώρι</summary><p>Παλιά το Σκαρπάρι το έλεγαν Κλεφτοχώρι. Ήταν δύσκολο να φτάσει κανείς ως εδώ και οι κλεφταρματολοί της περιοχής έβρισκαν καταφύγιο. Για ένα διάστημα είχαν εδώ τα λημέρια τους οι Κατσαντωναίοι.</p><p>Μετά το 1912 κρύφτηκαν στο χωριό οι Τσεκουραίοι, ληστές από το Μυρόφυλλο. Οι χωροφύλακες έπιασαν τον Νίκο Κουτσούκη με την κατηγορία ότι τους έκρυβε και τους τάιζε. Το δικαστήριο στο Μεσολόγγι τον αθώωσε και γύρισε στο Σκαρπάρι με τα πόδια.</p></details><details><summary>Χωράφια, κοπάδια και πέστροφες</summary><p>Το χώμα είναι εύφορο. Οι κάτοικοι έσπερναν καλαμπόκι, σιτάρι, φασόλια, φακές, ρεβίθια, πατάτες και ντομάτες και είχαν μεγάλα κοπάδια με γίδια, πρόβατα και αγελάδες. Τον χειμώνα κατέβαζαν εδώ τα κοπάδια τους και πολλοί Θεοδωριανίτες, γιατί το κλίμα είναι πιο ζεστό και πέφτει λίγο χιόνι.</p><p>Ψάρευαν πέστροφες στον Αχελώο και στον Γκούρα. Τα παιδιά ήξεραν το σημείο όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Ανάμεσα στα χαλίκια ζούσαν και χέλια.</p><p>Το νερό για το χωριό ερχόταν με αυλάκι από τον Ποτιστή. Σήμερα το αυλάκι είναι σκεπασμένο.</p></details><details><summary>Ο νερόμυλος και οι χελώνες-φαντάσματα</summary><p>Κοντά στη σμίξη του Γκούρα με τον Αχελώο δούλευε νερόμυλος με νεροτριβές και μαντάνια. Εκεί άλεθαν το σιτάρι και το καλαμπόκι τους και οι Θεοδωριανίτες, πριν φτιάξουν δικούς τους μύλους. Γύρω στο 1926 τον κατέστρεψε μια μεγάλη κατεβασιά του Γκούρα. Τον ξανάχτισαν πίσω από την Αγία Παρασκευή τα αδέλφια Σταύρος και Γιώργος Κουτσούκης. Τα ερείπιά του υπάρχουν ακόμα.</p><p>Τον μύλο τον είχε κάποτε ο Μάρκος Γαλάνης και ο Νίκος Κουτσούκης ήθελε να τον πάρει. Μια νύχτα έδεσε δύο χελώνες δίπλα στην εκκλησία, κόλλησε κεριά στο καβούκι τους και τα άναψε. Ύστερα πήγε στον Μάρκο και του είπε ότι γύρω από την εκκλησιά τριγυρίζουν φαντάσματα. Πήγαν μαζί στον μύλο, ο Μάρκος είδε τα φώτα να κουνιούνται και τρόμαξε. Του πούλησε τον μύλο κι έφυγε για τους Σελλάδες της Άρτας.</p></details><details><summary>Τα παλιά περάσματα</summary><p>Το χωριό ήταν αποκομμένο. Προς τη Θεσσαλία είχε τον Αχελώο, προς τα Θεοδώριανα τον Γκούρα και προς τα Κάψαλα και το Αθαμάνιο την απόκρημνη Σκάλα του Κουρλίγκα. Η Σκάλα πήρε το όνομά της από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο της περιοχής. Ληστές τον λήστεψαν και τον σκότωσαν στην καλύβα του.</p><p>Τη γέφυρα στον Γκούρα την έπαιρνε συχνά το ποτάμι με τα ορμητικά νερά. Οι κάτοικοι του Σκαρπαρίου την έφτιαχναν ξανά κάθε χρόνο για το πανηγύρι της Αγίας Κυριακής. Το ξύλινο πέρασμα το έλεγαν Λισιά.</p><p>Το μονοπάτι για τα Θεοδώριανα πήγαινε δίπλα στον Γκούρα, ακολουθούσε για λίγο το φαράγγι της Αγίας Τριάδας και ανέβαινε από τα Πλάγια. Εκεί που τελειώνει το φαράγγι είναι τα Καραχαλέικα, μια μικρή ομάδα σπιτιών. Ήταν δύσβατο και επικίνδυνο. Σήμερα έχει εγκαταλειφθεί.</p><figure class="old-photo"><img loading="lazy" src="assets/syrmatogefyra.webp" width="944" height="638" alt="Άνδρας περνά τον Αχελώο πάνω στη συρματογέφυρα, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Η συρματογέφυρα στον Αχελώο, από το Σκαρπάρι προς την Κορυφή. Το 1992 έγινε στη θέση της η σημερινή γέφυρα.</figcaption></figure></details><details><summary>Το σχολείο</summary><p>Ως το 1956 τα παιδιά πήγαιναν σχολείο στα Κάψαλα, στο Καπρό και στη Λαφίνα. Εκείνη τη χρονιά άνοιξε σχολείο και στο Σκαρπάρι, με 30 μαθητές. Στεγάστηκε στο υπόγειο του σπιτιού του Κώστα Κουτσούκη, που το έδωσε δωρεάν. Το 1957–58 χτίστηκε το διδακτήριο με χρήματα του κράτους. Οι κάτοικοι πρόσφεραν υλικά και δουλειά.</p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το εκκλησάκι το έχτισαν οι πρώτοι κάτοικοι του χωριού. Στην αυλή του γίνεται το πανηγύρι.</p><p>Κοντά στο σμίξιμο των δύο ποταμών ήταν το καφενείο κάτω από τα πλατάνια. Οι ταξιδιώτες του δρόμου Άρτας–Τρικάλων σταματούσαν εκεί για φρέσκια πέστροφα. Στο χωριό ο κόσμος μαζευόταν παλιά στο μαγαζί του Κώστα Κουτσούκη και αργότερα στου Ανδρέα Κόνιαρη.</p></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Γύρω στο 1866 · Ο βρος του Μακρή</b><p>Ο Γιώργος Μακρής ήταν από τους πρώτους που έμειναν μόνιμα στο Σκαρπάρι και οι Τούρκοι τον είχαν ορίσει τοποτηρητή. Οι παλιοί διηγούνται ότι θέλησε να πουλήσει το Σκαρπάρι στους Αθαμανιώτες. Οι Θεοδωριανίτες το έμαθαν, κατέβηκαν οπλισμένοι και τον έπνιξαν στον Αχελώο. Το σημείο λέγεται από τότε «ο βρος του Μακρή».</p></div><div><b>Γύρω στο 1926 · Η κατεβασιά</b><p>Ο Γκούρας φούσκωσε και κατέστρεψε τον νερόμυλο με τις νεροτριβές, κοντά στη σμίξη.</p></div><div><b>1940 · Οικισμός της Κοινότητας Θεοδωριάνων</b><p>Το Σκαρπάρι αναγνωρίστηκε ως οικισμός και μπήκε στην Κοινότητα Θεοδωριάνων.</p></div><div><b>1956 · Το πρώτο σχολείο</b><p>Άνοιξε με 30 μαθητές στο υπόγειο ενός σπιτιού. Δύο χρόνια αργότερα το χωριό είχε δικό του διδακτήριο.</p></div><div><b>1965–1985 · Τηλέφωνο, ρεύμα και δρόμος</b><p>Το τηλέφωνο ήρθε το 1965. Το ρεύμα της ΔΕΗ έφτασε το 1981–82. Το 1985 ενώθηκε με δρόμο με τα Θεοδώριανα.</p></div><div><b>1992 · Η γέφυρα προς την Κορυφή</b><p>Η παλιά συρματογέφυρα στον Αχελώο έδωσε τη θέση της στη σημερινή γέφυρα.</p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Το φθινόπωρο μια άγνωστη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα. Την άνοιξη τους πρόσθεσε φύλλα και λουλούδια.</p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.</p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
 <span class="tag">03　/　ΟΙΚΟΓΕΝΕΙΑΚΗ ΜΝΗΜΗ</span>
-<h2>Οι οικογένειες του Σκαρπαρίου</h2>
-<p>Ακολουθήστε τα κλαδιά από τους παππούδες ως τα εγγόνια. Πατήστε ένα όνομα για να δείτε τις συγγένειες ή παίξτε το κουίζ από τη θέση του.</p>
-<div id="familyMenu" role="group" aria-label="Επιλογή οικογένειας"></div>
+<h2>Οι Κουτσουκαίοι του Σκαρπαρίου</h2>
+<div class="clan-intro"><div><p>Οι Κουτσουκαίοι κατέβηκαν από τα Θεοδώριανα ως μπιστικοί, δηλαδή βοσκοί, και εγκαταστάθηκαν στο Σκαρπάρι. Το δέντρο ξεκινά από τον Νίκο Κουτσούκη, που γεννήθηκε το 1808.</p><p>Πατήστε ένα όνομα για να δείτε τους συγγενείς του ή παίξτε το κουίζ από τη θέση του. Κάτω από κάθε όνομα είναι η χρονιά που γεννήθηκε και με ποιον παντρεύτηκε.</p></div>
+<figure class="old-photo"><img loading="lazy" src="assets/koutsoukaioi.webp" width="640" height="880" alt="Πέντε άνδρες της οικογένειας Κουτσούκη, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Οι Κουτσουκαίοι στο Σκαρπάρι</figcaption></figure></div>
 <div id="parchment">
-<div id="treeStatus"></div>
-<h3 id="familyTitle" aria-live="polite"></h3>
+<h3 id="familyTitle">Το δέντρο των Κουτσουκαίων</h3>
 <div id="tree"></div>
 <div aria-live="polite" id="relation"></div>
 </div>
 <div id="kinQuiz" aria-labelledby="kinHead" role="region">
-<div class="kinIntro"><div><span>ΚΟΥΙΖ ΣΥΓΓΕΝΕΙΑΣ</span><h3 id="kinHead">Ποιος είναι ποιος;</h3></div>
+<div class="kinIntro"><div><h3 id="kinHead">Ποιος είναι ποιος;</h3></div>
 <label>Ποιο πρόσωπο είσαι;<select id="kinRole"></select></label>
 <button id="kinStart" type="button">Παίξε το κουίζ</button></div>
 <div id="kinGame" hidden><div id="kinCount"></div><h4 tabindex="-1" id="kinAsk"></h4><div id="kinAnswers"></div><div role="status" id="kinFeedback"></div><button id="kinNext" hidden>Συνέχεια</button></div>
 </div>
-<details id="editTree"><summary>Δοκιμάστε το με τη δική σας οικογένεια</summary>
-<p>Συμπληρώστε τα ονόματα και τα προαιρετικά έτη στο ίδιο σχήμα τριών γενεών. Αφήστε κενές τις θέσεις που δεν χρειάζεστε. Το προσχέδιο μένει μόνο στην ανοιχτή σελίδα και χάνεται με την ανανέωση. Μπορείτε να το κατεβάσετε ως αρχείο κειμένου.</p>
-<form id="familyForm" autocomplete="off">
-<label>Όνομα οικογένειας<input id="surname" maxlength="60" placeholder="π.χ. Οικογένεια Παππά" required></label>
-<div id="relatives" class="pair"></div>
-<button>Προβολή δέντρου</button> <button class="light" type="button" id="restore">Επιστροφή στην επιλεγμένη οικογένεια</button>
-</form>
-</details>
-<button id="saveTree">Λήψη δέντρου σε TXT</button>
-<p>Για το δημόσιο αρχείο προτείνουμε ξεχωριστή σελίδα ανά οικογένεια, με πηγές και έλεγχο από την ίδια. Για ζώντα πρόσωπα ζητάμε πρώτα τη συγκατάθεσή τους. Το δέντρο της οικογένειας Κουτσούκη βασίζεται σε οικογενειακά στοιχεία. Η οικογένεια Πλατανιώτη είναι φανταστικό παράδειγμα. Οι επιλογές και το σκορ του κουίζ δεν αποθηκεύονται.</p>
 </section>
 
 <section id="words" aria-labelledby="words-title">
@@ -2007,159 +2007,115 @@ document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => 
 <script>
 (()=>{
 const get=id=>document.getElementById(id);
-const sample=['Αθανάσιος Κουτσούκης','Νίκη Κουτσούκη','Ευθυμία Κουτσούκη','Χαρίλαος Κατσούδας','Βασίλης Κουτσούκης','Ευθυμία Λάλα','Άννα Κουτσούκη','Αθανάσιος Βαρέλης','Σπυρίδων Κατσούδας','Αθανάσιος Κουτσούκης','Ελεονώρα Κουτσούκη','Βασιλική Βαρέλη','Νίκη Βαρέλη'];
-const families=[
- {key:'koutsouki',title:'Κουτσούκη',people:sample,women:[1,2,5,6,10,11,12],kids:[[8],[9,10],[11,12]]},
- {key:'platanioti',title:'Πλατανιώτη',fiction:true,
- people:['Γιώργος Πλατανιώτης','Μαρία Πλατανιώτη','Πέτρος Πλατανιώτης','Ελένη Ράπτη','Σοφία Πλατανιώτη','Νίκος Δάσκαλος','Λευτέρης Πλατανιώτης','Ιωάννα Πέτρου','Δανάη Πλατανιώτη','Μάνος Πλατανιώτης','Αριάδνη Δασκάλου','Ορέστης Πλατανιώτης'],
- women:[1,3,4,7,8,10],kids:[[8,9],[10],[11]]}
+/* Το δέντρο των Κουτσουκαίων: [όνομα, έτος γέννησης, φύλο, σύζυγος, γονέας, σημείωση] */
+const clan=[
+ ['Νίκος Κουτσούκης',1808,'m','',-1,'Από αυτόν ξεκινά το δέντρο.'],
+ ['Θανάσης',1836,'m','α΄ Ελ. Νταραγιάννη, β΄ Γάτα από τα Κάψαλα',0,'Τον έλεγαν και «Χλέτση».'],
+ ['Νάσιος',1838,'m','Δημ. Μακρή',0,'Τον έλεγαν και «Πλατανιά».'],
+ ['Νίκος',1859,'m','Ελένη Γ. Πλακιά',1],
+ ['Δημήτρης',1876,'m','Κων/νιά Ιω. Μήτσιου',1],
+ ['Φώτης',1879,'m','Βασ. Σερδενέ, Τετράκωμο',1],
+ ['Βασίλης',1885,'m','Κων/νιά Σπ. Τλούπα',1],
+ ['Κώστας','','m','Σαββ. Χρ. Διαμάντη',2,'Έφυγε πριν από το 1925 για τα Τρίκαλα. Απόγονοί του ζουν στα Βίλια.','Νάσιου'],
+ ['Σταύρος',1898,'m','Βασ. Ηλ. Βασιλάκη, Κάψαλα',3],
+ ['Γιώργος',1899,'m','Σπ. Λιάπη, Καπρό',3],
+ ['Βασιλική',1904,'f','Θαν. Κουρεμένος, Καπρό',3],
+ ['Αποστόλης',1907,'m','Ευθ. Χονδρού, Καπρό',3],
+ ['Κώστας',1910,'m','Ευφ. Παντούλα, Τετράκωμο',3],
+ ['Παναγιώτα','','f','Αναγνώστου, Καπρό',3,'','Νίκου'],
+ ['Θανάσης',1905,'m','Αθ. Μπουργάνη, Κάψαλα',4],
+ ['Γιώργος',1906,'m','Δήμητρα Μπουργάνη, Κάψαλα',4],
+ ['Ελένη',1915,'f','Ηλ. Ζάχος, Νεράιδα',4],
+ ['Χρυσαυγή',1917,'f','Θεοδόσης Γρ. Γαλάνης',4],
+ ['Κυριακή',1914,'f','Μιχ. Β. Κόνιαρης',5],
+ ['Ευαγγελή','','f','παντρεύτηκε στο Κουρνέσι Τρικάλων',6,'','Βασίλη'],
+ ['Ουρανία','','f','Γ. Χονδρός, Καπρό',6,'','Βασίλη'],
+ ['Κώστας','','m','',6,'Εγκαταστάθηκε στη Θεσσαλία πριν από το 1915.','Βασίλη'],
+ ['Πάνος',1918,'m','Ελένη Σωτ. Πλακιά',7],
+ ['Αγαθή',1921,'f','Ανδρ. Β. Κόνιαρης',7]
 ];
-let active=families.find(f=>f.key===new URLSearchParams(location.search).get('family'))||families[0];
-const familyButtons=families.map(f=>{
- const btn=document.createElement('button');btn.type='button';btn.dataset.letter=f.title[0];
- btn.innerHTML='<span>'+f.title+'<small>'+f.people.length+' μέλη · '+(f.fiction?'Φανταστικό παράδειγμα':'Οικογενειακό αρχείο')+'</small></span>';
- btn.onclick=()=>{
- if(demo&&active===f)return;
- active=f;draw(true);
- const url=new URL(location.href);url.searchParams.set('family',f.key);url.hash='families';
- history.replaceState(history.state,'',url)
- };
- get('familyMenu').append(btn);return btn
-});
-const roles=['Γονέας Α','Γονέας Β','Παιδί Α','Σύζυγος παιδιού Α','Παιδί Β','Σύζυγος παιδιού Β','Παιδί Γ','Σύζυγος παιδιού Γ','Παιδί ζευγαριού Α','Παιδί ζευγαριού Β · 1','Παιδί ζευγαριού Β · 2','Παιδί ζευγαριού Γ · 1','Παιδί ζευγαριού Γ · 2'];
-const groups=[[0,1],[2,3],[4,5],[6,7]];
-let ids,parents,offspring;
-const mate=i=>groups.find(g=>g.includes(i))?.find(k=>k!==i);
-const children=i=>ids.filter(j=>parents[j].includes(i));
-const siblings=i=>ids.filter(j=>i!==j&&parents[j].some(k=>parents[i].includes(k)));
+const ids=clan.map((_,i)=>i),up=i=>i<0?-1:clan[i][4];
+const kids=i=>ids.filter(j=>i>=0&&up(j)===i),sibs=i=>up(i)<0?[]:kids(up(i)).filter(j=>j!==i);
+const label=i=>clan[i][0]+(clan[i][1]?' ('+clan[i][1]+')':' του '+clan[i][6]);
+const ranks={parent:['Πατέρας','Μητέρα'],child:['Γιος','Κόρη'],sib:['Αδελφός','Αδελφή'],grand:['Παππούς','Γιαγιά'],great:['Προπάππους','Προγιαγιά'],grandchild:['Εγγονός','Εγγονή'],greatchild:['Δισέγγονός','Δισέγγονή'],uncle:['Θείος','Θεία'],nephew:['Ανιψιός','Ανιψιά'],cousin:['Πρώτος ξάδελφός','Πρώτη ξαδέλφη'],granduncle:['Αδελφός του παππού','Αδελφή του παππού']};
+const plural={parent:'Πατέρας',sib:'Αδέλφια',child:'Παιδιά',grand:'Παππούς',great:'Προπάππους',granduncle:'Αδέλφια του παππού',uncle:'Θείοι και θείες',cousin:'Πρώτα ξαδέλφια',nephew:'Ανίψια',grandchild:'Εγγόνια',greatchild:'Δισέγγονα'};
 function kin(i){
- const p=parents[i],kids=children(i),s=siblings(i),partner=mate(i),uncles=p.flatMap(siblings);
- return {'Γονείς':p,'Σύζυγος':[partner],'Παιδιά':kids,'Αδέλφια':s,'Παππούδες':[...new Set(p.flatMap(j=>parents[j]))],'Εγγόνια':kids.flatMap(children),'Θείοι και θείες':uncles.concat(uncles.map(mate)),'Ανίψια':s.concat(partner===undefined?[]:siblings(partner)).flatMap(children),'Πρώτα ξαδέλφια':uncles.flatMap(children),'Πεθερικά':parents[partner]||[],'Σύζυγοι παιδιών':kids.map(mate)};
+ const p=up(i),g=up(p),has=x=>x<0?[]:[x],grand=kids(i).flatMap(kids);
+ return {parent:has(p),sib:sibs(i),child:kids(i),grand:has(g),great:has(up(g)),granduncle:g<0?[]:sibs(g),uncle:p<0?[]:sibs(p),cousin:p<0?[]:sibs(p).flatMap(kids),nephew:sibs(i).flatMap(kids),grandchild:grand,greatchild:grand.flatMap(kids)};
 }
-let names,years,demo;
-const label=i=>names[i]+(names.filter(n=>n===names[i]).length>1?' · '+(demo?(i===0?'παππούς':'εγγονός'):roles[i]):'');
-const describe=i=>[label(i),years[i],...Object.entries(kin(i)).map(([r,list])=>{
- const people=list.filter(j=>names[j]).map(label);return people.length?r+' — '+people.join(', '):'';
-})].filter(Boolean).join(' · ');
-roles.forEach((role,i)=>{
- const el=document.createElement('label');
- el.textContent=role;
- el.innerHTML+='<input aria-label="'+role+'" id="who'+i+'" maxlength="40" placeholder="Όνομα"><input aria-label="Έτος γέννησης · '+role+'" type="number" min="1" max="'+new Date().getFullYear()+'" id="year'+i+'" placeholder="Έτος γέννησης">';
- get('relatives').append(el)
-});
 const tree=get('tree'),pick=get('kinRole'),game=get('kinGame');
-function choose(i){
- tree.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
- const title=document.createElement('strong');title.textContent=[label(i),years[i]].filter(Boolean).join(' · ');
- get('relation').replaceChildren(title,document.createTextNode(describe(i).split(' · ').slice(title.textContent.split(' · ').length).join(' · ')));
- pick.value=String(i);game.hidden=true;get('kinStart').disabled=questions(i).length===0;
- get('kinStart').textContent=get('kinStart').disabled?'Χρειάζονται συγγενείς':'Παίξε το κουίζ';
+function card(i){
+ const [name,year,,mate]=clan[i],b=document.createElement('button');b.type='button';b.dataset.i=i;b.className='kin';b.setAttribute('aria-label',label(i));b.setAttribute('aria-pressed','false');
+ const n=document.createElement('b');n.textContent=name;b.append(n);
+ if(year){const y=document.createElement('i');y.textContent=year;b.append(y)}
+ if(mate){const m=document.createElement('span');m.textContent=mate.startsWith('παντρ')?mate:'⚭ '+mate;b.append(m)}
+ b.onclick=()=>choose(i,true);return b
+}
+const box=c=>{const d=document.createElement('div');d.className=c;return d};
+(()=>{
+ const root=box('eldest');root.append(card(0));const sons=box('sons');
+ kids(0).forEach(i=>{const limb=box('limb'),row=box('row'),g=kids(i);limb.style.setProperty('--n',g.length);limb.append(card(i),row);
+  g.forEach(j=>{const twig=box('twig'),young=box('young');young.append(...kids(j).map(card));twig.append(card(j),young);row.append(twig)});sons.append(limb)});
+ tree.innerHTML='<svg aria-hidden="true"></svg>';tree.append(root,sons);
+ ids.forEach(i=>pick.add(new Option(label(i),i)))
+})();
+function choose(i,tapped){
+ tree.querySelectorAll('.kin').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+ const title=document.createElement('strong');title.textContent=label(i);const out=[title];
+ const line=(a,b)=>{const p=document.createElement('p'),x=document.createElement('b');x.textContent=a?a+': ':'';p.append(x,b);out.push(p)};
+ if(clan[i][3])line('Σύζυγος',clan[i][3].replace('παντρεύτηκε στο Κουρνέσι Τρικάλων','από το Κουρνέσι Τρικάλων'));
+ const k=kin(i);Object.keys(plural).forEach(r=>{if(k[r].length)line(k[r].length===1&&r!=='uncle'?ranks[r][+(clan[k[r][0]][2]==='f')].replace('Δισέγγονός','Δισέγγονος').replace('Δισέγγονή','Δισέγγονη').replace('ξάδελφός','ξάδελφος'):plural[r],k[r].map(label).join(', '))});
+ if(clan[i][5])line('',clan[i][5]);
+ get('relation').replaceChildren(...out);if(tapped){if(matchMedia('(max-width:910px)').matches)(i?tree.querySelector('[data-i="'+i+'"]'):tree.querySelector('.eldest')).after(get('relation'));else get('parchment').append(get('relation'))}pick.value=String(i);game.hidden=true;get('kinStart').textContent='Παίξε το κουίζ'
 }
 pick.onchange=()=>choose(+pick.value);
-function draw(isDemo){
- demo=isDemo;
- names=demo?active.people:roles.map((_,i)=>get('who'+i).value.trim());
- ids=names.map((_,i)=>i);
- offspring=[[2,4,6],...(demo?active:families[0]).kids];
- parents=ids.map(i=>groups[offspring.findIndex(k=>k.includes(i))]||[]);
- familyButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(demo&&families[i]===active)));
- deck=[];num=score=0;choices.replaceChildren();ask.textContent=feedback.textContent=get('kinCount').textContent='';
- years=ids.map(i=>!demo&&names[i]?get('year'+i).value:'');
- get('treeStatus').textContent=demo?(active.fiction?'Φανταστικό παράδειγμα  ✦  Τρεις γενιές':'Σκαρπάρι  ✦  Τρεις γενιές'):'Ιδιωτικό προσχέδιο';
- get('familyTitle').textContent=demo?'Οικογένεια '+active.title:get('surname').value.trim();
- tree.innerHTML='<svg aria-hidden="true"></svg><div class="couple senior"></div><div class="limbs"></div>';
- pick.replaceChildren();
- function populate(el,list){
- list.forEach(i=>{
- const b=document.createElement('button');b.type='button';b.dataset.i=i;b.className='kin';
- const words=(names[i]||'—').split(/\s+/);b.textContent=words.shift();
- const rest=document.createElement('span');rest.textContent=[words.join(' '),years[i]].filter(Boolean).join(' · ');b.append(rest);
- b.disabled=!names[i];b.setAttribute('aria-label',names[i]?label(i):roles[i]);b.onclick=()=>choose(i);el.append(b)
- })
- }
- populate(tree.querySelector('.senior'),groups[0]);
- for(let j=1;j<=3;j++){
- const limb=document.createElement('div');limb.innerHTML='<div class="couple"></div><div class="young"></div>';
- populate(limb.firstChild,groups[j]);populate(limb.lastChild,offspring[j]);tree.querySelector('.limbs').append(limb)
- }
- ids.filter(i=>names[i]).forEach(i=>pick.add(new Option(label(i),i)));
- choose(names.findIndex(Boolean));requestAnimationFrame(branches)
-}
 function branches(){
- const box=tree.getBoundingClientRect();if(!box.width)return;
- const mid=el=>{const r=el.getBoundingClientRect();return [r.left-box.left+r.width/2,r.top-box.top+r.height/2]};
- const root=mid(tree.querySelector('.senior')),mobile=matchMedia('(max-width:910px)').matches;
+ const R=tree.getBoundingClientRect();if(!R.width)return;
+ const at=el=>{const r=el.getBoundingClientRect();return {x:r.left-R.left+r.width/2,t:r.top-R.top,b:r.bottom-R.top,l:r.left-R.left}};
+ const mobile=matchMedia('(max-width:910px)').matches;
  let art='<defs><g id="olive"><path d="M0 0Q15 -15 44 -13" fill="none" stroke="#766134" stroke-width="1.5"/><path fill="#506741" d="M6 -5Q7 -22 22 -28Q20 -11 6 -5M24 -12Q34 -26 49 -24Q42 -13 24 -12"/><path fill="#859057" d="M14 -9Q32 -8 36 4Q20 5 14 -9M36 -13Q49 -20 61 -12Q48 -6 36 -13"/><circle cx="10" cy="-2" r="3.5" fill="#9b432d"/><circle cx="20" cy="-14" r="3" fill="#bf773c"/></g></defs>';
- function stem(d,w){art+='<path d="'+d+'" stroke="#745130" stroke-width="'+w+'" fill="none" stroke-linecap="round"/><path d="'+d+'" stroke="#c49d59" stroke-width="'+w*.33+'" fill="none"/>'}
- function leaves(x,y,a,k=1){art+='<use href="#olive" transform="translate('+x+' '+y+') rotate('+a+') scale('+k+' '+Math.abs(k)+')"/>'}
- const [x,y]=root,t=tree.querySelector('.senior').offsetHeight+35;
- stem('M'+x+' '+(y+12)+' Q'+(x-8)+' '+(t-22)+' '+x+' '+t,5);
- leaves(x,t-9,0,.7);leaves(x,t-9,0,-.7);
- const couples=[...tree.querySelectorAll('.limbs .couple')];
- if(mobile){
- const end=mid(couples[2])[1];
- stem('M'+x+' '+t+' C'+(x-36)+' '+(t+25)+' 9 '+(t-32)+' 9 '+(t+30)+' S0 '+(end-65)+' 9 '+end,4)
- }
- couples.forEach((el,j)=>{
- const [a,b]=mid(el),[u,v]=mid(el.firstChild),bottom=b+el.offsetHeight/2;
- if(mobile){
- const z=b-el.offsetHeight/2-19;
- stem('M9 '+z+' C32 '+(z-16)+' '+u+' '+(z-6)+' '+u+' '+(v-8),3);
- leaves(15,z,-5,.56)
- }else{
- stem('M'+x+' '+t+' C'+(x+(u-x)*.29)+' '+(t+65)+' '+u+' '+(t-30)+' '+u+' '+(v-10),4);
- leaves(u,v-el.offsetHeight/2-13,0,j===2?-.83:.83);
- }
- const fork=bottom+(mobile?17:28);
- stem('M'+a+' '+(b+10)+' Q'+(a+6)+' '+bottom+' '+a+' '+fork,3);
- [...el.nextElementSibling.children].forEach(child=>{
- const [cx,cy]=mid(child);
- stem('M'+a+' '+fork+' C'+a+' '+(fork+13)+' '+cx+' '+(fork-6)+' '+cx+' '+cy,2.7)
- });
- leaves(a,fork,8,mobile?.48:.76);leaves(a,fork,-8,mobile?-.48:-.76)
- });
- if(!mobile){leaves(7,50,-14,1.35);leaves(box.width-7,50,14,-1.35)}
- tree.querySelector('svg').innerHTML=art;
+ const stem=(d,w)=>{art+='<path d="'+d+'" stroke="#745130" stroke-width="'+w+'" fill="none" stroke-linecap="round"/><path d="'+d+'" stroke="#c49d59" stroke-width="'+w*.33+'" fill="none"/>'};
+ const leaves=(x,y,a,k=1)=>{art+='<use href="#olive" transform="translate('+x+' '+y+') rotate('+a+') scale('+k+' '+Math.abs(k)+')"/>'};
+ const node=i=>at(tree.querySelector('[data-i="'+i+'"]'));
+ const side=(a,list,w)=>{ /* κλαδί στο πλάι, για παιδιά το ένα κάτω από το άλλο */
+  const x=Math.min(...list.map(c=>c.l))-12,end=list[list.length-1],y=(end.t+end.b)/2;
+  stem('M'+a.x+' '+(a.b-3)+' C'+a.x+' '+(a.b+16)+' '+x+' '+(a.b+4)+' '+x+' '+(a.b+26)+' L'+x+' '+(y-14)+' Q'+x+' '+y+' '+(end.l+6)+' '+y,w);
+  list.slice(0,-1).forEach(c=>{const m=(c.t+c.b)/2;stem('M'+x+' '+(m-14)+' Q'+x+' '+m+' '+(c.l+6)+' '+m,w*.8)});leaves(x,a.b+20,-4,.42)
+ };
+ const fan=(a,list,w,k)=>{list.forEach(c=>{const h=c.t-a.b;stem('M'+a.x+' '+(a.b-4)+' C'+a.x+' '+(a.b+h*.62)+' '+c.x+' '+(c.t-h*.62)+' '+c.x+' '+(c.t+6),w)});leaves(a.x,a.b+12,6,k);leaves(a.x,a.b+12,-6,-k)};
+ ids.forEach(i=>{const c=kids(i).map(node);if(!c.length)return;const a=node(i),deep=i===0?0:up(i)===0?1:2;if(deep===2||mobile)side(a,c,deep?2.8:4);else fan(a,c,deep?3.4:4.6,deep?.62:.9)});
+ tree.querySelector('svg').innerHTML=art
 }
-new ResizeObserver(branches).observe(tree);
-const answers=['Γονείς','Σύζυγος','Παιδιά','Αδέλφια','Παππούδες','Εγγόνια','Θείοι και θείες','Ανίψια','Πρώτα ξαδέλφια','Πεθερικά','Σύζυγοι παιδιών'];
-function relationText(r,j){
- if(!demo)return r;
- const female=active.women.includes(j);
- const words=female?['Μητέρα','Σύζυγός','Κόρη','Αδελφή','Γιαγιά','Εγγονή','Θεία','Ανιψιά','Πρώτη ξαδέλφη','Πεθερά','Νύφη']:['Πατέρας','Σύζυγός','Γιος','Αδελφός','Παππούς','Εγγονός','Θείος','Ανιψιός','Πρώτος ξάδελφός','Πεθερός','Γαμπρός'];
- return words[answers.indexOf(r)]+' μου'
-}
+new ResizeObserver(branches).observe(tree);document.fonts&&document.fonts.ready.then(branches);
 const shuffle=items=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=(r,j)=>ranks[r][+(clan[j][2]==='f')]+' μου';
 function questions(i){
- const sets=Object.entries(kin(i)).map(([r,js])=>shuffle(js.filter(j=>names[j])).map(j=>({j,r})));
+ const sets=Object.entries(kin(i)).map(([r,js])=>shuffle(js).map(j=>({j,r})));
  const pool=[];while(sets.some(s=>s.length))shuffle(sets).forEach(s=>{if(s.length)pool.push(s.pop())});
- return pool.slice(0,5)
+ return pool.slice(0,6)
 }
 let deck,num,score,player;
 const ask=get('kinAsk'),feedback=get('kinFeedback'),choices=get('kinAnswers'),next=get('kinNext');
-function play(){
- player=+pick.value;deck=questions(player);num=score=0;game.hidden=false;get('kinStart').textContent='Από την αρχή';round()
-}
+function play(){player=+pick.value;deck=questions(player);num=score=0;game.hidden=false;get('kinStart').textContent='Από την αρχή';round()}
 get('kinStart').onclick=play;
 function round(){
  choices.replaceChildren();feedback.textContent='';next.hidden=true;
  const done=num===deck.length;
- get('kinCount').textContent=done?'Ολοκλήρωσες το κουίζ':'Ερώτηση '+(num+1)+' / '+deck.length+'  ·  Σκορ '+score;
+ get('kinCount').textContent=done?'Τέλος':'Ερώτηση '+(num+1)+' από '+deck.length+', σκορ '+score;
  if(done){
- ask.textContent=score+' / '+deck.length+' σωστές απαντήσεις';
- feedback.textContent=score===deck.length?'Μπράβο! Γνωρίζεις καλά την οικογένεια.':'Δες ξανά τα κλαδιά ή διάλεξε άλλο πρόσωπο.';
- next.textContent='Παίξε ξανά';next.hidden=false;next.onclick=play;
+ ask.textContent=score+' σωστές από '+deck.length;
+ feedback.textContent=score===deck.length?'Μπράβο! Ξέρεις καλά το δέντρο.':'Δες ξανά τα κλαδιά ή διάλεξε άλλο πρόσωπο.';
+ next.textContent='Παίξε ξανά';next.hidden=false;next.onclick=play
  }else{
- const {j,r}=deck[num];
- ask.textContent=label(j)+(demo?' — Τι συγγένεια έχετε;':' — Σε ποια ομάδα συγγενών σου ανήκει αυτό το πρόσωπο;');
- shuffle([r,...shuffle(answers.filter(x=>x!==r)).slice(0,2)]).forEach(a=>{
- const b=document.createElement('button');b.textContent=relationText(a,j);
+ const {j,r}=deck[num],good=say(r,j);
+ ask.textContent=label(j)+': τι συγγένεια έχετε;';
+ shuffle([good,...shuffle(Object.keys(ranks).filter(x=>x!==r)).slice(0,2).map(x=>say(x,j))]).forEach(a=>{
+ const b=document.createElement('button');b.type='button';b.textContent=a;
  b.onclick=()=>{
- if(b.disabled)return;
- const correct=a===r;if(correct)score++;
- [...choices.children].forEach(c=>{c.disabled=true;if(c.textContent===relationText(r,j))c.classList.add('good')});
- if(!correct)b.classList.add('bad');
- feedback.textContent=correct?'Σωστά! '+relationText(r,j)+'.':'Η σωστή επιλογή είναι «'+relationText(r,j)+'».';
+ if(b.disabled)return;const ok=a===good;if(ok)score++;
+ [...choices.children].forEach(c=>{c.disabled=true;if(c.textContent===good)c.classList.add('good')});
+ if(!ok)b.classList.add('bad');
+ feedback.textContent=ok?'Σωστά! '+good+'.':'Η σωστή απάντηση είναι «'+good+'».';
  next.textContent=num+1===deck.length?'Δες το σκορ':'Επόμενη ερώτηση';next.hidden=false;
  next.onclick=()=>{num++;round()};next.focus({preventScroll:true})
  };choices.append(b)
@@ -2167,14 +2123,7 @@ function round(){
  }
  ask.focus({preventScroll:true});get('kinQuiz').scrollIntoView({block:'nearest'})
 }
-draw(true);
-function focusTree(){get('editTree').open=false;get('families').scrollIntoView()}
-get('familyForm').onsubmit=e=>{e.preventDefault();if(!roles.some((_,i)=>get('who'+i).value.trim())){get('who0').focus();get('who0').placeholder='Γράψτε τουλάχιστον ένα όνομα';return}draw(false);focusTree()};
-get('restore').onclick=()=>{get('familyForm').reset();draw(true);focusTree()};
-function download(filename,content){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
-}
-get('saveTree').onclick=()=>download(demo?active.key+'.txt':'oikogeneia.txt',[get('familyTitle').textContent,get('treeStatus').textContent,...ids.filter(i=>names[i]).map(i=>demo?describe(i):roles[i]+' — '+describe(i))].join('\n'));
+choose(0);
 const contactForm=get('association-form');
 contactForm.oninput=()=>{
  get('form-feedback').hidden=true;
@@ -2570,7 +2519,7 @@ start();
    })
   }
  },{threshold:0,rootMargin:'0px 0px -24px 0px'});
- document.querySelectorAll('#weather,#memory>section:not(#weather)>h2,#tour .map-frame,#tour .album,#village .pair>*,#history .line>div,#familyMenu,#parchment,#kinQuiz,#word-card,#archive article,#ideas article').forEach(node=>observer.observe(node))
+ document.querySelectorAll('#weather,#memory>section:not(#weather)>h2,#tour .map-frame,#tour .album,#village .pair>*,#history .line>div,#parchment,#kinQuiz,#word-card,#archive article,#ideas article').forEach(node=>observer.observe(node))
 })();
 </script>
 
