@@ -3,72 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Περπάτησε στο Σκαρπάρι</title>
-<meta name="description" content="Περιήγηση με τα πόδια στο Σκαρπάρι Άρτας: από το Πέτρινο του Αχελώου και την Αγία Παρασκευή ως το χωριό, το ποτάμι και τη σήραγγα.">
+<title>Περπάτα στο Σκαρπάρι</title>
+<meta name="description" content="Εικονική περιήγηση στο Σκαρπάρι Άρτας με πανοραμικές φωτογραφίες: η πλατεία, τα μονοπάτια και ο δρόμος πάνω από το χωριό.">
 <meta name="theme-color" content="#123c33">
 <link rel="icon" href="../assets/skarpari-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:wght@500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tour.css?v=1">
-<link rel="preload" as="fetch" href="tour.bin?v=1" crossorigin>
+<link rel="stylesheet" href="pano.css?v=1">
+<link rel="preload" as="image" href="pano/7.webp">
 </head>
 <body>
-<main id="tour" data-mode="load">
-<canvas id="world" role="img" aria-label="Το Σκαρπάρι σε τρεις διαστάσεις. Περπάτησε με τα βελάκια του πληκτρολογίου ή διάλεξε σημείο από τη λίστα."></canvas>
-
+<main id="pano">
+<canvas id="view" tabindex="0" role="application" aria-label="Πανοραμική φωτογραφία. Σύρε ή χρησιμοποίησε τα βελάκια για να κοιτάξεις γύρω."></canvas>
+<div id="spots"></div>
 <a class="back" href="../"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg><span>Πίσω στη σελίδα</span></a>
-<div id="tools">
-<button type="button" id="places"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s5.6-5.7 5.6-9.7A5.6 5.6 0 0 0 4.4 8.3C4.4 12.3 10 18 10 18Z"/><circle cx="10" cy="8.3" r="1.9"/></svg>Πού θες να πας;</button>
-<button type="button" id="ride"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 13.5c2.3-5.5 5-7 7.5-3.8 2.5-3.2 5.2-1.7 7.5 3.8M10 9.7V13"/></svg><span></span></button>
-<button type="button" class="ic" id="sound" title="Άκου το ποτάμι" aria-label="Άκου το ποτάμι" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8Z"/><path class="w" d="M12.8 7.2a4 4 0 0 1 0 5.6M15 5a7 7 0 0 1 0 10"/><path class="x" d="m13 8 4 4m0-4-4 4"/></svg></button>
-<button type="button" class="ic" id="full" title="Ολόκληρη οθόνη" aria-label="Ολόκληρη οθόνη"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4m5 0h4v4m0 5v4h-4m-5 0h-4v-4"/></svg></button>
-<details id="help"><summary class="ic" title="Πώς περπατάω;" aria-label="Πώς περπατάω;">;</summary>
-<div>
-<h2>Πώς περπατάω</h2>
-<ul class="mouse"><li>Κάνε κλικ στο έδαφος και πας εκεί.</li><li>Σύρε με το ποντίκι για να κοιτάξεις γύρω.</li><li>Με το πληκτρολόγιο: βελάκια ή W A S D. Κράτα το Shift για να τρέξεις.</li><li>Η ροδέλα φέρνει πιο κοντά αυτό που βλέπεις.</li><li>Κλικ σε μια φωτογραφία για να τη δεις μεγάλη.</li></ul>
-<ul class="finger"><li>Άγγιξε το έδαφος και πας εκεί.</li><li>Σύρε το δάχτυλο για να κοιτάξεις γύρω.</li><li>Ο κύκλος κάτω δεξιά σε πάει όπου τον σπρώξεις.</li><li>Άγγιξε μια φωτογραφία για να τη δεις μεγάλη.</li></ul>
-<p>Το ανάγλυφο, οι δρόμοι, το ποτάμι και οι θέσεις των σπιτιών είναι από χάρτες. Τα σχήματα των σπιτιών, τα δέντρα και το μονοπάτι προς την όχθη είναι κατά προσέγγιση.</p>
-<p class="src">Δρόμοι και κτίρια: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Χρώματα εδάφους: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless - https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, επεξεργασμένα. Ανάγλυφο: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
-</div></details>
-</div>
-
-<div id="sign" role="status"><b></b><p></p></div>
-<button type="button" id="mini" aria-label="Άνοιξε τον χάρτη"><canvas></canvas></button>
-<div id="stick" aria-hidden="true"><i></i></div>
-<div id="hint"><span class="mouse">Κάνε κλικ στο έδαφος για να περπατήσεις. Σύρε για να κοιτάξεις γύρω.</span><span class="finger">Άγγιξε το έδαφος για να περπατήσεις. Σύρε για να κοιτάξεις γύρω.</span></div>
-<div id="tip" hidden>Δες τη φωτογραφία</div>
-
-<dialog id="sheet" aria-labelledby="sheet-title">
-<div class="in">
-<header><h2 id="sheet-title">Πού θες να πας;</h2><button type="button" class="shut" aria-label="Κλείσιμο"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></header>
-<div class="cols">
-<div class="names"><button type="button" id="ride2"></button><ol id="stops"></ol></div>
-<div id="big"><div><img src="map.webp?v=1" width="960" height="1600" alt="Χάρτης από το Πέτρινο ως τη σήραγγα" loading="lazy"><i id="you" aria-hidden="true"></i></div></div>
-</div></div>
-</dialog>
-
-<dialog id="photo" aria-labelledby="photo-title">
-<div class="in"><div id="photo-stage"></div>
-<footer><button type="button" class="turn" id="prev" aria-label="Προηγούμενη"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button><p><b id="photo-title"></b><span id="photo-n"></span></p><button type="button" class="turn" id="next" aria-label="Επόμενη"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button><button type="button" class="shut" aria-label="Κλείσιμο"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></footer></div>
-</dialog>
-
-<div id="load">
-<picture><source media="(max-aspect-ratio:1/1)" srcset="start-tall.webp?v=1"><img src="start.webp?v=1" width="1600" height="800" alt=""></picture>
-<div class="box"><h1>Περπάτησε στο Σκαρπάρι</h1><p>Από το Πέτρινο του Αχελώου ως τη σήραγγα, μέσα από το χωριό και κάτω στο ποτάμι.</p><div class="line"><i id="load-line"></i></div><p id="load-text" role="status">Φορτώνει το χωριό</p></div>
-</div>
-
-<div id="plain" hidden>
-<div class="box"><h1>Περπάτησε στο Σκαρπάρι</h1><p>Αυτή η συσκευή δεν μπορεί να δείξει το χωριό σε τρεις διαστάσεις. Δες το με τις φωτογραφίες μας, ή άνοιξε τη σελίδα σε άλλον υπολογιστή ή κινητό.</p>
-<ul><li><a href="../photos/path.jpg"><img src="../photos/path-small.jpg" alt="" loading="lazy">Στο στενό με τα πέτρινα σπίτια</a></li><li><a href="../photos/christmas-tree.jpg"><img src="../photos/christmas-tree-small.jpg" alt="" loading="lazy">Χριστουγεννιάτικο δέντρο στο Σκαρπάρι</a></li><li><a href="../photos/agia-paraskevi.jpg"><img src="../photos/agia-paraskevi-small.jpg" alt="" loading="lazy">Η εκκλησία της Αγίας Παρασκευής</a></li><li><a href="../photos/petrino.png"><img src="../photos/petrino-small.jpg" alt="" loading="lazy">Το Πέτρινο του Αχελώου</a></li><li><a href="../photos/river8.jpg"><img src="../photos/river8-small.jpg" alt="" loading="lazy">Τα νερά του Αχελώου</a></li><li><a href="../photos/balcony.jpg"><img src="../photos/balcony-small.jpg" alt="" loading="lazy">Τα βουνά από το μπαλκόνι</a></li></ul>
-<p><a href="../">Πίσω στη σελίδα</a></p></div>
-</div>
-<noscript><style>#load{display:none}#plain{display:block!important}</style></noscript>
+<button type="button" id="full" title="Ολόκληρη οθόνη" aria-label="Ολόκληρη οθόνη"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4m5 0h4v4m0 5v4h-4m-5 0h-4v-4"/></svg></button>
+<div id="where" role="status"><h1></h1><p>Σύρε για να κοιτάξεις γύρω. Πάτα το βέλος για να προχωρήσεις.</p></div>
+<nav id="map" aria-label="Σημεία της διαδρομής"><svg id="map-svg" viewBox="-128 -30 206 98" role="group" aria-label="Χάρτης με τα εννιά σημεία"><path class="rd" d="M-128 -4 L-110.6 7.7 L-91.8 20.3 L-59.3 32.0 L-35.9 37.3 L-16.9 34.2 L1.5 36.0 L14 27 M14 27 L24 24 L36 28 L50 33 L62 45 L74 62 M14 27 L10.5 17.9 L2 10 L-5.5 5.2 L-9.5 -2.2 L-16 -14"/><path class="rd in" d="M-128 -4 L-110.6 7.7 L-91.8 20.3 L-59.3 32.0 L-35.9 37.3 L-16.9 34.2 L1.5 36.0 L14 27 M14 27 L24 24 L36 28 L50 33 L62 45 L74 62 M14 27 L10.5 17.9 L2 10 L-5.5 5.2 L-9.5 -2.2 L-16 -14"/><g class="hs"><rect x="-4.8" y="-5.0" width="9.6" height="10.0" transform="translate(0.0 -6.5) rotate(60)"/><rect x="-5.0" y="-4.2" width="10.0" height="8.5" transform="translate(-12.8 4.7) rotate(-8)"/><rect x="-5.3" y="-3.5" width="10.6" height="7.0" transform="translate(-24.4 8.2) rotate(-9)"/><rect x="-4.8" y="-3.8" width="9.6" height="7.6" transform="translate(9.8 -13.0) rotate(-52)"/><rect x="-4.5" y="-4.0" width="9.0" height="8.0" transform="translate(18.0 3.0) rotate(-55)"/><rect x="-3.3" y="-2.6" width="6.6" height="5.2" transform="translate(20.6 -5.0) rotate(-55)"/><rect x="-2.8" y="-2.0" width="5.6" height="4.0" transform="translate(-41.5 7.6) rotate(4)"/><rect x="-1.7" y="-1.6" width="3.4" height="3.2" transform="translate(-34.0 11.6) rotate(-20)"/><rect x="-5.5" y="-4.0" width="11.0" height="8.0" transform="translate(53.0 1.2) rotate(14)"/><rect x="-5.0" y="-3.7" width="10.0" height="7.4" transform="translate(67.0 35.5) rotate(32)"/><rect x="-3.2" y="-2.9" width="6.4" height="5.8" transform="translate(21.0 37.5) rotate(-15)"/><rect x="-7.2" y="-6.5" width="14.5" height="13.0" transform="translate(-21.5 52) rotate(48)"/><rect x="-5.5" y="-5.0" width="11.0" height="10.0" transform="translate(-73.0 -5.0) rotate(40)"/><rect x="-4.3" y="-3.2" width="8.6" height="6.4" transform="translate(-81.0 -12.5) rotate(38)"/><rect x="-6.3" y="-5.0" width="12.6" height="10.0" transform="translate(-99.0 8.5) rotate(40)"/><rect x="-8.5" y="-2.6" width="17.0" height="5.2" transform="translate(-44.0 56.0) rotate(18)"/></g><path id="cone" d="M0 0L-13 -30A33 33 0 0 1 13 -30Z"/><g class="st" role="button" tabindex="0" data-i="0" aria-label="Η αρχή του δρόμου" transform="translate(-110.6 7.7)"><circle r="6.4"/><circle class="dot" r="3.6"/></g><g class="st" role="button" tabindex="0" data-i="1" aria-label="Πάνω από το χωριό" transform="translate(-91.8 20.3)"><circle r="6.4"/><circle class="dot" r="3.6"/></g><g class="st" role="button" tabindex="0" data-i="2" aria-label="Ο δρόμος στο δάσος" transform="translate(-59.3 32.0)"><circle r="6.4"/><circle class="dot" r="3.6"/></g><g class="st" role="button" tabindex="0" data-i="3" aria-label="Το παλιό πέτρινο σπίτι" transform="translate(-35.9 37.3)"><circle r="6.4"/><circle class="dot" r="3.6"/></g><g class="st" role="button" tabindex="0" data-i="4" aria-label="Θέα στο χωριό και στον Αχελώο" transform="translate(-16.9 34.2)"><circle r="6.4"/><circle class="dot" r="3.6"/></g><g class="st" role="button" tabindex="0" data-i="5" aria-label="Στο χωράφι" transform="translate(1.5 36.0)"><circle r="6.4"/><circle class="dot" r="3.6"/></g><g class="st" role="button" tabindex="0" data-i="6" aria-label="Η πλατεία" transform="translate(10.5 17.9)"><circle r="6.4"/><circle class="dot" r="3.6"/></g><g class="st" role="button" tabindex="0" data-i="7" aria-label="Το μονοπάτι κάτω από την πλατεία" transform="translate(-5.5 5.2)"><circle r="6.4"/><circle class="dot" r="3.6"/></g><g class="st" role="button" tabindex="0" data-i="8" aria-label="Ανάμεσα στα πέτρινα σπίτια" transform="translate(-9.5 -2.2)"><circle r="6.4"/><circle class="dot" r="3.6"/></g></svg><a href="3d.html">Κατέβα ως το ποτάμι, με γραφικά</a></nav>
+<dialog id="photo" aria-labelledby="photo-t"><figure><img alt=""><figcaption id="photo-t"></figcaption></figure><button type="button" aria-label="Κλείσιμο"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></dialog>
+<div id="plain" hidden><h2>Περπάτα στο Σκαρπάρι</h2><p>Η συσκευή δεν μπορεί να δείξει την περιήγηση. Δες τις πανοραμικές μία μία.</p></div>
+<noscript><style>#where,#map,#full{display:none}</style><p class="nojs">Για την περιήγηση χρειάζεται JavaScript. <a href="../">Πίσω στη σελίδα</a></p></noscript>
 </main>
-<script src="../flight/delaunay.js?v=2"></script>
-<script src="flora.js?v=1"></script>
-<script src="world.js?v=1"></script>
-<script src="engine.js?v=1"></script>
-<script src="tour.js?v=1"></script>
+<script src="pano-data.js?v=1"></script>
+<script src="pano.js?v=1"></script>
 </body>
 </html>
