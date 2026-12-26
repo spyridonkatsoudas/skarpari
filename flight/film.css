@@ -68,3 +68,5 @@
 @media(max-height:520px){#flight{min-height:300px}.fl-arrival .fl-plate{font-size:25px;padding:9px 20px 10px}.fl-arrival i{height:42px}.fl-bar{height:78px;grid-template-columns:auto minmax(0,1fr) auto;padding:0 18px}#fl-line{grid-column:auto;grid-row:auto;height:66px}}
 @media(prefers-reduced-motion:reduce){#flight *{transition:none!important}}
 @media print{#flight{display:none}}
+
+.fl-tunnel{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3;--l:2%;--m:0px;background:repeating-linear-gradient(90deg,transparent 0 110px,#ffb45a55 110px 128px,transparent 128px 240px) var(--m) 8%/240px 7px repeat-x,radial-gradient(ellipse 60% 48% at 50% 55%,#fff6e2 0,#fbe7c0 calc(var(--l)*.55),#2a2118 var(--l),#0b0907 calc(var(--l) + 22%),#030202 100%)}
