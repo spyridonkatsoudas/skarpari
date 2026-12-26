@@ -372,6 +372,13 @@ body{font-size:16.5px}
 .member{flex-basis:100%}.note{padding:24px 20px}
 .foot-grid{grid-template-columns:1fr;gap:34px}.foot-end{padding:18px}
 }
+/* χαμηλές οθόνες (μικρά laptop) */
+@media(max-height:640px) and (min-width:701px){
+.hero{min-height:440px}.hero-text{padding:118px 22px 34px}
+.hero h1{font-size:min(8.3vw,17vh);margin-top:min(26px,3vh)}.hero .sub{font-size:min(3.35vw,7vh);margin-top:min(16px,2vh)}.acts{margin-top:min(40px,5.4vh)}
+#flight{min-height:390px}#flight .fl-bar{height:82px}#tour-map{min-height:400px;height:calc(100vh - 88px)}
+.cover{height:330px}.cover>div{padding-top:126px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{
 .no-print,#mast,.foot-main,.foot-end,.cover,#flight{display:none!important}
