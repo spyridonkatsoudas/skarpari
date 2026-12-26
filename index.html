@@ -684,17 +684,17 @@ body:has(#christmas-dialog[open]){overflow:hidden}
  body.print-christmas .christmas-main{grid-template-columns:1fr 1.15fr}
 }
 </style>
-<link rel="stylesheet" href="flight/film.css?v=3">
+<link rel="stylesheet" href="flight/film.css?v=4">
 <script defer src="flight/delaunay.js?v=2"></script>
-<script>window.skarpariStops=[["Περδικόβρυση",39.404,21.254,"","Πλαγιά κάτω από την ομώνυμη κορυφή. Το όνομα ενώνει την πέρδικα με τη βρύση."],["Κομπλούλα",39.40767,21.2504,"Κορομυλουλιά","Ράχη στην άκρη του δάσους. Η δεύτερη ονομασία θυμίζει την κορομηλιά."],["Πηγαδούλα",39.40885,21.24469,"","Χαράδρα στην πλευρά του χωριού. Το όνομα βγαίνει από το «πηγάδι»."],["Ξέρακας",39.4077,21.2411,"","Κορυφή στα 1.428 μέτρα. Ίσως από το «ξερός», για γυμνό ύψωμα."],["Φτέρη",39.41492,21.2431,"","Ράχη πάνω από το ορεινό λιβάδι. Πιθανόν πήρε το όνομα από τη φτέρη."],["Σελιό",39.41644,21.25499,"","Ξέφωτο στη μέση της δασωμένης πλαγιάς."],["Αβζιάς",39.4104,21.259,"","Πλαγιά πάνω από τις νότιες στροφές του δρόμου."],["Τσιούμα",39.4146,21.2603,"","Το δάσος ακριβώς πάνω από τα σπίτια του χωριού."],["Κρανιές",39.41181,21.24983,"","Ανοιχτός, πετρώδης τόπος μέσα στο δάσος. Από την κρανιά, το δέντρο με τα κράνα."],["Σπηλιά",39.41935,21.2549,"","Πλαγιά πάνω από τον Αχελώο, προς την Αγία Παρασκευή."],["Σμίξη",39.4199,21.261,"","Εδώ ο Γκούρας σμίγει με τον Αχελώο, δίπλα στην Αγία Παρασκευή."],["Κακοπέτρι",39.417122,21.26585,"","Πετρώδης όχθη του Αχελώου κάτω από τα σπίτια."],["Χιλιμόδου",39.4139,21.2662,"Χίλια μόδια","Λωρίδα ανάμεσα στον δρόμο και τον Αχελώο. Το μόδι ήταν παλιό μέτρο για τα σιτηρά."]];
+<script>window.skarpariStops=[["Περδικόβρυση",39.404,21.254,"","Εδώ έρχονταν οι πέρδικες για να πιουν νερό, γι’ αυτό λέγεται Περδικόβρυση."],["Κομπλούλα",39.40767,21.2504,"Κορομυλουλιά","Πήρε το όνομά της από τις άγριες κορομηλιές που φύτρωναν εκεί."],["Πηγαδούλα",39.40885,21.24469,"","Λέγεται έτσι γιατί εκεί πηγάζει νερό."],["Ξέρακας",39.4077,21.2411,"","Η κορυφή είναι γυμνή, χωρίς βλάστηση, γι’ αυτό λέγεται Ξέρακας."],["Φτέρη",39.41492,21.2431,"","Η ράχη είναι γεμάτη φτέρες, γι’ αυτό λέγεται Φτέρη."],["Σελιό",39.41644,21.25499,"","Όταν οι Σουλιώτες έφυγαν κυνηγημένοι από τον Αλή Πασά, οι Ηπειρώτες ονόμασαν τον τόπο Σελιό, επειδή οι κάτοικοί του ήταν από το Σούλι."],["Αβζιάς",39.4104,21.259,"","Κατά την παράδοση, το όνομα προέρχεται από τις φωλιές των ασβών που υπήρχαν εκεί."],["Τσιούμα",39.4146,21.2603,"","Λέγεται έτσι επειδή το έδαφος σχηματίζει μυτερή, κωνική κορυφή."],["Κρανιές",39.41181,21.24983,"","Λέγεται έτσι επειδή εκεί φύτρωναν πολλές κρανιές."],["Σπηλιά",39.41935,21.2549,"","Πλαγιά πάνω από τον Αχελώο, προς την Αγία Παρασκευή."],["Σμίξη",39.4199,21.261,"","Εδώ ο Γκούρας σμίγει με τον Αχελώο, δίπλα στην Αγία Παρασκευή."],["Κακοπέτρι",39.417122,21.26585,"","Λέγεται έτσι επειδή ο τόπος είναι πετρώδης, με βράχους που προεξέχουν."],["Χιλιμόδου",39.3998,21.2728,"Χίλια μόδια","Μακριά λωρίδα στην πλαγιά δίπλα στον Αχελώο. Το μόδι ήταν παλιό μέτρο για τα σιτηρά."]];
 /* Illustrative focus rings in metres, not surveyed boundaries. */
 window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
- const r=[95,85,90,75,105,70,95,85,90,80,54,38,45][j];
+ const r=[95,85,90,75,105,70,95,85,90,80,54,38,120][j];
  return Array.from({length:48},(_,k)=>{const angle=k*Math.PI/24;return [lat+r*Math.cos(angle)/111000,lng+r*Math.sin(angle)/86000]})
 });</script>
-<script defer src="flight/engine.js?v=18"></script>
+<script defer src="flight/engine.js?v=19"></script>
 <script defer src="flight/film-data.js?v=2"></script>
-<script defer src="flight/film.js?v=18"></script>
+<script defer src="flight/film.js?v=19"></script>
 <style>
 #aerial:not([hidden]){position:absolute;inset:0;display:flex;flex-direction:column;z-index:18;background:#153e37;color:white}
 #aerial iframe{width:100%;height:100%;flex:1;min-height:0}
@@ -742,7 +742,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <button data-page="home" class="page-nav-btn active" onclick="switchPage('home')">Αρχική</button>
 <details id="explore"><summary>Το χωριό <i data-lucide="chevron-down"></i></summary>
 <div>
-<a href="#tour">Χάρτης</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#words">Ξέρεις τι σημαίνει;</a><a href="#sources">Πηγές</a>
+<a href="#tour">Χάρτης</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#words">Ξέρεις τι σημαίνει;</a>
 </div></details>
 <button data-page="announcements" class="page-nav-btn" onclick="switchPage('announcements')">Ανακοινώσεις</button>
 <button data-page="board" class="page-nav-btn" onclick="switchPage('board')">Διοίκηση</button>
@@ -763,14 +763,14 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k1="0" k2="1.55" k3="-0.55" k4="0"/>
 </filter></defs></svg>
 <figure class="cover-frame">
-<button type="button" aria-label="Άνοιγμα φωτογραφίας του Σκαρπαρίου" id="view-cover"><img fetchpriority="high" id="cover" onload="this.closest('figure').classList.add('photo-ready')" width="600" height="450" src="https://theodoriana.com/wp-content/uploads/2007/10/skarpar-5.jpg" alt="Το Σκαρπάρι στην πλαγιά πάνω από τον Αχελώο, φωτογραφία του Δημήτρη Στεργιούλη"></button>
-<span>© Δ. Στεργιούλης · 2007</span></figure>
+<button type="button" aria-label="Άνοιγμα φωτογραφίας του Σκαρπαρίου" id="view-cover"><img fetchpriority="high" id="cover" onload="this.closest('figure').classList.add('photo-ready')" width="600" height="450" style="aspect-ratio:4/3;object-fit:cover;object-position:center 58%" src="photos/path.jpg" alt="Το στενό με τα πέτρινα σπίτια στο Σκαρπάρι"></button>
+</figure>
 <div class="intro">
 <div class="county"><span></span>ΚΕΝΤΡΙΚΑ ΤΖΟΥΜΕΡΚΑ　·　ΗΠΕΙΡΟΣ</div>
 <h1 id="front-title">Σκαρπάρι</h1>
 <p class="subtitle">Στις όχθες του Αχελώου</p>
 <div class="rule" aria-hidden="true"><b></b></div>
-<p class="lede">Εκεί που ο Γκούρας σμίγει με τον Άσπρο, οι άνθρωποι του Σκαρπαρίου μοιράζονται τις ιστορίες τους και κρατούν ζωντανή τη μνήμη του χωριού.</p>
+<p class="lede">Εκεί που ο Γκούρας σμίγει με τον Αχελώο, οι άνθρωποι του Σκαρπαρίου μοιράζονται τις ιστορίες τους και κρατούν ζωντανή τη μνήμη του χωριού.</p>
 <div class="front-actions"><a href="#tour">Χάρτης <i data-lucide="map-pin"></i></a><button onclick="switchPage('events2027')"><i data-lucide="calendar-days"></i> Δράσεις 2027</button></div>
 <div class="cover-tools"><button id="photo-open"><i data-lucide="images"></i>Φωτογραφίες</button><button id="video-open"><i data-lucide="play"></i>Βίντεο</button></div>
 </div>
@@ -808,11 +808,10 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <a href="#history"><i data-lucide="scroll-text"></i>Ιστορία</a>
 <a href="#families"><i data-lucide="network"></i>Οικογένειες</a>
 <a href="#words"><i data-lucide="message-circle-question"></i>Κουίζ λέξεων</a>
-<a href="#sources"><i data-lucide="library-big"></i>Πηγές</a>
 </nav>
 <section id="tour" aria-labelledby="tour-heading">
 <h2 id="tour-heading">Το Σκαρπάρι στον χάρτη</h2>
-<p>Πατήστε ένα όνομα στον χάρτη για να δείτε τι σημαίνει. Οι κόκκινοι κύκλοι δείχνουν περίπου πού βρίσκεται κάθε τοπωνύμιο.</p>
+<p>Πατήστε ένα όνομα στον χάρτη για να δείτε τι σημαίνει. Οι κόκκινοι κύκλοι δείχνουν πού βρίσκεται κάθε τοπωνύμιο.</p>
 <div class="tour-grid">
 <div class="map-frame">
 <div class="map-bar area-tabs" aria-label="Προβολή χάρτη"><button type="button" id="show-places" aria-pressed="false">Τοπωνύμια</button><button type="button" id="mountain-view" aria-pressed="false">Βουνό</button><button type="button" id="river-view" aria-pressed="false">Ποτάμι</button><button type="button" id="reset-view" aria-pressed="false">Χωριό</button></div>
@@ -831,8 +830,8 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 </div>
 </div>
 </dialog>
-<section id="village"><span class="tag">01　/　ΣΚΑΡΠΑΡΙ ΑΡΤΑΣ</span><h2>Το χωριό μας</h2><div class="intro-text"><p>Στη δεξιά όχθη του Αχελώου, λίγο πιο πέρα από τα Θεοδώριανα, τα σπίτια του Σκαρπαρίου κοιτάζουν προς το ποτάμι. Οι παλιότεροι το λένε Άσπρο. Χαμηλά, κοντά στο νερό, η αυλή της Αγίας Παρασκευής είναι ο τόπος όπου ξαναβρισκόμαστε στο πανηγύρι. <sup>[6]</sup><sup>[12]</sup><sup>[27]</sup></p><p>Τα Θεοδώριανα βρίσκονται δυτικά, περίπου τέσσερα χιλιόμετρα σε ευθεία γραμμή. Από την Άρτα ο δρόμος περνά από το Βουργαρέλι, το Αθαμάνιο και τα Κάψαλα. <sup>[25]</sup><sup>[27]</sup></p>
-</div><details><summary>Τα χειμαδιά και το βοϊδολίβαδο</summary><p>Για αρκετές οικογένειες από τα Θεοδώριανα ο χρόνος μοιραζόταν ανάμεσα στο βουνό και το ποτάμι. Όταν βάραινε ο χειμώνας, κατέβαζαν τα μεγάλα ζώα χαμηλότερα, στο πιο ήπιο κλίμα του Σκαρπαρίου. Από εκείνη την εποχή έμεινε στη μνήμη των κατοίκων μια λέξη που λέει πολλά για τη χρήση του τόπου, το «βοϊδολίβαδο». <sup>[6]</sup><sup>[7]</sup></p></details><details><summary>Πηγές και πέστροφες</summary><p>Ο Βαγγέλης Μπουργάνης, μιλώντας στο αρχείο Istorima, θυμάται πού έβρισκαν πέστροφες όταν ήταν παιδιά. Στο Σκαρπάρι κατέβαιναν εκεί όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Στην αφήγησή του χωρούν και τα χέλια που ζούσαν ανάμεσα στα χαλίκια του ποταμού. <sup>[13]</sup></p></details><details><summary>Η Λισιά και τα παλιά περάσματα</summary><p>Στις 15 Σεπτεμβρίου 1976 η εφημερίδα «Τα Θεοδώριανα» έβαλε στην πρώτη της σελίδα μια φωτογραφία από το Σκαρπάρι. Πάνω από τον Γκούρα διακρίνεται μια ξύλινη πεζογέφυρα. Η λεζάντα τη λέει «Λισιά». Όταν φούσκωναν τα νερά και το πέρασμα προς τα Θεοδώριανα δυσκόλευε, οι κάτοικοι είχαν άλλο δρόμο. Από τη Σκάλα του Κουρλίγκα πήγαιναν προς τα Κάψαλα και το Αθαμάνιο. <sup>[8]</sup><sup>[6]</sup></p><p>Τη γέφυρα στον Γκούρα την έπαιρνε συχνά το ποτάμι με τα ορμητικά νερά. Οι κάτοικοι του Σκαρπαρίου την έφτιαχναν ξανά κάθε χρόνο για το πανηγύρι της Αγίας Κυριακής.</p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το μικρό πανηγύρι στην αυλή της Αγίας Παρασκευής είναι από τις εικόνες που κατέγραψε ο Δημήτρης Στεργιούλης το 2007. Λίγο παραπέρα, κοντά στο σμίξιμο των δύο ποταμών, περιγράφει το καφενείο κάτω από τα πλατάνια. Για τους ταξιδιώτες του δρόμου Άρτας–Τρικάλων η στάση εκεί συνδέθηκε με τη φρέσκια πέστροφα. <sup>[6]</sup><sup>[18]</sup><sup>[19]</sup></p></details><details><summary>Τοπωνύμια και μονοπάτια</summary><p>Τα Καραχαλέικα είναι μια μικρή ομάδα σπιτιών στην απόληξη του φαραγγιού της Αγίας Τριάδας. Η παλιά διαδρομή από το Σκαρπάρι προς τον Ξέρακα και τα Θεοδώριανα πέρασε και στις καταγραφές της Terra Pindus. Οι αναφορές σε προσήμανση αφορούν την εποχή της καταγραφής. Ελέγξτε την κατάσταση της διαδρομής πριν ξεκινήσετε. <sup>[6]</sup><sup>[15]</sup><sup>[16]</sup></p></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Γύρω στο 1865 · Προφορική παράδοση</b><p>Στην τοπική διήγηση που κατέγραψε ο Δημήτρης Στεργιούλης ο Γιώργος Μακρής συνδέεται με το τοπωνύμιο «ο βρος του Μακρή». Ο ίδιος συγγραφέας μεταφέρει και την ονομασία «Κλεφτοχώρι».<sup>[6]</sup></p></div><div><b>1940 · Διοικητική αναγνώριση</b><p>Η ΕΕΤΑΑ καταγράφει την αναγνώριση του Σκαρπαρίου και την προσάρτησή του στην Κοινότητα Θεοδωριάνων. Η ημερομηνία αφορά τη διοικητική καταγραφή. Η Κοινότητα Θεοδωριάνων είχε ήδη συσταθεί το 1912. <sup>[1]</sup></p></div><div><b>1965–1986 · Τηλέφωνο, δρόμος και ρεύμα</b><p>Ο Στεργιούλης χρονολογεί το πρώτο χειροκίνητο τηλέφωνο στο 1965, την οδική σύνδεση με τα Θεοδώριανα στο 1985 και την ηλεκτροδότηση στο 1986. Η φωτογραφία του 1976 και η ανάμνηση για το τηλέφωνο στο μαγαζί φωτίζουν την περίοδο. Για τις ακριβείς ημερομηνίες η βασική πηγή παραμένει το αφιέρωμα. Η διάνοιξη του άξονα Άρτας–Τρικάλων έγινε σε στάδια. <sup>[6]</sup><sup>[8]</sup><sup>[9]</sup><sup>[10]</sup></p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Η «Ορεινή» διηγείται πώς μια ανώνυμη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα το φθινόπωρο. Την άνοιξη εμφανίστηκαν φύλλα και λουλούδια.<sup>[10]</sup></p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.<sup>[1]</sup></p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
+<section id="village"><span class="tag">01　/　ΣΚΑΡΠΑΡΙ ΑΡΤΑΣ</span><h2>Το χωριό μας</h2><div class="intro-text"><p>Στη δεξιά όχθη του Αχελώου, λίγο πιο πέρα από τα Θεοδώριανα, τα σπίτια του Σκαρπαρίου κοιτάζουν προς το ποτάμι. Χαμηλά, κοντά στο νερό, η αυλή της Αγίας Παρασκευής είναι ο τόπος όπου ξαναβρισκόμαστε στο πανηγύρι. </p><p>Τα Θεοδώριανα βρίσκονται δυτικά, περίπου τέσσερα χιλιόμετρα σε ευθεία γραμμή. Από την Άρτα ο δρόμος περνά από το Βουργαρέλι, το Αθαμάνιο και τα Κάψαλα. </p>
+</div><details><summary>Πηγές και πέστροφες</summary><p>Ο Βαγγέλης Μπουργάνης, μιλώντας στο αρχείο Istorima, θυμάται πού έβρισκαν πέστροφες όταν ήταν παιδιά. Στο Σκαρπάρι κατέβαιναν εκεί όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Στην αφήγησή του χωρούν και τα χέλια που ζούσαν ανάμεσα στα χαλίκια του ποταμού. </p></details><details><summary>Η Λισιά και τα παλιά περάσματα</summary><p>Στις 15 Σεπτεμβρίου 1976 η εφημερίδα «Τα Θεοδώριανα» έβαλε στην πρώτη της σελίδα μια φωτογραφία από το Σκαρπάρι. Πάνω από τον Γκούρα διακρίνεται μια ξύλινη πεζογέφυρα. Η λεζάντα τη λέει «Λισιά». Όταν φούσκωναν τα νερά και το πέρασμα προς τα Θεοδώριανα δυσκόλευε, οι κάτοικοι είχαν άλλο δρόμο. Από τη Σκάλα του Κουρλίγκα πήγαιναν προς τα Κάψαλα και το Αθαμάνιο. </p><p>Τη γέφυρα στον Γκούρα την έπαιρνε συχνά το ποτάμι με τα ορμητικά νερά. Οι κάτοικοι του Σκαρπαρίου την έφτιαχναν ξανά κάθε χρόνο για το πανηγύρι της Αγίας Κυριακής.</p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το μικρό πανηγύρι στην αυλή της Αγίας Παρασκευής είναι από τις εικόνες που κατέγραψε ο Δημήτρης Στεργιούλης το 2007. Λίγο παραπέρα, κοντά στο σμίξιμο των δύο ποταμών, περιγράφει το καφενείο κάτω από τα πλατάνια. Για τους ταξιδιώτες του δρόμου Άρτας–Τρικάλων η στάση εκεί συνδέθηκε με τη φρέσκια πέστροφα. </p></details><details><summary>Τοπωνύμια και μονοπάτια</summary><p>Τα Καραχαλέικα είναι μια μικρή ομάδα σπιτιών στην απόληξη του φαραγγιού της Αγίας Τριάδας. Η παλιά διαδρομή από το Σκαρπάρι προς τον Ξέρακα και τα Θεοδώριανα πέρασε και στις καταγραφές της Terra Pindus. Οι αναφορές σε προσήμανση αφορούν την εποχή της καταγραφής. Ελέγξτε την κατάσταση της διαδρομής πριν ξεκινήσετε. </p></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Γύρω στο 1865 · Προφορική παράδοση</b><p>Στην τοπική διήγηση που κατέγραψε ο Δημήτρης Στεργιούλης ο Γιώργος Μακρής συνδέεται με το τοπωνύμιο «ο βρος του Μακρή». Ο ίδιος συγγραφέας μεταφέρει και την ονομασία «Κλεφτοχώρι».</p></div><div><b>1940 · Διοικητική αναγνώριση</b><p>Η ΕΕΤΑΑ καταγράφει την αναγνώριση του Σκαρπαρίου και την προσάρτησή του στην Κοινότητα Θεοδωριάνων. Η ημερομηνία αφορά τη διοικητική καταγραφή. Η Κοινότητα Θεοδωριάνων είχε ήδη συσταθεί το 1912. </p></div><div><b>1965–1986 · Τηλέφωνο, δρόμος και ρεύμα</b><p>Ο Στεργιούλης χρονολογεί το πρώτο χειροκίνητο τηλέφωνο στο 1965, την οδική σύνδεση με τα Θεοδώριανα στο 1985 και την ηλεκτροδότηση στο 1986. Η φωτογραφία του 1976 και η ανάμνηση για το τηλέφωνο στο μαγαζί φωτίζουν την περίοδο. Για τις ακριβείς ημερομηνίες η βασική πηγή παραμένει το αφιέρωμα. Η διάνοιξη του άξονα Άρτας–Τρικάλων έγινε σε στάδια. </p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Η «Ορεινή» διηγείται πώς μια ανώνυμη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα το φθινόπωρο. Την άνοιξη εμφανίστηκαν φύλλα και λουλούδια.</p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.</p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
 <span class="tag">03　/　ΟΙΚΟΓΕΝΕΙΑΚΗ ΜΝΗΜΗ</span>
 <h2>Οι οικογένειες του Σκαρπαρίου</h2>
 <p>Ακολουθήστε τα κλαδιά από τους παππούδες ως τα εγγόνια. Πατήστε ένα όνομα για να δείτε τις συγγένειες ή παίξτε το κουίζ από τη θέση του.</p>
@@ -873,11 +872,11 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <div id="wd-feedback" role="status"></div>
 <div id="wd-actions"><span id="wd-source" hidden></span><button type="button" id="wd-next" hidden></button></div>
 </div>
-<details id="wd-book"><summary>Μικρό λεξικό · 18 λέξεις</summary>
-<p>Οι τύποι και οι σημασίες διαφέρουν από χωριό σε χωριό. Κάτω από κάθε λέξη γράφουμε πού τη βρήκαμε.</p>
+<details id="wd-book"><summary>Μικρό λεξικό · 17 λέξεις</summary>
+<p>Οι τύποι και οι σημασίες διαφέρουν από χωριό σε χωριό.</p>
 <dl id="wd-list"></dl></details>
 </section>
-<section id="sources"><span class="tag">04　/　ΤΕΚΜΗΡΙΩΣΗ</span><h2>Πηγές και αναγνώσματα</h2><details><summary>Εμφάνιση πηγών και συνδέσμων</summary><ol><li id="p1"><a href="https://eetaa.gr/eetaa/metaboles/dkmet_details.php?id=2470" target="_blank" rel="noopener">ΕΕΤΑΑ • Διοικητικές μεταβολές Κοινότητας Θεοδωριάνων <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p2"><a href="https://www.statistics.gr/documents/20181/17286366/FEK-2024-Tefxos-B-02090.pdf#page=1" target="_blank" rel="noopener">ΕΛΣΤΑΤ • ΦΕΚ Β΄ 2090/7.4.2024 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p3"><a href="https://www.statistics.gr/documents/20181/1210503/FEK_monimos_rev.pdf/125204a0-726f-46fe-a141-302d9e7a38dc#page=1" target="_blank" rel="noopener">ΕΛΣΤΑΤ • Αναθεωρημένα αποτελέσματα 2011 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p4"><a href="https://mirc.ntua.gr/foundation/db/epirus_db/4%20Arta/4_k1_K_Theodorianwn/4_k1_K_Theodorianwn.htm" target="_blank" rel="noopener">ΕΜΠ • Βάση δεδομένων Ηπείρου <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p5"><a href="https://theodoriana.com/wp-content/uploads/2007/03/28.pdf#page=8" target="_blank" rel="noopener">Ορεινή • Άνοιξη–Καλοκαίρι 2011, σ. 8 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p6"><a href="https://theodoriana.com/3022/" target="_blank" rel="noopener">Δημήτρης Στεργιούλης • Σκαρπάρι, 11.10.2007 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p7"><a href="https://theodoriana.com/wp-content/uploads/2007/03/%CE%A6%CE%A5%CE%9B%CE%9B%CE%9F-20.pdf#page=5" target="_blank" rel="noopener">Ορεινή • Φύλλο 20, σ. 5 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p8"><a href="https://ehm-admin.repository.gr/files/original/2bcb06b536bb1d23d3b1c05c41d708c7f96d864f.pdf#page=1" target="_blank" rel="noopener">Τα Θεοδώριανα • Φύλλο 57, 15.9.1976 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p9"><a href="https://ehm-admin.repository.gr/files/original/ae73821f70f0c09af84d5bff870f8ed9629b037f.pdf#page=2" target="_blank" rel="noopener">Τα Θεοδώριανα • Μνήμη Κωνσταντίνου Κουτσούκη <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p10"><a href="https://theodoriana.com/wp-content/uploads/2007/03/oreini-24.pdf#page=2" target="_blank" rel="noopener">Ορεινή • Φύλλο 24, 2009 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p11"><a href="https://doxesdespotatou.com/wp-content/uploads/2024/03/%CE%9F%CE%B8%CF%89%CE%BC%CE%B1%CE%BD%CE%B9%CE%BA%CF%8C-%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B9%CF%87%CE%BF-TD367.pdf#page=19" target="_blank" rel="noopener">Αναστασία Γ. Καρρά • Ο Καζάς της Άρτας <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p12"><a href="https://olympias.lib.uoi.gr/jspui/bitstream/123456789/39646/1/%CE%9A%CE%A1%CE%91%CE%9D%CE%99%CE%94%CE%97%CE%A3%20%CE%99%CE%A9%CE%91%CE%9D%CE%9D%CE%97%CE%A3%20-%20%CE%9C%CE%9F%CE%A5%CE%A3%CE%99%CE%9A%CE%A9%CE%9D%20%CE%A3%CE%A0%CE%9F%CE%A5%CE%94%CE%A9%CE%9D.pdf#page=63" target="_blank" rel="noopener">Ιωάννης Κρανίδης • Πανεπιστήμιο Ιωαννίνων, Μουσικές Σπουδές <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p13"><a href="https://archive.istorima.org/interviews/EL-19269" target="_blank" rel="noopener">Istorima • Συνέντευξη EL-19269 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p14"><a href="photos/river.mp4" target="_blank" rel="noopener">Αχελώος στο Σκαρπάρι • Βίντεο <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p15"><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=54&amp;l=el" target="_blank" rel="noopener">Terra Pindus • Σταυρός – Ξέρακας – Σκαρπάρι <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p16"><a href="https://www.terrapindus.gr/article.php?c=activities&amp;id=123&amp;l=el" target="_blank" rel="noopener">Terra Pindus • Σκαρπάρι – Θεοδώριανα – Αυτί <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p17"><a href="https://epirusexplorer.com/el/tzoumerka-el/theodoriana/" target="_blank" rel="noopener">Epirus Explorer • Θεοδώριανα <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p18"><a href="https://theodoriana.com/ass/" target="_blank" rel="noopener">Οι Ορεινοί • Ταβέρνες και καφενεία <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p19"><a href="https://www.travel.gr/experiences/travel/theodoriana-i-elliniki-proteyoysa-to/" target="_blank" rel="noopener">Travel.gr • Θεοδώριανα <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p20"><a href="https://www.dhmosktzoumerkwn.gr/enhmerwsh/proskliseis-prokirykseis.html?start=624" target="_blank" rel="noopener">Δήμος Κεντρικών Τζουμέρκων • Προκηρύξεις <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p21"><a href="https://theodoriana.com/sforos-dimitrios-ypopsifios-proedros-topikis-koinotitas-theodorianon/" target="_blank" rel="noopener">Δημήτριος Σφώρος • Απολογισμός υποψηφίου <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p22"><a href="https://www.epiruspost.gr/dimotiko-symvoylio-kentrikon-tzoyme/" target="_blank" rel="noopener">EpirusPost • 5.12.2025 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p23"><a href="https://php.gov.gr/wp-content/uploads/2025/12/%CF%80%CF%81%CE%B1%CE%BA%CF%84%CE%B9%CE%BA%CF%8C-%CE%BC%CE%B5-%CE%B1%CE%B4%CE%B1-9%CF%873%CE%B67%CE%BB9-%CE%B3%CF%85%CE%B2.pdf#page=31" target="_blank" rel="noopener">Περιφέρεια Ηπείρου • Πρακτικό 11, 12.12.2025 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p24"><a href="https://www.ertnews.gr/perifereiakoi-stathmoi/ioanina/arnitiki-gnomodotisi-gia-to-myie-mouzaki-kai-thetiki-gia-to-skarpari-apo-tin-perifereia-ipeirou/" target="_blank" rel="noopener">ΕΡΤ • Μουζάκι και Σκαρπάρι <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p25"><a href="https://ixotisartas.gr/%CE%B1%CF%80%CE%BF%CF%86%CE%AC%CF%83%CE%B5%CE%B9%CF%82-%CF%80%CE%B5%CF%81%CE%B9%CF%86%CE%B5%CF%81%CE%B5%CE%B9%CE%B1%CE%BA%CE%AE%CF%82-%CE%B5%CF%80%CE%B9%CF%84%CF%81%CE%BF%CF%80%CE%AE%CF%82-%CF%84-4/" target="_blank" rel="noopener">Ηχώ της Άρτας • 23.7.2026 <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p26"><a href="https://mapcarta.com/12853044" target="_blank" rel="noopener">Mapcarta • Skarpari <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li><li id="p27"><a href="https://theodoriana.com/2014-07-12-07-22-232/" target="_blank" rel="noopener">Οι Ορεινοί • Γενικά <i data-lucide="arrow-up-right" style="display:inline;width:16px;height:16px" aria-hidden="true"></i></a></li></ol></details><a href="#memory">↑ Επιστροφή στο μενού του χωριού</a></section></div>
+</div>
 
         <!-- Ο Σύλλογος -->
         <section class="py-14 sm:py-20">
@@ -1340,7 +1339,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                         </h3>
                     </div>
                     <p class="text-sm text-cream/80 leading-relaxed">
-                        Σκαρπάρι Θεοδωριάνων, Δήμος Κεντρικών Τζουμέρκων, Άρτα.<br><br>Φωτογραφία εξωφύλλου © Δημήτρης Στεργιούλης, 2007 · <span>Οι Ορεινοί</span>.
+                        Σκαρπάρι Θεοδωριάνων, Δήμος Κεντρικών Τζουμέρκων, Άρτα..
                     </p>
                 </div>
 
@@ -2225,8 +2224,11 @@ const pins=[
  {label:'Αχελώος',point:[39.41776,21.2654],ids:[4,5,6],offset:[24,-41]}
 ];
 const gallery=[
- ['Το Σκαρπάρι','skarpar-5'],['Αγία Παρασκευή','skaroar-4'],['Πέτρινη πρόσοψη','skarpar-2'],['Πέτρινο σπίτι','skarpar-3'],
-].map(([title,file])=>({title,kind:'photo',thumb:base+file+'-300x225.jpg',full:base+file+'.jpg'}));
+ {title:'Η πλατεία με τη βρύση',kind:'photo',thumb:'flight/square.webp',full:'flight/square.webp'},
+ {title:'Η Αγία Παρασκευή',kind:'photo',thumb:'photos/agia-paraskevi-small.jpg',full:'photos/agia-paraskevi.jpg'},
+ {title:'Το στενό με τα πέτρινα σπίτια',kind:'photo',thumb:'photos/path-small.jpg',full:'photos/path.jpg'},
+ {title:'Δημοτικό Σχολείο',kind:'photo',thumb:'photos/stone-small.jpg',full:'photos/stone.jpg'}
+];
 const river=[
  {title:'Αχελώος · Σκαρπάρι',kind:'video',thumb:'photos/river-poster.jpg',full:'photos/river.mp4'},
  {title:'Στις όχθες του Αχελώου',kind:'photo',thumb:'photos/river7-small.jpg',full:'photos/river7.jpg'},
@@ -2240,7 +2242,7 @@ const recent=[
  ['garden','Κήπος','Από τον κήπο στην απέναντι πλαγιά',[39.41608907038135, 21.263318670295018],[0,76]],
  ['petrino','Το Πέτρινο<br>Εστιατόριο','Το Πέτρινο του Αχελώου · Εστιατόριο',[39.41998963083383,21.25878756837392],[0,-59],'png'],
  ['christmas-tree','Στολισμένο<br>δέντρο','Χριστουγεννιάτικο δέντρο στο Σκαρπάρι',[39.41588888888889,21.263694444444443],[0,-64]],
- ['agia-paraskevi','Αγία Παρασκευή','Η εκκλησία της Αγίας Παρασκευής',[39.41971,21.2619],[24,-66],'jpg',[1]],
+ ['agia-paraskevi','Αγία Παρασκευή','Η εκκλησία της Αγίας Παρασκευής',[39.41971,21.2619],[24,-66],'jpg'],
 ].map(([file,label,title,point,offset,ext='jpg',more=[]])=>{
  const photo={title,point,kind:'photo',thumb:'photos/'+file+'-small.jpg',full:'photos/'+file+'.'+ext};
  pins.push({label,point,offset,ids:[gallery.length,...more]});
@@ -2256,7 +2258,7 @@ function show(){
  by('album-title').textContent=item.title;
  const source=by('media-source');
  source.href=item.yt?'https://www.youtube.com/watch?v='+item.yt:article;
- source.textContent=item.yt?item.credit+' · YouTube':'Δημήτρης Στεργιούλης · Οι Ορεινοί, 2007';
+ source.textContent=item.yt?item.credit+' · YouTube':'';
  if(item.point||river.includes(item)){
   source.href=item.full;
   source.textContent='';
@@ -2322,9 +2324,9 @@ function startMap(){
  L.control.zoom({position:'bottomleft',zoomInTitle:'Μεγέθυνση',zoomOutTitle:'Σμίκρυνση'}).addTo(map);
  const photos=L.layerGroup().addTo(map), names=L.layerGroup(), stops=window.skarpariStops, toggle=by('show-places');
  const note=L.control({position:'topleft'});
- note.onAdd=()=>{const n=L.DomUtil.create('div','local-note');n.textContent='Κόκκινος κύκλος · Ενδεικτική θέση';return n};
+ note.onAdd=()=>{const n=L.DomUtil.create('div','local-note');n.textContent='Πατήστε ένα όνομα';return n};
  const coords=stops.map(s=>s.slice(1,3));
- const rings=window.skarpariRings.map((points,j)=>L.polygon(points,{dashArray:j<10&&j!==3?"6 4":null,interactive:false,color:'#dc111b',weight:3,fillColor:'#ff1422',fillOpacity:.11}));
+ const rings=window.skarpariRings.map((points,j)=>L.polygon(points,{dashArray:null,interactive:false,color:'#dc111b',weight:3,fillColor:'#ff1422',fillOpacity:.11}));
  const areas=L.layerGroup(rings).addTo(names);
  let focused=-1;
  function focusArea(j){
@@ -2477,7 +2479,6 @@ const sources=[
 ];
 const bank=[
  ['χειμαδιά','Μέρη όπου περνούσαν τον χειμώνα','Αποθήκες για το σανό','Μονοπάτια για τις κορφές','Στο Σκαρπάρι κατέβαιναν τον χειμώνα οικογένειες από τα Θεοδώριανα, γιατί εκεί το κρύο ήταν ηπιότερο.',0],
- ['βοϊδολίβαδο','Βοσκότοπος για μεγάλα ζώα','Χωράφι με καλαμπόκι','Πέρασμα του ποταμού','Στο λιβάδι αυτό έφερναν κυρίως τα μεγάλα ζώα από τα Θεοδώριανα.',0],
  ['κατεβασιές','Ορμητικά νερά που κατεβαίνουν','Μετακινήσεις κοπαδιών','Απότομες κατηφόρες','Όταν φούσκωνε ο Γκούρας τον χειμώνα, το πέρασμα προς το Σκαρπάρι γινόταν αδιάβατο.',0],
  ['π’νάου','Πεινάω','Πονάω','Περνάω','Χάνεται ο άτονος ήχος «ει» και το τελικό «ω» ακούγεται σαν «ου».',1],
  ['μπλάρ’','Μουλάρι','Κριάρι','Μοσχάρι','Στη λέξη «μουλάρι» χάνονται φωνήεντα και δίπλα στο μ ακούγεται π.',1],
@@ -2495,10 +2496,7 @@ const bank=[
  ['μπλέτσι','Κολοκυθόπιτα','Ψωμί από καλαμπόκι','Γλυκό με καρύδια','Στην τοπική συνταγή το κολοκύθι σμίγει με τυρί και η πίτα ψήνεται χωρίς φύλλο.',2,8],
  ['μπχαρί','Η καμινάδα','Το προσάναμμα','Η στάχτη','Από εκεί βγαίνει έξω ο καπνός του τζακιού.',2,8]
 ];
-function source(link,q){
- const [title]=sources[q[5]];
- link.textContent='Πηγή: '+title+(q[6]?' · σ. '+q[6]:'')
-}
+function source(link,q){link.textContent=''}
 for(const q of [...bank].sort((a,b)=>a[0].localeCompare(b[0],'el'))){
  const box=document.createElement('div'),word=document.createElement('dt'),meaning=document.createElement('dd'),link=document.createElement('small');
  word.textContent=q[0];meaning.textContent=q[1]+'. '+q[4];source(link,q);
