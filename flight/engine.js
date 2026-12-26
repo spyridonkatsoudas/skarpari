@@ -175,7 +175,7 @@ API.boot=async function(cv,opt){
   tex[n]=t;return t}
  /* ---- camera ---- */
  const K=D('cam'),nc=H.cam.cols,fps=H.cam.fps,dur=H.cam.dur,cn=K.length/nc;
- function originalSample(t){const f=Math.min(Math.max(t*fps,0),cn-1.001),i=f|0,u=f-i,r=new Float64Array(nc),g=(j,c)=>K[Math.min(Math.max(j,0),cn-1)*nc+c];
+ function sample(t){const f=Math.min(Math.max(t*fps,0),cn-1.001),i=f|0,u=f-i,r=new Float64Array(nc),g=(j,c)=>K[Math.min(Math.max(j,0),cn-1)*nc+c];
   for(let c=0;c<nc;c++){const a=g(i-1,c),b=g(i,c),d=g(i+1,c),e=g(i+2,c);r[c]=c==6?b+(d-b)*u:.5*(2*b+(d-a)*u+(2*a-5*b+4*d-e)*u*u+(3*b-a-3*d+e)*u*u*u)}return r}
  const D2=Math.PI/180,clamp=(x,a,b)=>Math.min(Math.max(x,a),b),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
  const interp=(T,V,x)=>{if(x<=T[0])return V[0];for(let i=1;i<T.length;i++)if(x<=T[i]){const u=(x-T[i-1])/(T[i]-T[i-1]);return V[i-1]+(V[i]-V[i-1])*u}return V[V.length-1]};
@@ -206,85 +206,16 @@ API.boot=async function(cv,opt){
   p=use('sky',W,Hh,t);gl.uniformMatrix3fv(p.u.cb,false,st.cb);bind(p,'TS',0,tex.sky||clear);gl.uniform1f(p.u.skyOn,tex.sky?1:0);gl.depthMask(false);gl.depthRange(1,1);gl.bindVertexArray(full);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthRange(0,1)}
  /* bird: place in front of the camera, flap in bursts, bank with the turns */
  const wob=t=>[.55*Math.sin(t*.53+.4)+.45*Math.sin(t*.91+2.1),.5*Math.sin(t*.67+1.3)+.5*Math.sin(t*1.13)];
- function birdAt(t){const [a,b]=wob(t),wide=Math.min(st.asp,1.5);let d=interp([0,1.2,3,5.5,8,20,52,54.6],[4.6,7.4,8.6,8.2,8.8,9.4,9.2,9.6],t),x=interp([0,1,3,5,8],[-.80,-.38,-.12,.04,.08],t)+a*.17*ss(1,5,t),y=interp([0,1,3,5,8,50,53],[.34,-.06,-.15,-.12,-.20,-.21,-.12],t)+b*.07;
-  const approach=ss(27,32,t)*(1-ss(51,55,t));x-=.32*approach;y-=.21*approach;
-  let p=[0,1,2].map(i=>st.cam[i]+st.F[i]*d+st.R[i]*x*d*wide/st.f+st.U[i]*y*d/st.f);const e=ss(54.4,56.6,t);
-  if(e>0){const u=clamp((t-54.4)/5.2,0,1),az=(112-13*u+4*Math.sin(u*7))*D2,el=(1.5+14.5*ss(.05,.9,u))*D2,l=12*Math.exp(4.1*u*u*(1.6-.6*u)),g=[-50+Math.sin(az)*Math.cos(el)*l,647.2+Math.sin(el)*l,-14-Math.cos(az)*Math.cos(el)*l];p=p.map((v,i)=>v+(g[i]-v)*e)}return p}
- function drawBird(t,W,Hh){if(t>59.5)return;const p0=st.bird=birdAt(t),h=.06,A=sampleCam(t-h),B=sampleCam(t+h);const p=use('bird',W,Hh,t);
-  const w1=wob(t-h),w2=wob(t+h),sx=(w2[0]-w1[0])/(2*h),sy=(w2[1]-w1[1])/(2*h);let F=[0,1,2].map(i=>st.F[i]*.55+(B[i]-A[i])/Math.max(1e-3,Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2]))*.45+st.R[i]*sx*.22+st.U[i]*(sy*.18+.27));const g=ss(54.8,55.8,t);if(g>0){const n1=birdAt(t+.05),q=[n1[0]-p0[0],n1[1]-p0[1]+.02,n1[2]-p0[2]],l=Math.hypot(...q)||1;F=F.map((v,i)=>v*(1-g)+q[i]/l*g)}
+ function birdAt(t){const [a,b]=wob(t),wide=Math.min(st.asp,1.5);let d=interp([0,1.2,3,5.5,8,20,55,58.6],[4.6,7.4,8.6,8.2,8.8,9.4,9.2,9.6],t),x=interp([0,1,3,5,8],[-.80,-.38,-.12,.04,.08],t)+a*.17*ss(1,5,t),y=interp([0,1,3,5,8,54,57],[.34,-.06,-.15,-.12,-.20,-.21,-.12],t)+b*.07;
+  let p=[0,1,2].map(i=>st.cam[i]+st.F[i]*d+st.R[i]*x*d*wide/st.f+st.U[i]*y*d/st.f);const e=ss(58.6,60.6,t);
+  if(e>0){const u=clamp((t-58.6)/4.4,0,1),az=(215-10*u+4*Math.sin(u*7))*D2,el=(-4+16*ss(.05,.9,u))*D2,l=12*Math.exp(3.6*u*u*(1.6-.6*u)),g=[28+Math.sin(az)*Math.cos(el)*l,652+Math.sin(el)*l,-30-Math.cos(az)*Math.cos(el)*l];p=p.map((v,i)=>v+(g[i]-v)*e)}return p}
+ function drawBird(t,W,Hh){if(t>62.3)return;const p0=st.bird=birdAt(t),h=.06,A=sampleCam(t-h),B=sampleCam(t+h);const p=use('bird',W,Hh,t);
+  const w1=wob(t-h),w2=wob(t+h),sx=(w2[0]-w1[0])/(2*h),sy=(w2[1]-w1[1])/(2*h);let F=[0,1,2].map(i=>st.F[i]*.55+(B[i]-A[i])/Math.max(1e-3,Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2]))*.45+st.R[i]*sx*.22+st.U[i]*(sy*.18+.27));const g=ss(58.9,59.9,t);if(g>0){const n1=birdAt(t+.05),q=[n1[0]-p0[0],n1[1]-p0[1]+.02,n1[2]-p0[2]],l=Math.hypot(...q)||1;F=F.map((v,i)=>v*(1-g)+q[i]/l*g)}
   let l=Math.hypot(...F);F=F.map(v=>v/l);let R=[-F[2],0,F[0]];l=Math.hypot(...R);R=R.map(v=>v/l);let U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]];const rl=clamp(sx*1.15+(st.roll||0)*2.4+.10*Math.sin(t*2.3),-1.05,1.05),cr=Math.cos(rl),sr=Math.sin(rl);const R2=R.map((v,i)=>v*cr-U[i]*sr),U2=U.map((v,i)=>v*cr+R[i]*sr);
-  const burst=ss(-.1,.45,Math.sin(t*1.25+.6)+.5*Math.sin(t*.61+1)+(t<2.2||(t>6&&t<9)||t>54.6?.8:0)),ph=t*14.2,sw=Math.sin(ph),lag=Math.sin(ph-1.05),lg2=Math.sin(ph-1.75);gl.uniformMatrix3fv(p.u.BM,false,[...R2,...U2,...F].map(v=>v*1.3*(1-.58*ss(26,32,t))));gl.uniform3f(p.u.bp,p0[0]-st.cam[0],p0[1]-st.cam[1],p0[2]-st.cam[2]);{const B2=new Float32Array(st.VP),n=.25,fa=400,A2=-(fa+n)/(fa-n),B3=-2*fa*n/(fa-n);B2[2]=-st.F[0]*A2;B2[6]=-st.F[1]*A2;B2[10]=-st.F[2]*A2;B2[14]=B3;gl.uniformMatrix4fv(p.u.BP,false,B2)}gl.uniform4f(p.u.fl,.13+burst*(.50*sw+.04),-.05+burst*(.30*lag-.10),.03+burst*.26*lg2,.34-burst*.55*Math.cos(ph-1.2));
+  const burst=ss(-.1,.45,Math.sin(t*1.25+.6)+.5*Math.sin(t*.61+1)+(t<2.2||(t>6&&t<9)||t>58.6?.8:0)),ph=t*14.2,sw=Math.sin(ph),lag=Math.sin(ph-1.05),lg2=Math.sin(ph-1.75);gl.uniformMatrix3fv(p.u.BM,false,[...R2,...U2,...F].map(v=>v*1.3));gl.uniform3f(p.u.bp,p0[0]-st.cam[0],p0[1]-st.cam[1],p0[2]-st.cam[2]);{const B2=new Float32Array(st.VP),n=.25,fa=400,A2=-(fa+n)/(fa-n),B3=-2*fa*n/(fa-n);B2[2]=-st.F[0]*A2;B2[6]=-st.F[1]*A2;B2[10]=-st.F[2]*A2;B2[14]=B3;gl.uniformMatrix4fv(p.u.BP,false,B2)}gl.uniform4f(p.u.fl,.13+burst*(.50*sw+.04),-.05+burst*(.30*lag-.10),.03+burst*.26*lg2,.34-burst*.55*Math.cos(ph-1.2));
   gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindVertexArray(bird.v);gl.drawArrays(gl.TRIANGLES,0,bird.n)}
- // Bin nearby terrain triangles once. Use the same mesh for the sightlines and outlines.
- const cells=new Map(),cell=v=>Math.floor(v/160),key=(i,j)=>i*256+j;
- for(let p=0;p<tri.length;p+=3){
-  const a=3*tri[p],b=3*tri[p+1],c=3*tri[p+2];
-  const l=Math.max(-32,cell(Math.min(vtx[a],vtx[b],vtx[c]))),r=Math.min(22,cell(Math.max(vtx[a],vtx[b],vtx[c])));
-  if(l>r)continue;
-  const n=Math.max(-23,cell(Math.min(vtx[a+2],vtx[b+2],vtx[c+2]))),s=Math.min(31,cell(Math.max(vtx[a+2],vtx[b+2],vtx[c+2])));
-  for(let i=l;i<=r;i++)for(let j=n;j<=s;j++){
-   const h=key(i,j);if(!cells.has(h))cells.set(h,[]);cells.get(h).push(p)
-  }
- }
- function ground(x,z,def){
-  const pool=cells.get(key(cell(x),cell(z)));if(!pool)return def;
-  for(const p of pool){
-   const a=tri[p]*3,b=tri[p+1]*3,c=tri[p+2]*3,dx=x-vtx[a],dz=z-vtx[a+2],
-    bx=vtx[b]-vtx[a],bz=vtx[b+2]-vtx[a+2],cx=vtx[c]-vtx[a],cz=vtx[c+2]-vtx[a+2],det=bx*cz-bz*cx;
-   if(!det)continue;
-   const u=(dx*cz-dz*cx)/det,v=(dz*bx-dx*bz)/det;
-   if(u>=-1e-6&&v>=-1e-6&&u+v<=1.000001)return vtx[a+1]*(1-u-v)+vtx[b+1]*u+vtx[c+1]*v
-  }
-  return def
- }
- const local=(lat,lng,y)=>{const x=(lng-21.2635)*86000,z=(39.41608-lat)*111000;return [x,ground(x,z,y),z]};
- const sights=(window.skarpariStops||[]).map(([,lat,lng,alt],j)=>{
-  const [x,y,z]=local(lat,lng,alt),[heading,range,tilt]=window.skarpariViews[j];
-  const ring=window.skarpariRings[j].map(([a,b])=>{const p=local(a,b,y);p[1]+=5;return p});
-  // Search around the intended view for the lowest unobstructed angle.
-  let best=null;
-  for(const offset of [0,10,-10,20,-20,32,-32]){
-   if(heading+offset<211||heading+offset>295)continue;
-   const az=(heading+offset)*D2,dx=-Math.sin(az)*range,dz=Math.cos(az)*range;
-   let rise=range/Math.tan(tilt*D2);
-   for(let d=40;d<=range;d+=25){
-    const u=d/range,h=ground(x+dx*u,z+dz*u,y);
-    rise=Math.max(rise,(h-y+Math.min(110,d*.08))/u)
-   }
-   const score=rise/range+Math.abs(offset)*.0035;
-   if(!best||score<best.score)best={x,y,z,az,range,rise,score,ring}
-  }
-  return best
- });
- function sample(t){
-  const c=originalSample(t);
-  if(!sights.length||t<=30||t>=54.5)return c;
-  if(t>46.4){
-   // Stay on the village side of the river, then approach the fountain from the SE.
-   const last=sights[12],u=ss(46.4,51.8,t),h=ss(48,52.8,t),v=ss(51.8,54.5,t);
-   const cx=last.x-Math.sin(last.az)*last.range,cz=last.z+Math.cos(last.az)*last.range;
-   const mix=(a,b,f)=>a+(b-a)*f;
-   const x=mix(cx,82,u),z=mix(cz,85,u);
-   const y=Math.max(ground(x,z,650)+105,mix(last.y+last.rise,790,h));
-   const [tx,ty,tz]=local(39.41588889,21.26369444,645);
-   const pose=[x,y,z,mix(last.x,tx,u),mix(last.y+last.range*.035,ty+4,u),mix(last.z,tz,u),c[6],0,39+10*u];
-   for(let j=0;j<pose.length;j++)c[j]=mix(pose[j],c[j],v);
-   return c
-  }
-  const u=clamp((t-32)/1.2,0,12), k=Math.min(11,Math.floor(u)), a=sights[k], b=sights[k+1];
-  const f=ss(.14,.86,u-k),mix=p=>a[p]+(b[p]-a[p])*f;
-  const x=mix('x'),y=mix('y'),z=mix('z'),turn=b.az-a.az;
-  const az=a.az+Math.atan2(Math.sin(turn),Math.cos(turn))*f+.06*Math.sin((t-32)*Math.PI/1.2);
-  const reach=mix('range'),cx=x-Math.sin(az)*reach,cz=z+Math.cos(az)*reach;
-  const arch=Math.sin(Math.PI*f),cy=Math.max(y+mix('rise')+arch*350,ground(cx,cz,0)+135);
-  const w=ss(30,31.72,t);
-  const pose=[cx,cy,cz,x,y+reach*.035,z,c[6],0,39+arch*6];
-  for(let j=0;j<pose.length;j++)c[j]+=(pose[j]-c[j])*w;
-  c[1]=Math.max(c[1],ground(c[0],c[2],0)+110*w);
-  return c
- }
  const sampleCam=t=>{const c=sample(t);return [c[0],c[1],c[2]]};
- function render(t,off){const W=cv.width,Hh=cv.height,c=sample(t);const alt=c[1];st.near=t<9?.35+Math.max(0,t-6)*3:t>48?Math.max(.12,6-(t-48)*1.6):20;st.hz=t>47?3.1e-5:3.4e-5;view(c,W,Hh,off,t);let p;
+ function render(t,off){const W=cv.width,Hh=cv.height,c=sample(t);const alt=c[1];st.near=t<9?.35+Math.max(0,t-6)*3:t>48?Math.max(.5,6-(t-48)*1.1):20;st.hz=t>47?3.1e-5:3.4e-5;view(c,W,Hh,off,t);let p;
   const wet=water&&t<8;if(wet){const r=target(W>>1,Hh>>1);gl.bindFramebuffer(gl.FRAMEBUFFER,r.f);st.mir=true;scene(t,r.w,r.h);st.mir=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
   scene(t,W,Hh);
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -293,7 +224,7 @@ API.boot=async function(cv,opt){
   p=use('line',W,Hh,t);const u=Math.min(W,Hh*1.6)/1100;gl.uniform1f(p.u.px,Math.max((t>29&&t<52?5.6:4.4)*u,3));gl.uniform1f(p.u.wm,.055);gl.uniform1f(p.u.head,c[6]);gl.uniform1f(p.u.bias,alt>900?.00045:.0002);gl.uniform3f(p.u.col,.80,.028,.022);
   gl.bindVertexArray(line.v);gl.drawArrays(gl.TRIANGLE_STRIP,0,line.n);gl.depthMask(true);gl.disable(gl.BLEND);
   if(!opt.nobird&&t>.02)drawBird(t,W,Hh);gl.bindVertexArray(null);return c}
- return {gl,render,pic,tex,sample,sights,dur,H,D,st,prog,vao,buf,use,bind,project(x,y,z){const P=st.VP,a=x-st.cam[0],b=y-st.cam[1],c=z-st.cam[2],w=P[3]*a+P[7]*b+P[11]*c;return w<=0?null:[(P[0]*a+P[4]*b+P[8]*c)/w*.5+.5,.5-(P[1]*a+P[5]*b+P[9]*c)/w*.5,w]}}
+ return {gl,render,pic,tex,sample,dur,H,D,st,prog,vao,buf,use,bind,project(x,y,z){const P=st.VP,a=x-st.cam[0],b=y-st.cam[1],c=z-st.cam[2],w=P[3]*a+P[7]*b+P[11]*c;return w<=0?null:[(P[0]*a+P[4]*b+P[8]*c)/w*.5+.5,.5-(P[1]*a+P[5]*b+P[9]*c)/w*.5,w]}}
 };
 API.inflate=async b=>await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 })();

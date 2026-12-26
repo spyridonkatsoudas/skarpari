@@ -4,7 +4,7 @@
 .fl-view{position:relative;flex:1;min-height:0;overflow:hidden;background:#3b6d86}
 .fl-view img,.fl-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fl-start img{object-fit:cover;object-position:50% 50%}
-.fl-end{object-fit:cover;object-position:62% 32%;opacity:0;transition:opacity .7s}
+.fl-end{object-fit:cover;object-position:30% 55%;opacity:0;transition:opacity .7s}
 .fl-end.on{opacity:1}
 .fl-view canvas{opacity:0;transition:opacity .9s}
 .fl-view canvas.on{opacity:1}
