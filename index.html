@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Σκαρπάρι Άρτας | Το χωριό και ο Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος</title>
-<meta name="description" content="Γνωρίστε το Σκαρπάρι Θεοδωριάνων στα Κεντρικά Τζουμέρκα. Ιστορία, Αχελώος, γενεαλογικό δέντρο, φωτογραφίες και δράσεις του Συλλόγου.">
+<meta name="description" content="Γνωρίστε το Σκαρπάρι Θεοδωριάνων στα Κεντρικά Τζουμέρκα. Ιστορία, Αχελώος, γενεαλογικό δέντρο, φωτογραφίες και ανακοινώσεις του Συλλόγου.">
 
     
     <!-- Tailwind CSS -->
@@ -108,16 +108,6 @@
             box-shadow: 0 6px 16px -4px rgba(18, 53, 36, 0.25);
         }
 
-        .filter-btn.active {
-            background-color: #123524;
-            color: #FDFCFA;
-            border-color: #123524;
-        }
-        .cat-btn.active {
-            background-color: #265363;
-            color: #FDFCFA;
-            border-color: #265363;
-        }
 
         .page-section {
             animation: fadeInPage 0.35s ease-out;
@@ -217,9 +207,6 @@ body :focus-visible{outline:3px solid #bd7134;outline-offset:4px}
 .signature strong{display:block;font:700 23px/1.3 var(--serif);letter-spacing:-.7px}
 .signature small{display:block;font:500 11.5px/1.45 var(--sans);margin-top:4px}
 .mast-tools{gap:14px}
-#saved-drawer-btn{display:grid;place-items:center;position:relative;width:42px;height:42px;border-radius:50%;border:1px solid #bdc3b3}
-#saved-drawer-btn svg{width:19px}
-#saved-count-badge{position:absolute;top:-3px;right:-5px;color:white;background:var(--tile);border-radius:100%;width:18px;line-height:18px;font-size:11px}
 #mobile-menu-btn{display:none}
 #mobile-menu{display:flex;align-items:center;gap:clamp(16px,2vw,38px);font:600 14px/1.4 var(--sans);margin-left:auto;margin-right:2vw}
 #mobile-menu button,#mobile-menu summary{padding:10px 0;white-space:nowrap;position:relative}
@@ -334,7 +321,7 @@ footer{border-top-color:#a67d4d!important}
 @media(max-width:650px){
 .mast-inner{height:70px;width:92%;gap:6px}.signature{gap:7px}.signature img{width:48px;height:48px}
 .signature strong{font-size:18px}.signature small{font-size:9px;max-width:170px;margin-top:1px}
-.mast-tools{gap:9px}#saved-drawer-btn{width:34px;height:34px}#mobile-menu-btn{width:30px}
+.mast-tools{gap:9px}#mobile-menu-btn{width:30px}
 .front-actions{gap:12px;margin-top:22px;font-size:13px}.front-actions>*{gap:6px;min-height:46px}
 .front-actions a{padding:12px}.intro{padding-top:34px;width:93%}.lede{font-size:15px;line-height:1.6;width:95%}
 .subtitle{font-size:21px}.county{font-size:10px}
@@ -441,7 +428,15 @@ body:has(#album-dialog[open]){overflow:hidden}
 @media(max-width:365px){.front-actions{gap:8px;font-size:12px}.front-actions a{padding:8px}}
 </style>
 <style>
-#families *{box-sizing:border-box}
+#families *,#households *{box-sizing:border-box}
+.soon{width:min(640px,92%);margin:4vh auto 8vh;padding:clamp(56px,9vw,110px) 24px;text-align:center;background:#fffdf7;border:1px solid var(--hair);border-radius:7px}
+.soon h2{font:600 clamp(30px,3vw,44px)/1.25 var(--serif);color:var(--fir)}.soon p{margin-top:14px;font:400 19px/1.6 var(--sans);color:#51483a}
+.memory>#households{border-top:0;padding-bottom:clamp(34px,3.6vw,56px)}
+.houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0 0 38px}
+.houses div{padding:22px 0;border-top:1px solid var(--hair)}
+.houses dt{font:600 23px/1.35 var(--serif);color:#863a25}.houses dd{margin:6px 0 0;max-width:52ch}
+#households h3{font-size:23px;margin:0 0 6px}
+@media(max-width:700px){.houses{grid-template-columns:1fr}.houses div{padding:17px 0}}
 #families [hidden]{display:none!important}
 #parchment{position:relative;isolation:isolate;text-align:center;padding:34px 22px 24px;color:#422e1d;background:radial-gradient(ellipse at center,#fffbef 20%,#f6edd6 77%,#ead7ad);border:1px solid #b7975a;outline:3px double #b69860;outline-offset:-9px;box-shadow:0 6px 24px #462a1014}
 #kinCount{font:700 11px/1.6 var(--sans);letter-spacing:.14em;color:#884028;}
@@ -472,7 +467,7 @@ body:has(#album-dialog[open]){overflow:hidden}
 #walk span{display:inline-block;background:#f1ce90;color:#173c31;font:600 16px/1.2 var(--sans);padding:14px 20px;border-radius:7px}
 #walk a:hover span{background:#ffe5b8}#walk a:focus-visible{outline:4px solid #e8bd74;outline-offset:-4px}
 @media(max-width:700px){#walk img{height:420px;object-position:69% 60%}#walk a:after{background:linear-gradient(0deg,#0c2b24eb,#0c2b2480 45%,#0c2b2400 75%)}}
-.clan-intro{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:center;margin:14px 0 24px}
+.clan-intro{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:start;margin:0 0 24px}
 .old-photo{margin:0}.old-photo img{display:block;width:100%;height:auto;border:7px solid #fffaf0;box-shadow:0 5px 18px #462a1030}
 .old-photo figcaption{font:14px/1.5 var(--sans);margin-top:9px;color:#51483a}
 #village details .old-photo{max-width:560px;margin:18px 0 6px}
@@ -749,15 +744,15 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <button data-page="home" class="page-nav-btn active" onclick="switchPage('home')">Αρχική</button>
 <details id="explore"><summary>Το χωριό <i data-lucide="chevron-down"></i></summary>
 <div>
-<a href="tour/">Περιήγηση στο χωριό</a><a href="#tour">Χάρτης</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#families">Γενεαλογικό δέντρο</a><a href="#words">Ξέρεις τι σημαίνει;</a>
+<a href="tour/">Περιήγηση στο χωριό</a><a href="#tour">Χάρτης</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#words">Ξέρεις τι σημαίνει;</a>
 </div></details>
+<button data-page="families" class="page-nav-btn" onclick="switchPage('families')">Οικογένειες</button>
 <button data-page="announcements" class="page-nav-btn" onclick="switchPage('announcements')">Ανακοινώσεις</button>
 <button data-page="board" class="page-nav-btn" onclick="switchPage('board')">Διοίκηση</button>
-<button data-page="events2027" class="page-nav-btn" onclick="switchPage('events2027')">Δράσεις</button>
+<button data-page="events" class="page-nav-btn" onclick="switchPage('events')">Δράσεις</button>
 <button data-page="contact" class="page-nav-btn" onclick="switchPage('contact')">Επικοινωνία</button>
 </nav>
 <div class="mast-tools">
-<button id="saved-drawer-btn" title="Οι υπενθυμίσεις μου" aria-label="Οι υπενθυμίσεις μου"><i data-lucide="bookmark"></i><span id="saved-count-badge">0</span></button>
 <button id="mobile-menu-btn" aria-controls="mobile-menu" aria-label="Μενού" aria-expanded="false"><i data-lucide="menu"></i></button>
 </div>
 </div>
@@ -778,7 +773,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <p class="subtitle">Στις όχθες του Αχελώου</p>
 <div class="rule" aria-hidden="true"><b></b></div>
 <p class="lede">Εκεί που ο Γκούρας σμίγει με τον Αχελώο, οι άνθρωποι του Σκαρπαρίου μοιράζονται τις ιστορίες τους και κρατούν ζωντανή τη μνήμη του χωριού.</p>
-<div class="front-actions"><a href="#tour">Χάρτης <i data-lucide="map-pin"></i></a><button onclick="switchPage('events2027')"><i data-lucide="calendar-days"></i> Δράσεις 2027</button></div>
+<div class="front-actions"><a href="#tour">Χάρτης <i data-lucide="map-pin"></i></a><button onclick="switchPage('families')"><i data-lucide="users"></i> Οικογένειες</button></div>
 <div class="cover-tools"><button id="photo-open"><i data-lucide="images"></i>Φωτογραφίες</button><button id="video-open"><i data-lucide="play"></i>Βίντεο</button></div>
 </div>
 </section>
@@ -815,7 +810,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <nav aria-label="Αρχείο χωριού">
 <a href="#village"><i data-lucide="mountain-snow"></i>Ο τόπος</a>
 <a href="#history"><i data-lucide="scroll-text"></i>Ιστορία</a>
-<a href="#families"><i data-lucide="network"></i>Γενεαλογικό δέντρο</a>
+<a href="#households"><i data-lucide="users"></i>Οικογένειες</a>
 <a href="#words"><i data-lucide="message-circle-question"></i>Κουίζ λέξεων</a>
 </nav>
 <section id="tour" aria-labelledby="tour-heading">
@@ -840,25 +835,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 </div>
 </dialog>
 <section id="village"><span class="tag">01　/　ΣΚΑΡΠΑΡΙ ΑΡΤΑΣ</span><h2>Το χωριό μας</h2><div class="intro-text"><p>Στη δεξιά όχθη του Αχελώου, λίγο πιο πέρα από τα Θεοδώριανα, τα σπίτια του Σκαρπαρίου κοιτάζουν προς το ποτάμι. Χαμηλά, κοντά στο νερό, η αυλή της Αγίας Παρασκευής είναι ο τόπος όπου ξαναβρισκόμαστε στο πανηγύρι. </p><p>Τα Θεοδώριανα βρίσκονται δυτικά, περίπου τέσσερα χιλιόμετρα σε ευθεία γραμμή. Από την Άρτα ο δρόμος περνά από το Βουργαρέλι, το Αθαμάνιο και τα Κάψαλα. </p>
-</div><details><summary>Οι πρώτοι κάτοικοι</summary><p>Πρώτοι έμειναν μόνιμα στο Σκαρπάρι οι Μακραίοι. Ακολούθησαν από τα Θεοδώριανα οι Κουτσουκαίοι και οι δύο οικογένειες συγγένεψαν.</p><p>Κατέβηκαν κι άλλοι από τα Θεοδώριανα: Βεντισταίοι, Καραγεωργαίοι, Παγωναίοι, Παπαποστολαίοι, Μητσαίοι, Κολτουκαίοι και Παπαζαγκαίοι. Έφτιαξαν ξυλοκάλυβα και πέτρινα σπίτια, έμειναν αρκετά χρόνια και σιγά σιγά γύρισαν στα Θεοδώριανα.</p><p>Αργότερα ήρθαν από τα Κάψαλα οι Κονιαραίοι, που παντρεύτηκαν κόρες των Κουτσουκαίων. Γύρω στο 1925 εγκαταστάθηκαν στο χωριό τα αδέλφια Θανάσης, Κώστας και Γιάννης Τζαλοκώστας.</p></details><details><summary>Το Κλεφτοχώρι</summary><p>Παλιά το Σκαρπάρι το έλεγαν Κλεφτοχώρι. Ήταν δύσκολο να φτάσει κανείς ως εδώ και οι κλεφταρματολοί της περιοχής έβρισκαν καταφύγιο. Για ένα διάστημα είχαν εδώ τα λημέρια τους οι Κατσαντωναίοι.</p><p>Μετά το 1912 κρύφτηκαν στο χωριό οι Τσεκουραίοι, ληστές από το Μυρόφυλλο. Οι χωροφύλακες έπιασαν τον Νίκο Κουτσούκη με την κατηγορία ότι τους έκρυβε και τους τάιζε. Το δικαστήριο στο Μεσολόγγι τον αθώωσε και γύρισε στο Σκαρπάρι με τα πόδια.</p></details><details><summary>Χωράφια, κοπάδια και πέστροφες</summary><p>Το χώμα είναι εύφορο. Οι κάτοικοι έσπερναν καλαμπόκι, σιτάρι, φασόλια, φακές, ρεβίθια, πατάτες και ντομάτες και είχαν μεγάλα κοπάδια με γίδια, πρόβατα και αγελάδες. Τον χειμώνα κατέβαζαν εδώ τα κοπάδια τους και πολλοί Θεοδωριανίτες, γιατί το κλίμα είναι πιο ζεστό και πέφτει λίγο χιόνι.</p><p>Ψάρευαν πέστροφες στον Αχελώο και στον Γκούρα. Τα παιδιά ήξεραν το σημείο όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Ανάμεσα στα χαλίκια ζούσαν και χέλια.</p><p>Το νερό για το χωριό ερχόταν με αυλάκι από τον Ποτιστή. Σήμερα το αυλάκι είναι σκεπασμένο.</p></details><details><summary>Ο νερόμυλος και οι χελώνες-φαντάσματα</summary><p>Κοντά στη σμίξη του Γκούρα με τον Αχελώο δούλευε νερόμυλος με νεροτριβές και μαντάνια. Εκεί άλεθαν το σιτάρι και το καλαμπόκι τους και οι Θεοδωριανίτες, πριν φτιάξουν δικούς τους μύλους. Γύρω στο 1926 τον κατέστρεψε μια μεγάλη κατεβασιά του Γκούρα. Τον ξανάχτισαν πίσω από την Αγία Παρασκευή τα αδέλφια Σταύρος και Γιώργος Κουτσούκης. Τα ερείπιά του υπάρχουν ακόμα.</p><p>Τον μύλο τον είχε κάποτε ο Μάρκος Γαλάνης και ο Νίκος Κουτσούκης ήθελε να τον πάρει. Μια νύχτα έδεσε δύο χελώνες δίπλα στην εκκλησία, κόλλησε κεριά στο καβούκι τους και τα άναψε. Ύστερα πήγε στον Μάρκο και του είπε ότι γύρω από την εκκλησιά τριγυρίζουν φαντάσματα. Πήγαν μαζί στον μύλο, ο Μάρκος είδε τα φώτα να κουνιούνται και τρόμαξε. Του πούλησε τον μύλο κι έφυγε για τους Σελλάδες της Άρτας.</p></details><details><summary>Τα παλιά περάσματα</summary><p>Το χωριό ήταν αποκομμένο. Προς τη Θεσσαλία είχε τον Αχελώο, προς τα Θεοδώριανα τον Γκούρα και προς τα Κάψαλα και το Αθαμάνιο την απόκρημνη Σκάλα του Κουρλίγκα. Η Σκάλα πήρε το όνομά της από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο της περιοχής. Ληστές τον λήστεψαν και τον σκότωσαν στην καλύβα του.</p><p>Τη γέφυρα στον Γκούρα την έπαιρνε συχνά το ποτάμι με τα ορμητικά νερά. Οι κάτοικοι του Σκαρπαρίου την έφτιαχναν ξανά κάθε χρόνο για το πανηγύρι της Αγίας Κυριακής. Το ξύλινο πέρασμα το έλεγαν Λισιά.</p><p>Το μονοπάτι για τα Θεοδώριανα πήγαινε δίπλα στον Γκούρα, ακολουθούσε για λίγο το φαράγγι της Αγίας Τριάδας και ανέβαινε από τα Πλάγια. Εκεί που τελειώνει το φαράγγι είναι τα Καραχαλέικα, μια μικρή ομάδα σπιτιών. Ήταν δύσβατο και επικίνδυνο. Σήμερα έχει εγκαταλειφθεί.</p><figure class="old-photo"><img loading="lazy" src="assets/syrmatogefyra.webp" width="944" height="638" alt="Άνδρας περνά τον Αχελώο πάνω στη συρματογέφυρα, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Η συρματογέφυρα στον Αχελώο, από το Σκαρπάρι προς την Κορυφή. Το 1992 έγινε στη θέση της η σημερινή γέφυρα.</figcaption></figure></details><details><summary>Το σχολείο</summary><p>Ως το 1956 τα παιδιά πήγαιναν σχολείο στα Κάψαλα, στο Καπρό και στη Λαφίνα. Εκείνη τη χρονιά άνοιξε σχολείο και στο Σκαρπάρι, με 30 μαθητές. Στεγάστηκε στο υπόγειο του σπιτιού του Κώστα Κουτσούκη, που το έδωσε δωρεάν. Το 1957–58 χτίστηκε το διδακτήριο με χρήματα του κράτους. Οι κάτοικοι πρόσφεραν υλικά και δουλειά.</p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το εκκλησάκι το έχτισαν οι πρώτοι κάτοικοι του χωριού. Στην αυλή του γίνεται το πανηγύρι.</p><p>Κοντά στο σμίξιμο των δύο ποταμών ήταν το καφενείο κάτω από τα πλατάνια. Οι ταξιδιώτες του δρόμου Άρτας–Τρικάλων σταματούσαν εκεί για φρέσκια πέστροφα. Στο χωριό ο κόσμος μαζευόταν παλιά στο μαγαζί του Κώστα Κουτσούκη και αργότερα στου Ανδρέα Κόνιαρη.</p></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Γύρω στο 1866 · Ο βρος του Μακρή</b><p>Ο Γιώργος Μακρής ήταν από τους πρώτους που έμειναν μόνιμα στο Σκαρπάρι και οι Τούρκοι τον είχαν ορίσει τοποτηρητή. Οι παλιοί διηγούνται ότι θέλησε να πουλήσει το Σκαρπάρι στους Αθαμανιώτες. Οι Θεοδωριανίτες το έμαθαν, κατέβηκαν οπλισμένοι και τον έπνιξαν στον Αχελώο. Το σημείο λέγεται από τότε «ο βρος του Μακρή».</p></div><div><b>Γύρω στο 1926 · Η κατεβασιά</b><p>Ο Γκούρας φούσκωσε και κατέστρεψε τον νερόμυλο με τις νεροτριβές, κοντά στη σμίξη.</p></div><div><b>1940 · Οικισμός της Κοινότητας Θεοδωριάνων</b><p>Το Σκαρπάρι αναγνωρίστηκε ως οικισμός και μπήκε στην Κοινότητα Θεοδωριάνων.</p></div><div><b>1956 · Το πρώτο σχολείο</b><p>Άνοιξε με 30 μαθητές στο υπόγειο ενός σπιτιού. Δύο χρόνια αργότερα το χωριό είχε δικό του διδακτήριο.</p></div><div><b>1965–1985 · Τηλέφωνο, ρεύμα και δρόμος</b><p>Το τηλέφωνο ήρθε το 1965. Το ρεύμα της ΔΕΗ έφτασε το 1981–82. Το 1985 ενώθηκε με δρόμο με τα Θεοδώριανα.</p></div><div><b>1992 · Η γέφυρα προς την Κορυφή</b><p>Η παλιά συρματογέφυρα στον Αχελώο έδωσε τη θέση της στη σημερινή γέφυρα.</p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Το φθινόπωρο μια άγνωστη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα. Την άνοιξη τους πρόσθεσε φύλλα και λουλούδια.</p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.</p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="families">
-<span class="tag">03　/　ΟΙΚΟΓΕΝΕΙΑΚΗ ΜΝΗΜΗ</span>
-<h2>Οι Κουτσουκαίοι του Σκαρπαρίου</h2>
-<div class="clan-intro"><div><p>Οι Κουτσουκαίοι κατέβηκαν από τα Θεοδώριανα ως μπιστικοί, δηλαδή βοσκοί, και εγκαταστάθηκαν στο Σκαρπάρι. Το δέντρο έχει δύο κλαδιά: του Θανάση, που γεννήθηκε το 1836, και του Νάσιου, που γεννήθηκε το 1838.</p><p>Πατήστε ένα όνομα για να δείτε τους συγγενείς του ή παίξτε το κουίζ από τη θέση του. Κάτω από κάθε όνομα είναι η χρονιά που γεννήθηκε και με ποιον παντρεύτηκε.</p></div>
-<figure class="old-photo"><img loading="lazy" src="assets/koutsoukaioi.webp" width="640" height="880" alt="Πέντε άνδρες της οικογένειας Κουτσούκη, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Οι Κουτσουκαίοι στο Σκαρπάρι</figcaption></figure></div>
-<div id="parchment">
-<h3 id="familyTitle">Το δέντρο των Κουτσουκαίων</h3>
-<div id="tree"></div>
-<div aria-live="polite" id="relation"></div>
-</div>
-<div id="kinQuiz" aria-labelledby="kinHead" role="region">
-<div class="kinIntro"><div><h3 id="kinHead">Ποιος είναι ποιος;</h3></div>
-<label>Ποιο πρόσωπο είσαι;<select id="kinRole"></select></label>
-<button id="kinStart" type="button">Παίξε το κουίζ</button></div>
-<div id="kinGame" hidden><div id="kinCount"></div><h4 tabindex="-1" id="kinAsk"></h4><div id="kinAnswers"></div><div role="status" id="kinFeedback"></div><button id="kinNext" hidden>Συνέχεια</button></div>
-</div>
-</section>
-
-<section id="words" aria-labelledby="words-title">
+</div><details><summary>Το Κλεφτοχώρι</summary><p>Παλιά το Σκαρπάρι το έλεγαν Κλεφτοχώρι. Ήταν δύσκολο να φτάσει κανείς ως εδώ και οι κλεφταρματολοί της περιοχής έβρισκαν καταφύγιο. Για ένα διάστημα είχαν εδώ τα λημέρια τους οι Κατσαντωναίοι.</p><p>Μετά το 1912 κρύφτηκαν στο χωριό οι Τσεκουραίοι, ληστές από το Μυρόφυλλο. Οι χωροφύλακες έπιασαν τον Νίκο Κουτσούκη με την κατηγορία ότι τους έκρυβε και τους τάιζε. Το δικαστήριο στο Μεσολόγγι τον αθώωσε και γύρισε στο Σκαρπάρι με τα πόδια.</p></details><details><summary>Χωράφια, κοπάδια και πέστροφες</summary><p>Το χώμα είναι εύφορο. Οι κάτοικοι έσπερναν καλαμπόκι, σιτάρι, φασόλια, φακές, ρεβίθια, πατάτες και ντομάτες και είχαν μεγάλα κοπάδια με γίδια, πρόβατα και αγελάδες. Τον χειμώνα κατέβαζαν εδώ τα κοπάδια τους και πολλοί Θεοδωριανίτες, γιατί το κλίμα είναι πιο ζεστό και πέφτει λίγο χιόνι.</p><p>Ψάρευαν πέστροφες στον Αχελώο και στον Γκούρα. Τα παιδιά ήξεραν το σημείο όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Ανάμεσα στα χαλίκια ζούσαν και χέλια.</p><p>Το νερό για το χωριό ερχόταν με αυλάκι από τον Ποτιστή. Σήμερα το αυλάκι είναι σκεπασμένο.</p></details><details><summary>Ο νερόμυλος και οι χελώνες-φαντάσματα</summary><p>Κοντά στη σμίξη του Γκούρα με τον Αχελώο δούλευε νερόμυλος με νεροτριβές και μαντάνια. Εκεί άλεθαν το σιτάρι και το καλαμπόκι τους και οι Θεοδωριανίτες, πριν φτιάξουν δικούς τους μύλους. Γύρω στο 1926 τον κατέστρεψε μια μεγάλη κατεβασιά του Γκούρα. Τον ξανάχτισαν πίσω από την Αγία Παρασκευή τα αδέλφια Σταύρος και Γιώργος Κουτσούκης. Τα ερείπιά του υπάρχουν ακόμα.</p><p>Τον μύλο τον είχε κάποτε ο Μάρκος Γαλάνης και ο Νίκος Κουτσούκης ήθελε να τον πάρει. Μια νύχτα έδεσε δύο χελώνες δίπλα στην εκκλησία, κόλλησε κεριά στο καβούκι τους και τα άναψε. Ύστερα πήγε στον Μάρκο και του είπε ότι γύρω από την εκκλησιά τριγυρίζουν φαντάσματα. Πήγαν μαζί στον μύλο, ο Μάρκος είδε τα φώτα να κουνιούνται και τρόμαξε. Του πούλησε τον μύλο κι έφυγε για τους Σελλάδες της Άρτας.</p></details><details><summary>Τα παλιά περάσματα</summary><p>Το χωριό ήταν αποκομμένο. Προς τη Θεσσαλία είχε τον Αχελώο, προς τα Θεοδώριανα τον Γκούρα και προς τα Κάψαλα και το Αθαμάνιο την απόκρημνη Σκάλα του Κουρλίγκα. Η Σκάλα πήρε το όνομά της από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο της περιοχής. Ληστές τον λήστεψαν και τον σκότωσαν στην καλύβα του.</p><p>Τη γέφυρα στον Γκούρα την έπαιρνε συχνά το ποτάμι με τα ορμητικά νερά. Οι κάτοικοι του Σκαρπαρίου την έφτιαχναν ξανά κάθε χρόνο για το πανηγύρι της Αγίας Κυριακής. Το ξύλινο πέρασμα το έλεγαν Λισιά.</p><p>Το μονοπάτι για τα Θεοδώριανα πήγαινε δίπλα στον Γκούρα, ακολουθούσε για λίγο το φαράγγι της Αγίας Τριάδας και ανέβαινε από τα Πλάγια. Εκεί που τελειώνει το φαράγγι είναι τα Καραχαλέικα, μια μικρή ομάδα σπιτιών. Ήταν δύσβατο και επικίνδυνο. Σήμερα έχει εγκαταλειφθεί.</p><figure class="old-photo"><img loading="lazy" src="assets/syrmatogefyra.webp" width="944" height="638" alt="Άνδρας περνά τον Αχελώο πάνω στη συρματογέφυρα, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Η συρματογέφυρα στον Αχελώο, από το Σκαρπάρι προς την Κορυφή. Το 1992 έγινε στη θέση της η σημερινή γέφυρα.</figcaption></figure></details><details><summary>Το σχολείο</summary><p>Ως το 1956 τα παιδιά πήγαιναν σχολείο στα Κάψαλα, στο Καπρό και στη Λαφίνα. Εκείνη τη χρονιά άνοιξε σχολείο και στο Σκαρπάρι, με 30 μαθητές. Στεγάστηκε στο υπόγειο του σπιτιού του Κώστα Κουτσούκη, που το έδωσε δωρεάν. Το 1957–58 χτίστηκε το διδακτήριο με χρήματα του κράτους. Οι κάτοικοι πρόσφεραν υλικά και δουλειά.</p></details><details><summary>Η Αγία Παρασκευή και το πανηγύρι</summary><p>Το εκκλησάκι το έχτισαν οι πρώτοι κάτοικοι του χωριού. Στην αυλή του γίνεται το πανηγύρι.</p><p>Κοντά στο σμίξιμο των δύο ποταμών ήταν το καφενείο κάτω από τα πλατάνια. Οι ταξιδιώτες του δρόμου Άρτας–Τρικάλων σταματούσαν εκεί για φρέσκια πέστροφα. Στο χωριό ο κόσμος μαζευόταν παλιά στο μαγαζί του Κώστα Κουτσούκη και αργότερα στου Ανδρέα Κόνιαρη.</p></details></section><section id="history"><span class="tag">02　/　ΧΡΟΝΟΛΟΓΙΟ</span><h2>Από τα χειμαδιά στον αμαξιτό δρόμο</h2><div class="line"><div><b>Γύρω στο 1866 · Ο βρος του Μακρή</b><p>Ο Γιώργος Μακρής ήταν από τους πρώτους που έμειναν μόνιμα στο Σκαρπάρι και οι Τούρκοι τον είχαν ορίσει τοποτηρητή. Οι παλιοί διηγούνται ότι θέλησε να πουλήσει το Σκαρπάρι στους Αθαμανιώτες. Οι Θεοδωριανίτες το έμαθαν, κατέβηκαν οπλισμένοι και τον έπνιξαν στον Αχελώο. Το σημείο λέγεται από τότε «ο βρος του Μακρή».</p></div><div><b>Γύρω στο 1926 · Η κατεβασιά</b><p>Ο Γκούρας φούσκωσε και κατέστρεψε τον νερόμυλο με τις νεροτριβές, κοντά στη σμίξη.</p></div><div><b>1940 · Οικισμός της Κοινότητας Θεοδωριάνων</b><p>Το Σκαρπάρι αναγνωρίστηκε ως οικισμός και μπήκε στην Κοινότητα Θεοδωριάνων.</p></div><div><b>1956 · Το πρώτο σχολείο</b><p>Άνοιξε με 30 μαθητές στο υπόγειο ενός σπιτιού. Δύο χρόνια αργότερα το χωριό είχε δικό του διδακτήριο.</p></div><div><b>1965–1985 · Τηλέφωνο, ρεύμα και δρόμος</b><p>Το τηλέφωνο ήρθε το 1965. Το ρεύμα της ΔΕΗ έφτασε το 1981–82. Το 1985 ενώθηκε με δρόμο με τα Θεοδώριανα.</p></div><div><b>1992 · Η γέφυρα προς την Κορυφή</b><p>Η παλιά συρματογέφυρα στον Αχελώο έδωσε τη θέση της στη σημερινή γέφυρα.</p></div><div><b>2009 · Τρία ζωγραφισμένα δέντρα</b><p>Το φθινόπωρο μια άγνωστη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα. Την άνοιξη τους πρόσθεσε φύλλα και λουλούδια.</p></div><div><b>2010 · Δήμος Κεντρικών Τζουμέρκων</b><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.</p></div><div><b>6 Δεκεμβρίου 2026 · Ο Σύλλογός μας</b><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div></section><section id="words" aria-labelledby="words-title">
 <span class="tag">Η ΝΤΟΠΙΟΛΑΛΙΑ ΤΩΝ ΤΖΟΥΜΕΡΚΩΝ</span>
 <h2 id="words-title">Ξέρεις τι σημαίνει;</h2>
 <p>Στο Σκαρπάρι και στα γύρω χωριά, άλλοτε χάνεται μια συλλαβή κι άλλοτε μια γνώριμη λέξη παίρνει άλλη σημασία. Διάλεξε τη σωστή απάντηση για καθεμιά από τις έξι λέξεις του γύρου.</p>
@@ -898,7 +875,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                         <span>Δείτε την ανακοίνωση <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                     </div>
                 </a>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="heritage-card rounded-3xl p-7 flex flex-col justify-between">
                         <div class="space-y-3">
                             <div class="w-12 h-12 rounded-2xl bg-forest/10 text-forest flex items-center justify-center">
@@ -929,23 +906,6 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                         </div>
                         <button type="button" onclick="switchPage('board')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-river hover:text-forest transition-colors">
                             <span>Προβολή Μελών Δ.Σ.</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-
-                    <div class="heritage-card rounded-3xl p-7 flex flex-col justify-between">
-                        <div class="space-y-3">
-                            <div class="w-12 h-12 rounded-2xl bg-gold/15 text-gold-dark flex items-center justify-center">
-                                <i data-lucide="sun" class="w-6 h-6"></i>
-                            </div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-gold-dark block">Ιούλιος – Αύγουστος 2027</span>
-                            <h3 class="font-serif text-2xl font-bold text-forest">Πρόγραμμα Καλοκαιριού</h3>
-                            <p class="text-sm text-charcoal/80 leading-relaxed">
-                                Εθελοντικός εξωραϊσμός μονοπατιών, παραδοσιακό γλέντι στον πλάτανο, πεζοπορία στις πηγές και το ετήσιο αντάμωμα Σκαρπαριωτών.
-                            </p>
-                        </div>
-                        <button type="button" onclick="switchPage('events2027')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-dark hover:text-forest transition-colors">
-                            <span>Εξερεύνηση Δράσεων</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -1168,68 +1128,42 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
         </div>
     </section>
 
-    <!-- ==================== ΣΕΛΙΔΑ 4: ΠΡΟΓΡΑΜΜΑ ΔΡΑΣΕΩΝ — ΚΑΛΟΚΑΙΡΙ 2027 ==================== -->
-    <section id="page-events2027" class="page-section hidden flex-1 py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center space-y-3">
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase text-gold-dark bg-gold/10 border border-gold/25 px-4 py-1.5 rounded-full">
-                    <i data-lucide="sun" class="w-3.5 h-3.5"></i>
-                    <span>Πρόγραμμα Εκδηλώσεων</span>
-                </span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">
-                    Πρόγραμμα Δράσεων — Καλοκαίρι 2027
-                </h2>
-                <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                    Οι προγραμματισμένες πολιτιστικές, περιβαλλοντικές και πεζοπορικές δράσεις του Συλλόγου για τον Ιούλιο και τον Αύγουστο του 2027 στο Σκαρπάρι Άρτας.
-                </p>
-            </div>
+    <!-- ==================== ΣΕΛΙΔΑ 4: ΔΡΑΣΕΙΣ ==================== -->
+    <section id="page-events" class="page-section hidden flex-1 py-12 sm:py-16">
+        <div class="soon"><h2>Δράσεις</h2><p>Θα ανακοινωθούν.</p></div>
+    </section>
 
-            <div class="mt-8 bg-cream-light rounded-2xl p-5 sm:p-6 border border-forest/15 shadow-xs space-y-4">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-charcoal/70 mr-1">Μήνας:</span>
-                        <button type="button" class="filter-btn active px-4 py-2 rounded-xl border border-forest/20 text-forest text-xs sm:text-sm font-semibold transition-all" data-month="all">
-                            Όλες (6)
-                        </button>
-                        <button type="button" class="filter-btn px-4 py-2 rounded-xl border border-forest/20 text-forest text-xs sm:text-sm font-semibold hover:border-forest transition-all" data-month="july">
-                            Ιούλιος 2027
-                        </button>
-                        <button type="button" class="filter-btn px-4 py-2 rounded-xl border border-forest/20 text-forest text-xs sm:text-sm font-semibold hover:border-forest transition-all" data-month="august">
-                            Αύγουστος 2027
-                        </button>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-charcoal/70 mr-1">Κατηγορία:</span>
-                        <button type="button" class="cat-btn active px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold transition-all" data-category="all">
-                            Όλες
-                        </button>
-                        <button type="button" class="cat-btn px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold hover:border-river transition-all" data-category="culture">
-                            Πολιτισμός &amp; Αντάμωμα
-                        </button>
-                        <button type="button" class="cat-btn px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold hover:border-river transition-all" data-category="environment">
-                            Εξωραϊσμός &amp; Φύση
-                        </button>
-                        <button type="button" class="cat-btn px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold hover:border-river transition-all" data-category="sports">
-                            Πεζοπορία
-                        </button>
-                        <button type="button" class="cat-btn px-3.5 py-2 rounded-xl border border-river/20 text-river text-xs sm:text-sm font-semibold hover:border-river transition-all" data-category="youth">
-                            Παιδικά &amp; Παράδοση
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"></div>
-
-            <div id="no-events-msg" class="hidden text-center py-12 bg-cream-light rounded-2xl border border-forest/15 mt-8">
-                <i data-lucide="calendar-x" class="w-10 h-10 text-river mx-auto mb-3"></i>
-                <p class="font-serif font-bold text-forest text-xl">Δεν βρέθηκαν δράσεις με αυτόν τον συνδυασμό φίλτρων.</p>
-                <button type="button" id="reset-filters-btn" class="mt-4 px-5 py-2.5 rounded-xl bg-forest text-cream-light text-sm font-semibold hover:bg-forest-light transition-colors">
-                    Εμφάνιση όλων των δράσεων
-                </button>
-            </div>
-        </div>
+    <!-- ==================== ΣΕΛΙΔΑ: ΟΙΚΟΓΕΝΕΙΕΣ ==================== -->
+    <section id="page-families" class="page-section hidden flex-1">
+<div class="memory">
+<section id="households">
+<h2>Οικογένειες του Σκαρπαρίου</h2>
+<dl class="houses">
+<div><dt>Μακραίοι</dt><dd>Οι πρώτοι που έμειναν μόνιμα στο Σκαρπάρι.</dd></div>
+<div><dt>Κουτσουκαίοι</dt><dd>Κατέβηκαν από τα Θεοδώριανα ως μπιστικοί, δηλαδή βοσκοί, και συγγένεψαν με τους Μακραίους.</dd></div>
+<div><dt>Κονιαραίοι</dt><dd>Ήρθαν αργότερα από τα Κάψαλα και παντρεύτηκαν κόρες των Κουτσουκαίων.</dd></div>
+<div><dt>Τζαλοκωσταίοι</dt><dd>Γύρω στο 1925 κατέβηκαν από τα Θεοδώριανα τρία αδέλφια: ο Θανάσης, ο Κώστας και ο Γιάννης.</dd></div>
+</dl>
+<h3>Έμειναν για χρόνια και γύρισαν στα Θεοδώριανα</h3>
+<p>Βεντισταίοι, Καραγεωργαίοι, Παγωναίοι, Παπαποστολαίοι, Μητσαίοι, Κολτουκαίοι και Παπαζαγκαίοι. Έφτιαξαν στο Σκαρπάρι ξυλοκάλυβα και πέτρινα σπίτια. Όταν έφυγαν, τα χωράφια τους τα πήραν οι Μακραίοι και οι Κουτσουκαίοι.</p>
+</section>
+<section id="families">
+<h2>Οι Κουτσουκαίοι</h2>
+<div class="clan-intro"><div><p>Το δέντρο έχει δύο κλαδιά: του Θανάση, που γεννήθηκε το 1836, και του Νάσιου, που γεννήθηκε το 1838.</p><p>Πατήστε ένα όνομα για να δείτε τους συγγενείς του ή παίξτε το κουίζ από τη θέση του. Κάτω από κάθε όνομα είναι η χρονιά που γεννήθηκε και με ποιον παντρεύτηκε.</p></div>
+<figure class="old-photo"><img loading="lazy" src="assets/koutsoukaioi.webp" width="640" height="880" alt="Πέντε άνδρες της οικογένειας Κουτσούκη, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Οι Κουτσουκαίοι στο Σκαρπάρι</figcaption></figure></div>
+<div id="parchment">
+<h3 id="familyTitle">Το δέντρο των Κουτσουκαίων</h3>
+<div id="tree"></div>
+<div aria-live="polite" id="relation"></div>
+</div>
+<div id="kinQuiz" aria-labelledby="kinHead" role="region">
+<div class="kinIntro"><div><h3 id="kinHead">Ποιος είναι ποιος;</h3></div>
+<label>Ποιο πρόσωπο είσαι;<select id="kinRole"></select></label>
+<button id="kinStart" type="button">Παίξε το κουίζ</button></div>
+<div id="kinGame" hidden><div id="kinCount"></div><h4 tabindex="-1" id="kinAsk"></h4><div id="kinAnswers"></div><div role="status" id="kinFeedback"></div><button id="kinNext" hidden>Συνέχεια</button></div>
+</div>
+</section>
+</div>
     </section>
 
     <!-- ==================== ΣΕΛΙΔΑ 5: ΕΓΓΡΑΦΗ & ΕΠΙΚΟΙΝΩΝΙΑ ==================== -->
@@ -1294,7 +1228,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                                 <label for="request-type" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Θέμα Επικοινωνίας</label>
                                 <select id="request-type" class="w-full px-4 py-3 rounded-xl bg-cream border border-forest/20 text-charcoal text-sm focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10">
                                     <option value="Εγγραφή Νέου Μέλους">Εγγραφή Νέου Μέλους στον Σύλλογο</option>
-                                    <option value="Πρόταση Δράσης Καλοκαίρι 2027">Πρόταση Δράσης για το Καλοκαίρι 2027</option>
+                                    <option value="Πρόταση Δράσης">Πρόταση Δράσης</option>
                                     <option value="Εθελοντική Συμμετοχή">Εθελοντική Συμμετοχή στις Ομάδες Εργασίας</option>
                                     <option value="Επικοινωνία με Προσωρινή Διοικούσα Επιτροπή">Επικοινωνία με την Προσωρινή Διοικούσα Επιτροπή</option>
                                 </select>
@@ -1337,7 +1271,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                         </h3>
                     </div>
                     <p class="text-sm text-cream/80 leading-relaxed">
-                        Σκαρπάρι Θεοδωριάνων, Δήμος Κεντρικών Τζουμέρκων, Άρτα..
+                        Σκαρπάρι Θεοδωριάνων, Δήμος Κεντρικών Τζουμέρκων, Άρτα.
                     </p>
                 </div>
 
@@ -1345,10 +1279,11 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                     <h4 class="font-serif font-bold text-lg text-gold-light">Πλοήγηση</h4>
                     <ul class="space-y-2 text-sm text-cream/80">
                         <li><button type="button" onclick="switchPage('home')" class="hover:text-white transition-colors">Αρχική &amp; Το Χωριό</button></li>
+                        <li><button type="button" onclick="switchPage('families')" class="hover:text-white transition-colors">Οικογένειες του Σκαρπαρίου</button></li>
                         <li><a href="#christmas-announcement" class="hover:text-white transition-colors">Στολισμός δέντρου</a></li>
                         <li><a href="#printable-announcement" class="hover:text-white transition-colors">Ανακοίνωση 6/12/2026</a></li>
                         <li><button type="button" onclick="switchPage('board')" class="hover:text-white transition-colors">Προσωρινό Δ.Σ.</button></li>
-                        <li><button type="button" onclick="switchPage('events2027')" class="hover:text-white transition-colors">Δράσεις Καλοκαίρι 2027</button></li>
+                        <li><button type="button" onclick="switchPage('events')" class="hover:text-white transition-colors">Δράσεις</button></li>
                         <li><button type="button" onclick="switchPage('contact')" class="hover:text-white transition-colors">Επικοινωνία &amp; Εγγραφή</button></li>
                     </ul>
                 </div>
@@ -1356,7 +1291,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                 <div class="md:col-span-4 space-y-3.5">
                     <h4 class="font-serif font-bold text-lg text-gold-light">Σύνδεση &amp; Ενημέρωση</h4>
                     <p class="text-sm text-cream/80 leading-relaxed">
-                        Ακολουθήστε τις δράσεις και τις ανακοινώσεις του Συλλόγου μας για το Σκαρπάρι Άρτας.
+                        Ακολουθήστε τις ανακοινώσεις του Συλλόγου μας για το Σκαρπάρι Άρτας.
                     </p>
                     <div class="pt-1">
 <button class="underline" onclick="switchPage('announcements')">Ανακοινώσεις Συλλόγου</button>
@@ -1371,78 +1306,6 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
             </div>
         </div>
     </footer>
-
-    <!-- ==================== MODAL ΥΠΕΝΘΥΜΙΣΗΣ ==================== -->
-    <div id="interest-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/65 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="bg-cream-light border-2 border-forest rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <button type="button" id="close-modal-btn" class="absolute top-4 right-4 p-2 rounded-xl text-charcoal/70 hover:bg-forest/10 hover:text-forest" aria-label="Κλείσιμο παραθύρου">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage text-forest text-xs font-bold mb-3">
-                <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
-                <span>Αποθήκευση Υπενθύμισης</span>
-            </div>
-
-            <h3 id="modal-title" class="font-serif font-bold text-2xl text-forest leading-snug">Τίτλος Δράσης</h3>
-            <p id="modal-meta" class="text-xs font-semibold text-river mt-1.5"></p>
-            <p id="modal-desc" class="text-sm text-charcoal/80 mt-3 leading-relaxed"></p>
-
-<p>Η υπενθύμιση αποθηκεύεται μόνο σε αυτό το πρόγραμμα περιήγησης. Δεν αποτελεί κράτηση.</p>            <form id="modal-rsvp-form" class="mt-5 space-y-3.5">
-                <input type="hidden" id="modal-event-id">
-                <div>
-                    <label for="rsvp-name" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1">Το όνομά σας (προαιρετικό)</label>
-                    <input type="text" id="rsvp-name" placeholder="π.χ. Μαρία Κωνσταντίνου" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:outline-none focus:border-forest">
-                </div>
-                <div>
-                    <label for="rsvp-guests" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1">Εκτιμώμενα άτομα</label>
-                    <select id="rsvp-guests" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/20 text-sm focus:outline-none focus:border-forest">
-                        <option value="1 άτομο">1 άτομο</option>
-                        <option value="2 άτομα">2 άτομα</option>
-                        <option value="Οικογένεια / Παρέα (3-5 άτομα)">Οικογένεια / Παρέα (3-5 άτομα)</option>
-                        <option value="Μεγάλη παρέα (5+ άτομα)">Μεγάλη παρέα (5+ άτομα)</option>
-                    </select>
-                </div>
-
-                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
-                    <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-sm transition-colors">
-                        <i data-lucide="bookmark-check" class="w-4 h-4"></i>
-                        <span>Αποθήκευση</span>
-                    </button>
-                    <button type="button" id="copy-event-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-cream hover:bg-sage border border-forest/25 text-forest font-semibold text-sm transition-colors">
-                        <i data-lucide="copy" class="w-4 h-4"></i>
-                        <span>Αντιγραφή</span>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== DRAWER ΥΠΕΝΘΥΜΙΣΕΩΝ ==================== -->
-    <div id="saved-drawer" class="fixed inset-0 z-50 hidden justify-end bg-charcoal/55 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-label="Οι αποθηκευμένες υπενθυμίσεις σας">
-        <div class="bg-cream-light w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl border-l-2 border-forest">
-            <div>
-                <div class="flex items-center justify-between pb-4 border-b border-forest/15">
-                    <div class="flex items-center gap-2.5">
-                        <i data-lucide="bookmark" class="w-5 h-5 text-forest"></i>
-                        <h3 class="font-serif font-bold text-xl text-forest">Οι Υπενθυμίσεις μου — 2027</h3>
-                    </div>
-                    <button type="button" id="close-drawer-btn" class="p-2 rounded-xl text-charcoal/70 hover:bg-forest/10 hover:text-forest" aria-label="Κλείσιμο λίστας">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div id="saved-list-container" class="mt-5 space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
-            </div>
-
-            <div class="pt-4 border-t border-forest/15">
-                <button type="button" id="copy-all-saved-btn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-forest hover:bg-forest-light text-cream-light font-semibold text-sm transition-colors">
-                    <i data-lucide="share-2" class="w-4 h-4"></i>
-                    <span>Αντιγραφή Προγράμματος για Κοινοποίηση</span>
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3.5 rounded-xl bg-forest text-cream-light shadow-xl border border-gold/40 text-sm font-medium max-w-sm no-print">
@@ -1497,98 +1360,6 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 
         let boardMembers = JSON.parse(localStorage.getItem('skarpari_board_bios_v2') || 'null') || defaultBoardMembers;
         let isEditingBios = false;
-
-        const events2027 = [
-            {
-                id: 'ev-1',
-                dateDisplay: '18 Ιουλίου 2027',
-                day: '18',
-                monthLabel: 'ΙΟΥΛ 2027',
-                month: 'july',
-                category: 'environment',
-                categoryLabel: 'Εξωραϊσμός & Φύση',
-                title: 'Εξωραϊσμός & Καθαρισμός Μονοπατιών',
-                time: '09:30',
-                location: 'Κεντρική Πλατεία / Πλάτανος Σκαρπαρίου',
-                description: 'Συλλογική εθελοντική δράση κατοίκων και φίλων για τον καθαρισμό των παραδοσιακών μονοπατιών, την περιποίηση των πέτρινων βρυσών και τον ευπρεπισμό των κοινόχρηστων χώρων του χωριού.'
-            },
-            {
-                id: 'ev-2',
-                dateDisplay: '26 Ιουλίου 2027',
-                day: '26',
-                monthLabel: 'ΙΟΥΛ 2027',
-                month: 'july',
-                category: 'culture',
-                categoryLabel: 'Πολιτισμός & Αντάμωμα',
-                title: 'Βραδιά Ηπειρώτικης Μουσικής & Παραδοσιακό Γλέντι',
-                time: '21:00',
-                location: 'Κεντρική Πλατεία Σκαρπαρίου',
-                description: 'Μεγάλη καλοκαιρινή γιορτή κάτω από τον αιωνόβιο πλάτανο με παραδοσιακή ηπειρώτικη ορχήστρα, κλαρίνο, τοπικά εδέσματα και χορό για όλο το χωριό.'
-            },
-            {
-                id: 'ev-3',
-                dateDisplay: '3 Αυγούστου 2027',
-                day: '03',
-                monthLabel: 'ΑΥΓ 2027',
-                month: 'august',
-                category: 'sports',
-                categoryLabel: 'Πεζοπορία',
-                title: 'Πεζοπορία στις Πηγές & τον Πλάτανο',
-                time: '08:30',
-                location: 'Αφετηρία: Εκκλησάκι Σκαρπαρίου',
-                description: 'Πρωινός περίπατος προς τις πηγές. Πριν από τη συμμετοχή ενημερωθείτε από τους διοργανωτές για τη διαδρομή και τη δυσκολία της.'
-            },
-            {
-                id: 'ev-4',
-                dateDisplay: '9 Αυγούστου 2027',
-                day: '09',
-                monthLabel: 'ΑΥΓ 2027',
-                month: 'august',
-                category: 'youth',
-                categoryLabel: 'Παιδικά & Παράδοση',
-                title: 'Παιδικό Εργαστήρι Παράδοσης & Δημιουργίας',
-                time: '19:00',
-                location: 'Πλατεία Χωριού',
-                description: 'Δημιουργικό εργαστήρι ζωγραφικής, αφήγησης παραμυθιών και γνωριμίας με τα ηπειρώτικα έθιμα και την πέτρα για τους μικρούς φίλους του Σκαρπαρίου.'
-            },
-            {
-                id: 'ev-5',
-                dateDisplay: '14 Αυγούστου 2027',
-                day: '14',
-                monthLabel: 'ΑΥΓ 2027',
-                month: 'august',
-                category: 'culture',
-                categoryLabel: 'Πολιτισμός & Αντάμωμα',
-                title: 'Αντάμωμα Σκαρπαριωτών 2027',
-                time: '20:30',
-                location: 'Πλατεία Χωριού',
-                description: 'Το ετήσιο αντάμωμα των απανταχού Σκαρπαριωτών με χειροποίητες ηπειρώτικες πίτες, τοπικά κεράσματα, αναμνήσεις και ζεστή φιλοξενία.'
-            },
-            {
-                id: 'ev-6',
-                dateDisplay: '21 Αυγούστου 2027',
-                day: '21',
-                monthLabel: 'ΑΥΓ 2027',
-                month: 'august',
-                category: 'environment',
-                categoryLabel: 'Εξωραϊσμός & Φύση',
-                title: 'Εθελοντική Δενδροφύτευση & Συντήρηση Βρύσης',
-                time: '10:00',
-                location: 'Πέτρινη Βρύση & Όχθη Ποταμού',
-                description: 'Περιβαλλοντική πρωτοβουλία φροντίδας της πέτρινης βρύσης, φύτευσης τοπικών ειδών και προστασίας της παρόχθιας βλάστησης του χωριού μας.'
-            }
-        ];
-
-        let activeMonth = 'all';
-        let activeCategory = 'all';
-        let savedInterests = JSON.parse(localStorage.getItem('skarpari_2027_saved') || '[]');
-
-        const categoryBadgeStyles = {
-            culture: 'bg-gold/15 text-gold-dark border border-gold/25',
-            environment: 'bg-forest/10 text-forest border border-forest/20',
-            sports: 'bg-river/15 text-river border border-river/20',
-            youth: 'bg-emerald-900/10 text-emerald-950 border border-emerald-900/20'
-        };
 
         function switchPage(pageId) {
             if(location.hash) history.replaceState(null,'',location.pathname+location.search);
@@ -1705,152 +1476,9 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
             }
         }
 
-        function updateSavedUI() {
-            localStorage.setItem('skarpari_2027_saved', JSON.stringify(savedInterests));
-            document.getElementById('saved-count-badge').textContent = savedInterests.length;
-            renderSavedDrawer();
-            renderEvents();
-        }
-
-        function renderEvents() {
-            const grid = document.getElementById('events-grid');
-            const noMsg = document.getElementById('no-events-msg');
-
-            const filtered = events2027.filter(ev => {
-                const matchMonth = activeMonth === 'all' || ev.month === activeMonth;
-                const matchCat = activeCategory === 'all' || ev.category === activeCategory;
-                return matchMonth && matchCat;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                noMsg.classList.remove('hidden');
-                return;
-            }
-
-            noMsg.classList.add('hidden');
-            grid.innerHTML = filtered.map(ev => {
-                const isSaved = savedInterests.some(item => item.id === ev.id);
-                const badgeClass = categoryBadgeStyles[ev.category] || 'bg-forest/10 text-forest';
-
-                return `
-                    <article class="heritage-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-start justify-between gap-3 mb-5">
-                                <div class="px-4 py-2 rounded-2xl bg-forest text-cream-light text-center shrink-0 shadow-xs border-b-2 border-gold">
-                                    <span class="block font-serif font-bold text-2xl leading-none">${ev.day}</span>
-                                    <span class="block text-[10px] font-bold tracking-wider uppercase mt-1 text-gold-light">${ev.monthLabel}</span>
-                                </div>
-                                <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass}">
-                                    ${ev.categoryLabel}
-                                </span>
-                            </div>
-
-                            <h3 class="font-serif font-bold text-xl text-forest leading-snug mb-2.5">
-                                ${ev.title}
-                            </h3>
-                            <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
-                                ${ev.description}
-                            </p>
-                        </div>
-
-                        <div>
-                            <div class="space-y-2 pt-3.5 border-t border-forest/10 text-xs font-medium text-charcoal/80 mb-5">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="clock" class="w-4 h-4 text-river shrink-0"></i>
-                                    <span>Ώρα έναρξης: <strong>${ev.time}</strong></span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="map-pin" class="w-4 h-4 text-forest shrink-0"></i>
-                                    <span>${ev.location}</span>
-                                </div>
-                            </div>
-
-                            <button type="button" onclick="openInterestModal('${ev.id}')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all ${
-                                isSaved 
-                                ? 'bg-river text-cream-light hover:bg-river-dark shadow-xs' 
-                                : 'bg-cream hover:bg-forest text-forest hover:text-cream-light border border-forest/25'
-                            }">
-                                <i data-lucide="${isSaved ? 'bookmark-check' : 'bell-plus'}" class="w-4 h-4"></i>
-                                <span>${isSaved ? 'Αποθηκευμένη Υπενθύμιση' : 'Αποθήκευση Υπενθύμισης'}</span>
-                            </button>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            window.lucide?.createIcons();
-        }
-
-        function openInterestModal(eventId) {
-            const ev = events2027.find(item => item.id === eventId);
-            if (!ev) return;
-
-            document.getElementById('modal-event-id').value = ev.id;
-            document.getElementById('modal-title').textContent = ev.title;
-            document.getElementById('modal-meta').textContent = `${ev.dateDisplay} | Ώρα ${ev.time} | ${ev.location}`;
-            document.getElementById('modal-desc').textContent = ev.description;
-
-            const existing = savedInterests.find(item => item.id === ev.id);
-            document.getElementById('rsvp-name').value = existing ? existing.name : '';
-            if (existing && existing.guests) {
-                document.getElementById('rsvp-guests').value = existing.guests;
-            }
-
-            const modal = document.getElementById('interest-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeInterestModal() {
-            const modal = document.getElementById('interest-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function renderSavedDrawer() {
-            const container = document.getElementById('saved-list-container');
-            if (savedInterests.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-10 px-4 bg-cream rounded-2xl border border-forest/15">
-                        <i data-lucide="calendar-heart" class="w-10 h-10 text-river mx-auto mb-3"></i>
-                        <p class="font-serif font-bold text-forest text-lg">Δεν έχετε προσθέσει ακόμη υπενθυμίσεις</p>
-                        <p class="text-xs text-charcoal/75 mt-1">Μεταβείτε στις Δράσεις Καλοκαίρι 2027 και πατήστε «Αποθήκευση Υπενθύμισης».</p>
-                    </div>
-                `;
-                window.lucide?.createIcons();
-                return;
-            }
-
-            container.innerHTML = savedInterests.map(item => `
-                <div class="p-4 rounded-2xl bg-cream border border-forest/15 flex items-start justify-between gap-3">
-                    <div>
-                        <span class="inline-block text-[11px] font-bold text-gold-dark uppercase">${item.dateDisplay} | ${item.time}</span>
-                        <h4 class="font-serif font-bold text-base text-charcoal mt-0.5">${item.title}</h4>
-                        <p class="text-xs text-charcoal/75 mt-1">${item.location}</p>
-                        <p class="text-[11px] font-semibold text-river mt-1">Συμμετοχή: ${item.guests}${item.name ? ` (${item.name})` : ''}</p>
-                    </div>
-                    <button type="button" onclick="removeSavedEvent('${item.id}')" class="p-1.5 rounded-lg text-charcoal/60 hover:text-forest hover:bg-forest/10" title="Αφαίρεση">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            `).join('');
-
-            window.lucide?.createIcons();
-        }
-
-        function removeSavedEvent(id) {
-            savedInterests = savedInterests.filter(item => item.id !== id);
-            updateSavedUI();
-            showToast('Η υπενθύμιση αφαιρέθηκε από τη λίστα σας.');
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
             window.lucide?.createIcons();
             renderBoardMembers();
-            renderEvents();
-            renderSavedDrawer();
-            document.getElementById('saved-count-badge').textContent = savedInterests.length;
 
             const menu=document.getElementById('mobile-menu');
 const trigger=document.getElementById('mobile-menu-btn');
@@ -1909,95 +1537,6 @@ document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => 
 Με εκτίμηση,
 Η Προσωρινή Διοικούσα Επιτροπή`;
                 copyToClipboard(text);
-            });
-
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    activeMonth = btn.dataset.month;
-                    renderEvents();
-                });
-            });
-
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    activeCategory = btn.dataset.category;
-                    renderEvents();
-                });
-            });
-
-            document.getElementById('reset-filters-btn').addEventListener('click', () => {
-                activeMonth = 'all';
-                activeCategory = 'all';
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.month === 'all'));
-                document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.category === 'all'));
-                renderEvents();
-            });
-
-            document.getElementById('modal-rsvp-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const id = document.getElementById('modal-event-id').value;
-                const ev = events2027.find(item => item.id === id);
-                if (!ev) return;
-
-                const name = document.getElementById('rsvp-name').value.trim();
-                const guests = document.getElementById('rsvp-guests').value;
-
-                const existingIndex = savedInterests.findIndex(item => item.id === id);
-                const record = { id: ev.id, title: ev.title, dateDisplay: ev.dateDisplay, time: ev.time, location: ev.location, name, guests };
-
-                if (existingIndex > -1) {
-                    savedInterests[existingIndex] = record;
-                } else {
-                    savedInterests.push(record);
-                }
-
-                updateSavedUI();
-                closeInterestModal();
-                showToast(`Η δράση «${ev.title}» προστέθηκε στις υπενθυμίσεις σας!`);
-            });
-
-            document.getElementById('copy-event-btn').addEventListener('click', () => {
-                const id = document.getElementById('modal-event-id').value;
-                const ev = events2027.find(item => item.id === id);
-                if (!ev) return;
-                copyToClipboard(`Πολιτιστικός & Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας
-Δράση Καλοκαίρι 2027: ${ev.title}
-Ημερομηνία: ${ev.dateDisplay} (${ev.time})
-Τοποθεσία: ${ev.location}`);
-            });
-
-            document.getElementById('close-modal-btn').addEventListener('click', closeInterestModal);
-            document.getElementById('interest-modal').addEventListener('click', (e) => {
-                if (e.target.id === 'interest-modal') closeInterestModal();
-            });
-
-            const drawer = document.getElementById('saved-drawer');
-            document.getElementById('saved-drawer-btn').addEventListener('click', () => {
-                drawer.classList.remove('hidden');
-                drawer.classList.add('flex');
-            });
-            document.getElementById('close-drawer-btn').addEventListener('click', () => {
-                drawer.classList.add('hidden');
-                drawer.classList.remove('flex');
-            });
-            drawer.addEventListener('click', (e) => {
-                if (e.target.id === 'saved-drawer') {
-                    drawer.classList.add('hidden');
-                    drawer.classList.remove('flex');
-                }
-            });
-
-            document.getElementById('copy-all-saved-btn').addEventListener('click', () => {
-                if (savedInterests.length === 0) {
-                    showToast('Η λίστα υπενθυμίσεων είναι κενή.');
-                    return;
-                }
-                const lines = savedInterests.map((item, idx) => `${idx + 1}. ${item.dateDisplay} (${item.time}) - ${item.title} [${item.location}]`);
-                copyToClipboard(`Οι επιλεγμένες δράσεις μου — Καλοκαίρι 2027 (Σκαρπάρι Άρτας):\n\n${lines.join('\n')}`);
             });
 
         });
@@ -2142,18 +1681,12 @@ get('copy-mail').onclick=async()=>{
  catch{field.focus();field.select();get('copy-result').textContent='Επιλέξτε Αντιγραφή στη συσκευή σας.'}
 };
 function jump(){
- const target=get(location.hash.slice(1));
- if(target&&['christmas-announcement','printable-announcement'].includes(target.id)){
-  if(get('page-announcements').classList.contains('hidden')){
-   const hash=location.hash;switchPage('announcements');history.replaceState(null,'',location.pathname+location.search+hash);
-  }
-  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));return;
- }
- if(target&&get('memory').contains(target)){
- if(get('page-home').classList.contains('hidden'))switchPage('home');
+ const hash=location.hash,target=get(hash.slice(1)),page=target&&target.closest('.page-section');
+ if(!page)return;
+ if(page.classList.contains('hidden')){switchPage(page.id.slice(5));history.replaceState(null,'',location.pathname+location.search+hash)}
  if(target.closest('details'))target.closest('details').open=true;
  requestAnimationFrame(()=>target.scrollIntoView())
- }}
+}
 window.addEventListener('hashchange',jump);
 window.addEventListener('load',jump);
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)jump()}));
