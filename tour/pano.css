@@ -33,5 +33,6 @@ dialog img{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto;b
 dialog button{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:0;background:#123c33e6;color:#fff;cursor:pointer;display:grid;place-items:center}dialog button svg{width:22px;height:22px}
 #plain,.nojs{position:absolute;inset:0;background:var(--c);color:var(--g);padding:90px 6vw 40px;overflow:auto;user-select:text}#plain h2{font:600 32px/1.2 var(--serif)}#plain img{display:block;height:300px;width:auto;margin-top:8px}#plain div{overflow-x:auto;margin:22px 0}
 @media(max-width:760px){#map{width:176px}#map a{font-size:12.5px;padding:8px 6px}#where{max-width:calc(100% - 212px);left:14px}#where h1{font-size:21px}#where p{font-size:13px}.go i{width:86px;height:56px}.go i svg{height:88px}.spot{font-size:12.5px}.see img{width:50px;height:50px}.back span{font-size:14px}}
+@media(max-height:640px) and (min-width:600px){#where p{position:fixed;top:max(14px,env(safe-area-inset-top));left:calc(max(14px,env(safe-area-inset-left)) + 192px);max-width:calc(100% - 290px);margin:0;min-height:44px;padding:4px 14px;display:flex;align-items:center;background:#123c33b3;border-radius:8px}}
 @media(max-height:460px){#map{width:190px}#map a{display:none}}
 @media(prefers-reduced-motion:reduce){.ghost{transition:opacity .3s;transform:none!important}}
