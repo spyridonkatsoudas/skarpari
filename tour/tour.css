@@ -12,43 +12,30 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 .finger{display:none}
 
 /* Πάνω: πίσω, και δεξιά όσα κάνεις */
-.back,#tools>button,#help summary{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);color:var(--fir);border:0;border-radius:5px;font:600 15px/1 var(--sans);text-decoration:none;box-shadow:0 2px 8px #0a1f1a4d;white-space:nowrap}
+.back,#tools>button{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);color:var(--fir);border:0;border-radius:5px;font:600 15px/1 var(--sans);text-decoration:none;box-shadow:0 2px 8px #0a1f1a4d;white-space:nowrap}
 .back{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));padding-left:10px}
-.back:hover,#tools>button:hover,#help summary:hover{color:var(--tile)}
+.back:hover,#tools>button:hover{color:var(--tile)}
 #tools{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));display:flex;gap:8px}
 #tools #places{background:var(--fir);color:var(--paper)}
 #tools #places:hover{background:#1c5346;color:var(--paper)}
-#tools>.ic,#help summary{width:44px;padding:0;justify-content:center}
+#tools>.ic{width:44px;padding:0;justify-content:center}
 .riding #ride{background:var(--tile);color:#fff}
 #tools.riding #ride:hover{color:#fff}
 #sound .w{display:none}
 #sound.on .w{display:inline}
 #sound.on .x{display:none}
-#help{position:relative}
-#help summary{list-style:none;cursor:pointer;font:600 21px/1 var(--serif)}
-#help summary::-webkit-details-marker{display:none}
-#help>div{position:absolute;right:0;top:54px;width:min(420px,calc(100vw - 36px));max-height:calc(100vh - 100px);overflow:auto;background:var(--paper);border-radius:5px;padding:20px 24px 16px;box-shadow:0 10px 34px #0a1f1a66;z-index:5}
-#help h2{font:600 21px/1.3 var(--serif);margin:0 0 10px}
-#help ul{margin:0 0 14px;padding:0 0 0 18px}
-#help li{margin:5px 0}
-#help p{margin:0 0 10px;font-size:14px;color:#3b574a}
-#help .src{font-size:11.5px;line-height:1.55;border-top:1px solid var(--hair);padding-top:10px;color:#5c6f63}
-#help a{color:inherit}
-
-/* Η πινακίδα κάθε σημείου */
-#sign{position:absolute;left:50%;top:max(84px,calc(env(safe-area-inset-top) + 74px));width:max-content;max-width:min(540px,88vw);transform:translate(-50%,-26px);opacity:0;transition:opacity .4s,transform .55s cubic-bezier(.2,.9,.3,1.1);pointer-events:none;text-align:center}
-#sign.on{opacity:1;transform:translate(-50%,0)}
-#sign b{display:inline-block;background:#0b4a92;color:#ffd91f;font:700 clamp(18px,1.7vw,25px)/1.2 var(--sans);padding:10px 22px 11px;border-radius:7px;box-shadow:inset 0 0 0 2.5px #0b4a92,inset 0 0 0 4.5px #fff,0 4px 14px #0a1f1a66}
-#sign p{margin:9px auto 0;color:#fff;font:500 15px/1.45 var(--sans);text-shadow:0 0 4px #0a1f1a,0 1px 12px #0a1f1a,0 0 2px #0a1f1a}
+/* Μέσα στο χωριό */
+#village{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:none}
+#village.on{opacity:1}.still #village{transition-duration:.05s}
+.in #stick{display:none!important}
+.src{font-size:11.5px;line-height:1.55;border-top:1px solid var(--hair);padding-top:12px;margin:18px 0 0;color:#5c6f63}
+.src a{color:inherit}
 
 /* Ο χάρτης */
 #mini{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:196px;height:196px;padding:0;border:5px solid var(--paper);border-radius:5px;background:#dfe5c4;box-shadow:0 3px 12px #0a1f1a59;overflow:hidden}
 #mini canvas{display:block;width:100%;height:100%}
 #mini:hover{border-color:#fff}
 
-#hint{position:absolute;left:50%;bottom:max(30px,calc(env(safe-area-inset-bottom) + 24px));transform:translate(-50%,12px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;background:#0f2f28e0;color:#fffaf0;border-radius:5px;padding:12px 20px;font:500 16px/1.4 var(--sans);text-align:center;max-width:min(660px,calc(100vw - 460px));width:max-content}
-#hint.on{opacity:1;transform:translate(-50%,0)}
-#tip{position:absolute;left:0;top:0;background:var(--paper);color:var(--fir);font:600 13px/1.3 var(--sans);padding:5px 10px;border-radius:3px;box-shadow:0 2px 8px #0a1f1a4d;pointer-events:none;white-space:nowrap}
 #stick{display:none;position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:124px;height:124px;border-radius:50%;background:#fffaf038;box-shadow:inset 0 0 0 2px #fffaf0b8;touch-action:none}
 #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px #0a1f1a66}
 #stick.on{background:#fffaf05c}
@@ -88,17 +75,6 @@ dialog::backdrop{background:#071d17b8}
 .pin[data-side=l] span{right:13px}
 .pin:hover span{background:var(--tile);color:#fff}
 
-/* Οι φωτογραφίες */
-#photo{background:#0f2f28;color:var(--paper);border-radius:6px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden}
-#photo-stage{display:grid;place-items:center;min-width:min(340px,86vw);min-height:220px}
-#photo-stage>*{display:block;max-width:calc(100vw - 24px);max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);width:auto;height:auto}
-#photo footer{display:flex;align-items:center;gap:6px;padding:8px 10px;min-height:62px}
-#photo footer p{flex:1;margin:0;text-align:center;min-width:0}
-#photo footer b{display:block;font:600 16px/1.35 var(--serif)}
-#photo footer span{font:400 13px/1.3 var(--sans);opacity:.8}
-.turn{width:44px;height:44px;border:1px solid #fffaf055;border-radius:4px;background:none;display:grid;place-items:center}
-.turn:hover,#photo .shut:hover{color:#ffd9a0}
-
 /* Όσο φορτώνει */
 #load{position:absolute;inset:0;background:#26483f;transition:opacity .85s;z-index:9}
 #load.off{opacity:0;pointer-events:none}
@@ -120,11 +96,9 @@ dialog::backdrop{background:#071d17b8}
 @media(pointer:coarse){
  .mouse{display:none}.finger{display:block}
  #stick{display:block}
- #hint{max-width:calc(100vw - 40px)}
 }
 @media(pointer:coarse),(max-width:760px){
  #mini{width:128px;height:128px;border-width:4px}
- #hint{bottom:max(176px,calc(env(safe-area-inset-bottom) + 168px))}
 }
 @media(max-width:760px){
  .back span{display:none}
@@ -133,10 +107,7 @@ dialog::backdrop{background:#071d17b8}
  #tools #places{padding:0 12px;font-size:14.5px}
  #places svg{display:none}
  .back{width:42px}
- #tools>.ic,#help summary,#tools #ride{width:42px}
- #sign{top:max(76px,calc(env(safe-area-inset-top) + 70px))}
- #sign p{font-size:14px}
- #hint{max-width:calc(100vw - 40px);font-size:15px}
+ #tools>.ic,#tools #ride{width:42px}
  #sheet{width:100vw;height:100vh;height:100dvh;border-radius:0}
  #sheet header{padding:8px 8px 8px 20px}
  #sheet h2{font-size:22px}
@@ -146,6 +117,6 @@ dialog::backdrop{background:#071d17b8}
  .pin{font-size:12px}
 }
 @media(max-width:480px){#full{display:none!important}}
-@media(max-width:374px){.back,#tools>.ic,#help summary,#tools #ride{width:36px}.back{left:12px}#tools{right:12px;gap:5px}}
-@media(max-height:520px){#mini{width:112px;height:112px}#sign{top:66px}#stick{width:104px;height:104px}}
+@media(max-width:374px){.back,#tools>.ic,#tools #ride{width:36px}.back{left:12px}#tools{right:12px;gap:5px}}
+@media(max-height:520px){#mini{width:112px;height:112px}#stick{width:104px;height:104px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}

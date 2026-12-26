@@ -6,7 +6,7 @@ html,body{height:100%;overflow:hidden;background:#0b1a26}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
-:is(a,button,#stage):focus-visible{outline:3px solid var(--a);outline-offset:2px}
+:is(a,button):focus-visible{outline:3px solid var(--a);outline-offset:2px}
 .back,#tools button{background:#123c33e0;color:#fff;border:1px solid #ffffff3d}
 .back{position:absolute;z-index:4;top:var(--st);left:var(--sl);display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 9px;border-radius:8px;font:600 15px/1.2 var(--sans);text-decoration:none}
 .back:hover,#tools button:hover{background:#1c5548}
@@ -14,44 +14,24 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #tools button{width:44px;height:44px;display:grid;place-items:center;border-width:0 0 1px;font-weight:700}
 #tools button:last-child{border:0}#tools button:focus-visible{outline-offset:-4px}
 #north .n{fill:#e2603f;stroke:none}#north .s{fill:#fff;stroke:none}
-#hint{position:absolute;z-index:3;left:50%;top:var(--st);transform:translateX(-50%);padding:10px 17px;background:var(--c);color:var(--g);border-radius:8px;font-weight:600;box-shadow:0 4px 18px #0006;white-space:nowrap;animation:drop .4s ease-out}
-@keyframes drop{from{opacity:0;translate:0 -14px}}
 /* σημάδια πάνω στον χάρτη */
 .pin{--s:40px;position:relative;width:var(--s);height:var(--s);padding:0;border-radius:50%;border:3px solid #fff;background:#123c33 url(photos/pins.webp) 50% calc(var(--i)*5%)/auto calc(var(--s)*21);box-shadow:0 2px 9px #000a;transition:width .25s,height .25s,border-width .25s,border-color .15s}
 .pin:after{content:'';position:absolute;left:50%;top:100%;width:2px;height:9px;margin:3px 0 0 -1px;background:#fff;box-shadow:0 0 4px #0009}
-.pin b{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);padding:5px 10px;border-radius:6px;background:#0d211ce8;font:600 14px/1.3 var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-.pin:is(:hover,:focus-visible,.on){border-color:var(--a)}.pin:is(:hover,:focus-visible,.on) b{opacity:1}
+.pin:is(:hover,:focus-visible,.on){border-color:var(--a)}.pin.wait{border-color:var(--a);animation:wait .7s infinite alternate}@keyframes wait{to{box-shadow:0 0 0 9px #e8bd7466}}
 [data-z=dots] .pin{--s:20px;border-width:2px}[data-z=big] .pin{--s:56px}
 [data-z=far] .pin{display:none}
 .mk:hover,.mk:focus-within,.mk.on{z-index:5!important}
-.place{padding:7px 14px;border-radius:7px;background:var(--c);color:var(--g);font:600 17px/1.3 var(--serif);box-shadow:0 2px 10px #0009;white-space:nowrap}
-.place:after{content:'';position:absolute;left:50%;top:100%;width:2px;height:16px;margin-left:-1px;background:var(--c)}
-#earth:not([data-z=far]) .place{display:none}
-/* λωρίδα με όλες τις φωτογραφίες */
-#strip{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:34px var(--sr) var(--sb) var(--sl);background:linear-gradient(#0000,#04100dc4);scrollbar-width:thin;scrollbar-color:#ffffff70 #0000;transition:transform .5s,opacity .5s}
-#earth[data-z=far] #strip,#earth.fly #strip{transform:translateY(60%);opacity:0;pointer-events:none}
-#strip button{position:relative;flex:none;width:132px;height:82px;padding:0;border-radius:7px;border:2px solid #ffffffb0;background:url(photos/pins.webp) 50% calc(var(--i)*5%)/100% auto;overflow:hidden;color:#fff;text-align:left}
-#strip button:is(:hover,:focus-visible,.on){border-color:var(--a)}
-#strip span{position:absolute;inset:auto 0 0;padding:18px 7px 5px;background:linear-gradient(#0000,#000c);font:600 12px/1.25 var(--sans)}
 .maplibregl-ctrl-attrib.maplibregl-ctrl-attrib{background:#0009;color:#dfe8e4;font:11px/1.5 var(--sans)}.maplibregl-ctrl-attrib a{color:inherit}
-.maplibregl-ctrl-bottom-right{bottom:132px;right:calc(var(--sr) - 10px)}.maplibregl-ctrl-attrib.maplibregl-compact{min-height:24px}
+.maplibregl-ctrl-bottom-right{bottom:0;right:calc(var(--sr) - 10px)}.maplibregl-ctrl-attrib.maplibregl-compact{min-height:24px}
 /* η φωτογραφία */
 dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#0a1512;color:#fff;overflow:hidden}
 dialog::backdrop{background:none}
-#stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline-offset:-4px}#stage.drag{cursor:grabbing}
-#stage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none;-webkit-user-drag:none}
-#sharp{opacity:0;transition:opacity .3s}#sharp.ready{opacity:1}
-dialog header{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:var(--st) var(--sr) 40px var(--sl);background:linear-gradient(#04100dbf,#0000);pointer-events:none}
-dialog h2{font:600 clamp(20px,2.3vw,30px)/1.3 var(--serif);padding-top:5px;text-shadow:0 1px 8px #000a}
-dialog footer{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:8px;padding:40px var(--sr) var(--sb) var(--sl);background:linear-gradient(#0000,#04100dbf);pointer-events:none}
-dialog :is(header,footer) button{pointer-events:auto;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 16px;border-radius:8px;background:#123c33e0;border:1px solid #ffffff3d;font-weight:600;white-space:nowrap}
-dialog :is(header,footer) button:hover{background:#1c5548}
-dialog footer i{font-style:normal}
-#shut{width:46px;padding:0;justify-content:center;flex:none}#shut svg{width:23px;height:23px}
+#street{position:absolute;inset:0}
+#shut{position:absolute;z-index:2;top:var(--st);right:var(--sr);width:46px;height:46px;display:grid;place-items:center;border-radius:8px;background:#123c33e0;border:1px solid #ffffff3d}
+#shut:hover{background:#1c5548}#shut svg{width:23px;height:23px}
 .nojs,#plain{position:absolute;inset:0;padding:90px 24px;background:var(--c);color:var(--g);user-select:text}
-#earth.flat #map,#earth.flat #tools,#earth.flat #hint{display:none}
-#earth.flat #strip{top:0;flex-wrap:wrap;align-content:flex-start;gap:14px;padding-top:86px;overflow:auto;background:#10261f;transform:none;opacity:1;pointer-events:auto}
-#earth.flat #strip button{width:min(300px,100%);height:187px}#earth.flat #strip span{font-size:15px;padding:30px 12px 9px}
-@media(max-width:700px){#strip button{width:108px;height:67px}#strip span{font-size:11px}.maplibregl-ctrl-bottom-right{bottom:112px}#hint{top:calc(var(--st) + 54px);font-size:14px}dialog footer button{padding:0 12px!important;font-size:14px}dialog footer i{display:none}}
-@media(max-height:460px){#strip button{width:92px;height:54px}#strip span{display:none}#tools button{height:36px}.maplibregl-ctrl-bottom-right{bottom:92px}}
+#earth.flat :is(#map,#tools){display:none}
+#strip{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px;padding:86px var(--sr) var(--sb) var(--sl);overflow:auto;background:#10261f}#strip[hidden]{display:none}
+#strip a{width:min(300px,100%);height:187px;border-radius:7px;border:2px solid #ffffffb0;background:url(photos/pins.webp) 50% calc(var(--i)*5%)/100% auto}#strip a:hover{border-color:var(--a)}
+@media(max-height:460px){#tools button{height:36px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

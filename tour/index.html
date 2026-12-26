@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Το Σκαρπάρι από ψηλά</title>
-<meta name="description" content="Τρισδιάστατος δορυφορικός χάρτης του Σκαρπαρίου Άρτας με πανοραμικές φωτογραφίες στο σημείο που τραβήχτηκαν.">
+<title>Σκαρπάρι</title>
+<meta name="description" content="Το Σκαρπάρι Άρτας από ψηλά και από μέσα, γύρω γύρω.">
 <meta name="theme-color" content="#0b1a26">
 <link rel="icon" href="../assets/skarpari-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,12 +12,13 @@
 <link rel="preconnect" href="https://server.arcgisonline.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:wght@500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="maplibre/maplibre-gl.css?v=6.23.1">
-<link rel="stylesheet" href="earth.css?v=1">
+<link rel="stylesheet" href="earth.css?v=3">
+<link rel="stylesheet" href="street.css?v=1">
 <link rel="modulepreload" href="maplibre/maplibre-gl.mjs">
 </head>
 <body>
 <main id="earth">
-<h1 class="sr">Το Σκαρπάρι από ψηλά</h1>
+<h1 class="sr">Σκαρπάρι</h1>
 <div id="map" aria-label="Δορυφορικός χάρτης του Σκαρπαρίου σε τρεις διαστάσεις"></div>
 <a class="back" href="../"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg><span>Πίσω στη σελίδα</span></a>
 <div id="tools">
@@ -28,16 +29,14 @@
 <button type="button" id="home" title="Πίσω στο χωριό" aria-label="Πίσω στο χωριό"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.5 10 4l6.5 5.5M5.5 8.5V16h9V8.5"/></svg></button>
 <button type="button" id="full" title="Ολόκληρη οθόνη" aria-label="Ολόκληρη οθόνη"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4m5 0h4v4m0 5v4h-4m-5 0h-4v-4"/></svg></button>
 </div>
-<p id="hint" hidden>Πάτα μια φωτογραφία για να ανοίξει.</p>
-<nav id="strip" aria-label="Φωτογραφίες"></nav>
-<dialog id="photo" aria-labelledby="photo-name">
-<div id="stage" tabindex="0" role="group" aria-label="Φωτογραφία. Σύρε ή πάτα τα βελάκια για να τη δεις ολόκληρη."><img id="soft" alt=""><img id="sharp" alt=""></div>
-<header><h2 id="photo-name"></h2><button type="button" id="shut" title="Κλείσιμο" aria-label="Κλείσιμο"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></header>
-<footer><button type="button" id="prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg><span>Προηγούμενη</span></button><button type="button" id="fit"></button><button type="button" id="next"><span>Επόμενη</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button></footer>
-</dialog>
+<nav id="strip" aria-label="Φωτογραφίες" hidden></nav>
+<dialog id="photo" aria-label="Το χωριό γύρω σου"><div id="street"></div>
+<button type="button" id="shut" title="Κλείσιμο" aria-label="Κλείσιμο"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></dialog>
 <noscript><p class="nojs">Για τον χάρτη χρειάζεται JavaScript. <a href="../">Πίσω στη σελίδα</a></p></noscript>
 </main>
-<script src="earth-data.js?v=1"></script>
-<script type="module" src="earth.js?v=1"></script>
+<script src="earth-data.js?v=3"></script>
+<script src="street-data.js?v=1"></script>
+<script src="street.js?v=1"></script>
+<script type="module" src="earth.js?v=3"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ API.boot=async function(cv,opt){
  const need=(k,u,kb)=>{sum+=kb;files[k]=(async()=>{const r=await fetch(u+v);if(!r.ok)throw Error(u);const b=k==='bin'?await r.arrayBuffer():await r.blob();got+=kb;opt.progress&&opt.progress(got/sum);return b})()};
  const mats=['grass','forest','pebbles','rock','asphalt','dirt','flags','stone','clad','plaster','tiles','metal','wood','concrete'];
  need('bin',base+'tour.bin',990);need('splat',base+'splat.webp',224);need('light',base+'light.webp',525);need('cover',base+'cover.webp',184);need('leaves',base+'leaves.webp',290);need('opens',base+'opens.webp',65);need('far_a',base+'far_a.webp',773);need('far_n',base+'far_n.webp',362);
- need('sky',fl+'sky.webp',148);need('t2',fl+'t2.webp',568);need('t0',fl+'t0.webp',470);need('td',fl+'td.webp',210);for(const m of mats)need('m_'+m,base+'m_'+m+'.webp',100);
+ need('sky',base+'sky.webp',120);need('t2',fl+'t2.webp',568);need('t0',fl+'t0.webp',470);need('td',fl+'td.webp',210);for(const m of mats)need('m_'+m,base+'m_'+m+'.webp',100);
  const raw=await API.inflate(await files.bin),dv=new DataView(raw),hl=dv.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,hl)));
  const TY={f:Float32Array,H:Uint16Array,h:Int16Array,B:Uint8Array,I:Uint32Array,b:Int8Array},D=n=>{const m=H[n];return new TY[m.t](raw,4+hl+m.o,m.n)};
  /* ---- heights ---- */
