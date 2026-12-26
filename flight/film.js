@@ -1,7 +1,7 @@
 /* Η διαδρομή Άρτα - Σκαρπάρι: παίζει στην αρχή της αρχικής σελίδας. */
 (()=>{'use strict';
 const root=document.getElementById('flight');if(!root)return;
-const $=q=>root.querySelector(q),F=window.SkFilm,D=75.4,V='?v=4',base='flight/';
+const $=q=>root.querySelector(q),F=window.SkFilm,D=79.3,V='?v=5',base='flight/';
 const view=$('.fl-view'),canvas=$('canvas'),endPic=$('.fl-end'),arrival=$('.fl-arrival'),bPlay=$('#fl-play'),bGo=$('#fl-go'),lineBox=$('#fl-line'),ball=$('#fl-ball');
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const interp=(T,x,a=0,b=1)=>{if(x<=T[0][a])return T[0][b];for(let i=1;i<T.length;i++)if(x<=T[i][a]){const u=(x-T[i-1][a])/((T[i][a]-T[i-1][a])||1);return T[i-1][b]+(T[i][b]-T[i-1][b])*u}return T[T.length-1][b]};
@@ -46,10 +46,10 @@ function signs(){const w=view.clientWidth,h=view.clientHeight;F.signs.forEach((s
 const small=Math.min(screen.width,screen.height)<640||(navigator.deviceMemory||8)<4;
 function size(){const w=view.clientWidth,h=view.clientHeight,r=Math.min(devicePixelRatio||1,small?2:1.6),cap=small?1.25e6:2.6e6;let k=r*Math.min(1,Math.sqrt(cap/(w*h*r*r)))*scale;const W=Math.max(2,Math.round(w*k)),H=Math.max(2,Math.round(h*k));if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;return true}return false}
 const mouse=[0,0],par=[0,0];
-const TI=53.53,TO=54.89,tun=document.createElement('div');tun.className='fl-tunnel';tun.setAttribute('aria-hidden','true');view.append(tun);
-function paint(){size();E.st.par=null;E.st.still=ss(70,71.4,t);E.render(t);signs();place();const k=ss(TI-.4,TI,t)*(1-ss(TO-.1,TO+.3,t));tun.style.opacity=k.toFixed(3);if(k>0){const l=ss(TI,TO+.05,t);tun.style.setProperty('--l',(2+l*l*70).toFixed(1)+'%');tun.style.setProperty('--m',(t*900%240).toFixed(0)+'px')}}
+const TI=53.53,TO=54.89,TE=76.92,tun=document.createElement('div');tun.className='fl-tunnel';tun.setAttribute('aria-hidden','true');view.append(tun);
+function paint(){size();E.st.par=null;E.st.still=0;E.render(t);signs();place();const k=0;tun.style.opacity=k.toFixed(3);if(k>0){const l=ss(TI,TO+.05,t);tun.style.setProperty('--l',(2+l*l*70).toFixed(1)+'%');tun.style.setProperty('--m',(t*900%240).toFixed(0)+'px')}}
 const full=()=>{if(!E)return;const k=scale;scale=1;paint();scale=k};        // a standing picture is always drawn at full sharpness
-let slow=[],was=0,fixed=false,gate=[[19,'t2'],[44,'t3'],[69.8,'square']];
+let slow=[],was=0,fixed=false,gate=[[19,'t2'],[44,'t3'],[TE-4.3,'photo']];
 function tick(now){raf=0;if(mode!=='play'||!seen){last=0;return}
  const dt=last?Math.min((now-last)/1000,.25):0;if(last){slow.push(now-last);if(slow.length>=18){const a=slow.slice().sort((x,y)=>x-y)[9];slow=[];if(!fixed){if(was&&a>was*.93){scale/=.84;fixed=true}else if(a>25&&scale>.42){was=a;scale*=.84}else was=0}if(a>330&&(fixed||scale<=.42)){stillEnd();return}}}
  last=now;let n=Math.min(t+dt*rate(t),D);for(const [g,x] of gate)if(!E.tex[x]&&n>g)n=g;t=n;
@@ -61,14 +61,14 @@ view.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm)return;
 /* ---------- καταστάσεις ---------- */
 const ICON={pause:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>',play:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>',again:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1-5.7 4.1l1.9.6A4 4 0 1 0 8 4v2.6L3.900 3.300 8 0z"/></svg>'};
 function ui(){const end=mode==='end'||mode==='still';bPlay.innerHTML=mode==='play'?ICON.pause+'<span>Παύση</span>':end?(able?ICON.again+'<span>'+(played?'Ξανά από την Άρτα':'Δες τη διαδρομή')+'</span>':''):mode==='load'?'<span>Φορτώνει</span>':ICON.play+`<span>${t>0?'Συνέχεια':'Ξεκίνα τη διαδρομή'}</span>`;bPlay.disabled=mode==='load';bPlay.hidden=mode==='still'&&!able;
- bGo.textContent=end?'Μπες στο χωριό':'Παράλειψη';bGo.classList.toggle('arrived',end);arrival.classList.toggle('on',end||t>72);root.dataset.mode=mode}
+ bGo.textContent=end?'Μπες στο χωριό':'Παράλειψη';bGo.classList.toggle('arrived',end);arrival.classList.toggle('on',end||t>TE+.8);root.dataset.mode=mode}
 function finish(){t=D;mode='end';cancelAnimationFrame(raf);raf=0;full();ui()}
 function stillEnd(){cancelAnimationFrame(raf);raf=0;mode='still';t=D;endPic.src=endPic.src||base+'square.webp'+V;endPic.hidden=false;endPic.style.opacity='';requestAnimationFrame(()=>endPic.classList.add('on'));posts.forEach(p=>p.classList.remove('on'));setProg(1);place();ui()}
 async function load(){if(loading)return loading;mode='load';ui();return loading=(async()=>{
  E=await SkFlight.boot(canvas,{base,v:V});setProg(.45);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();E=null;loading=null;stillEnd()},{once:true});
  const half=small||E.gl.getParameter(E.gl.MAX_TEXTURE_SIZE)<4096,pic=(n,o={})=>E.pic(n,n+'.webp',{half:half&&!o.full,...o});
  let k=0;const first=[pic('t4'),pic('t0'),pic('t1'),pic('td',{wrap:true,full:true}),pic('sky',{wx:true,mip:false}),pic('trees',{full:true}),pic('atlas')].map(p=>p.then(()=>setProg(.45+.55*++k/7)));
- await Promise.all(first);(async()=>{for(const n of ['t2','t3','square'])try{await pic(n)}catch{await pic(n)}})().catch(()=>{gate=[]});
+ await Promise.all(first);(async()=>{for(const n of ['t2','t3','photo'])try{await pic(n)}catch{await pic(n)}})().catch(()=>{gate=[]});
  size();E.render(t);canvas.classList.add('on')})().catch(e=>{console.warn('flight',e);loading=null;E=null;stillEnd();throw e})}
 async function play(){if(!able){stillEnd();return}wantPlay=true;try{await load()}catch{return}if(!wantPlay)return;if(t>=D){t=0;par[0]=par[1]=0}endPic.classList.remove('on');mode='play';played=true;slow=[];ui();go()}
 function pause(){wantPlay=false;if(mode==='play'){mode='pause';full();ui()}}
