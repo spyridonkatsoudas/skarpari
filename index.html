@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Σκαρπάρι Άρτας | Το χωριό και ο Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος</title>
-<meta name="description" content="Γνωρίστε το Σκαρπάρι Θεοδωριάνων στα Κεντρικά Τζουμέρκα. Ιστορία, Αχελώος, γενεαλογικό δέντρο, φωτογραφίες και ανακοινώσεις του Συλλόγου.">
+<meta name="description" content="Γνωρίστε το Σκαρπάρι Θεοδωριάνων στα Κεντρικά Τζουμέρκα. Ιστορία, Αχελώος, οικογένειες, φωτογραφίες και ανακοινώσεις του Συλλόγου.">
 
     
     <!-- Tailwind CSS -->
@@ -428,18 +428,11 @@ body:has(#album-dialog[open]){overflow:hidden}
 @media(max-width:365px){.front-actions{gap:8px;font-size:12px}.front-actions a{padding:8px}}
 </style>
 <style>
-#families *,#households *{box-sizing:border-box}
+#families *{box-sizing:border-box}
 .soon{width:min(640px,92%);margin:4vh auto 8vh;padding:clamp(56px,9vw,110px) 24px;text-align:center;background:#fffdf7;border:1px solid var(--hair);border-radius:7px}
 .soon h2{font:600 clamp(30px,3vw,44px)/1.25 var(--serif);color:var(--fir)}.soon p{margin-top:14px;font:400 19px/1.6 var(--sans);color:#51483a}
-.memory>#households{border-top:0;padding-bottom:clamp(34px,3.6vw,56px)}
-.houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0 0 38px}
-.houses div{padding:22px 0;border-top:1px solid var(--hair)}
-.houses dt{font:600 23px/1.35 var(--serif);color:#863a25}.houses dd{margin:6px 0 0;max-width:52ch}
-#households h3{font-size:23px;margin:0 0 6px}
-@media(max-width:700px){.houses{grid-template-columns:1fr}.houses div{padding:17px 0}}
 #families [hidden]{display:none!important}
 #parchment{position:relative;isolation:isolate;text-align:center;padding:34px 22px 24px;color:#422e1d;background:radial-gradient(ellipse at center,#fffbef 20%,#f6edd6 77%,#ead7ad);border:1px solid #b7975a;outline:3px double #b69860;outline-offset:-9px;box-shadow:0 6px 24px #462a1014}
-#kinCount{font:700 11px/1.6 var(--sans);letter-spacing:.14em;color:#884028;}
 #parchment #familyTitle{font:600 clamp(25px,3vw,39px)/1.25 var(--serif);color:#293f30;margin:6px auto 26px;max-width:76%}
 #tree{position:relative;isolation:isolate}
 #tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
@@ -454,9 +447,6 @@ body:has(#album-dialog[open]){overflow:hidden}
 #tree .kin span{display:block;font:normal 13px/1.4 var(--sans);margin-top:3px;color:#5c5138}
 #tree .limb>.kin{max-width:290px;font-size:21px;background:#f4dfb6;padding:15px}
 #tree .young .kin{background:#f1f0dc;border-radius:14px;padding:9px 10px;font-size:16px;max-width:none}
-#tree .kin:hover,#tree .kin[aria-pressed=true]{color:#fff7de;background:#204c3e}
-#tree .kin:is(:hover,[aria-pressed=true]) :is(i,span){color:#f3dcae}
-#tree .kin:focus-visible{outline:3px solid #ac4423;outline-offset:2px}
 #walk a{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none}
 #walk img{display:block;width:100%;height:clamp(300px,29vw,470px);object-fit:cover;object-position:50% 60%;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
 #walk a:hover img{transform:scale(1.03)}
@@ -467,33 +457,9 @@ body:has(#album-dialog[open]){overflow:hidden}
 #walk span{display:inline-block;background:#f1ce90;color:#173c31;font:600 16px/1.2 var(--sans);padding:14px 20px;border-radius:7px}
 #walk a:hover span{background:#ffe5b8}#walk a:focus-visible{outline:4px solid #e8bd74;outline-offset:-4px}
 @media(max-width:700px){#walk img{height:420px;object-position:69% 60%}#walk a:after{background:linear-gradient(0deg,#0c2b24eb,#0c2b2480 45%,#0c2b2400 75%)}}
-.clan-intro{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:start;margin:0 0 24px}
-.old-photo{margin:0}.old-photo img{display:block;width:100%;height:auto;border:7px solid #fffaf0;box-shadow:0 5px 18px #462a1030}
+.old-photo{margin:0}#families .old-photo{width:min(300px,100%);margin:38px auto 0;text-align:center}.old-photo img{display:block;width:100%;height:auto;border:7px solid #fffaf0;box-shadow:0 5px 18px #462a1030}
 .old-photo figcaption{font:14px/1.5 var(--sans);margin-top:9px;color:#51483a}
 #village details .old-photo{max-width:560px;margin:18px 0 6px}
-#relation{margin:28px auto 0;border-top:1px solid #b99c6b;padding:15px 4px 0;font:14px/1.7 var(--sans);max-width:850px}
-#relation p{margin:3px auto;max-width:none}
-#tree #relation{margin:12px 0 4px;border:0;border-left:3px solid #b99c6b;padding:4px 0 4px 14px;text-align:left;width:100%}
-#relation strong{display:block;font:600 19px/1.4 var(--serif);color:#863a25}
-#kinQuiz{background:#143f35;color:#fff9e9;padding:clamp(20px,3vw,35px);margin:18px 0 24px;border-radius:8px;scroll-margin-top:110px}
-#kinQuiz .kinIntro{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
-#kinQuiz .kinIntro>div{flex:1 1 260px}
-#kinQuiz h3{margin:4px 0;color:inherit;font:600 29px/1.25 var(--serif)}
-#kinCount{color:#f4ce8d}
-#kinQuiz label{margin:0;min-width:0;flex:1 1 300px;font-size:14px}
-#kinRole{display:block;width:100%;margin-top:6px;background:#fffaf0;color:#143f35;border:0;border-radius:5px;height:46px;padding:0 8px;font-size:16px}
-#kinQuiz button{min-height:46px;background:#f1ce90;border:1px solid transparent;color:#243623;border-radius:6px}
-#kinQuiz button:hover{background:#ffe5b8}
-#kinGame{margin-top:24px;padding-top:20px;border-top:1px solid #ffffff50}
-#kinAsk{font:600 23px/1.4 var(--serif);margin:12px 0 18px;outline:none}
-#kinAnswers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#kinAnswers button{background:#fff9ee;color:#173c31;overflow-wrap:anywhere}
-#kinAnswers button:enabled:hover{background:#ecd3a5}
-#kinAnswers button:disabled{cursor:default}
-#kinAnswers button.good{background:#c9e6bd}
-#kinAnswers button.bad{background:#f6c4ac}
-#kinFeedback:not(:empty){padding:15px 0}
-#families input{margin-top:5px}
 @media(max-width:910px){
 #parchment{padding:26px 15px 20px}
 #tree{max-width:440px;margin:auto}
@@ -501,9 +467,6 @@ body:has(#album-dialog[open]){overflow:hidden}
 #tree .row{grid-template-columns:1fr;margin-top:36px;gap:26px;padding-left:18px}
 #tree .kin,#tree .limb>.kin{max-width:none}
 #tree .young{margin-top:32px;padding-left:20px}
-.clan-intro{grid-template-columns:1fr;gap:18px}.clan-intro .old-photo{max-width:260px;margin:auto}
-#kinQuiz .kinIntro{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-#kinAnswers{grid-template-columns:1fr}
 }
 
 
@@ -616,13 +579,13 @@ body:has(#album-dialog[open]){overflow:hidden}
  #memory .village-entry{animation:village-rise .5s ease-out var(--entry-delay,0ms) backwards}
  #album-dialog[open]::backdrop,#media-stage .album-ready{animation:album-light .32s ease-out}
  .vista .intro>*:focus-within,#memory .village-entry:focus-within,.cover-frame.photo-ready:focus-within{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important}
- .front-actions a,.cover-tools button,#wd-options button,#kinAnswers button{transition:transform .2s ease,background-color .2s ease,color .2s ease}
+ .front-actions a,.cover-tools button,#wd-options button{transition:transform .2s ease,background-color .2s ease,color .2s ease}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (max-width:880px){
  .vista .rule{transform-origin:center}
 }
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .front-actions a:hover,.cover-tools button:hover,#wd-options button:enabled:hover,#kinAnswers button:enabled:hover{transform:translateY(-2px)}
+ .front-actions a:hover,.cover-tools button:hover,#wd-options button:enabled:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){*::before,*::after,*::backdrop{animation:none!important;transition:none!important}}
 </style>
@@ -810,7 +773,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 <nav aria-label="Αρχείο χωριού">
 <a href="#village"><i data-lucide="mountain-snow"></i>Ο τόπος</a>
 <a href="#history"><i data-lucide="scroll-text"></i>Ιστορία</a>
-<a href="#households"><i data-lucide="users"></i>Οικογένειες</a>
+<a href="#families"><i data-lucide="users"></i>Οικογένειες</a>
 <a href="#words"><i data-lucide="message-circle-question"></i>Κουίζ λέξεων</a>
 </nav>
 <section id="tour" aria-labelledby="tour-heading">
@@ -1136,32 +1099,13 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
     <!-- ==================== ΣΕΛΙΔΑ: ΟΙΚΟΓΕΝΕΙΕΣ ==================== -->
     <section id="page-families" class="page-section hidden flex-1">
 <div class="memory">
-<section id="households">
-<h2>Οικογένειες του Σκαρπαρίου</h2>
-<dl class="houses">
-<div><dt>Μακραίοι</dt><dd>Οι πρώτοι που έμειναν μόνιμα στο Σκαρπάρι.</dd></div>
-<div><dt>Κουτσουκαίοι</dt><dd>Κατέβηκαν από τα Θεοδώριανα ως μπιστικοί, δηλαδή βοσκοί, και συγγένεψαν με τους Μακραίους.</dd></div>
-<div><dt>Κονιαραίοι</dt><dd>Ήρθαν αργότερα από τα Κάψαλα και παντρεύτηκαν κόρες των Κουτσουκαίων.</dd></div>
-<div><dt>Τζαλοκωσταίοι</dt><dd>Γύρω στο 1925 κατέβηκαν από τα Θεοδώριανα τρία αδέλφια: ο Θανάσης, ο Κώστας και ο Γιάννης.</dd></div>
-</dl>
-<h3>Έμειναν για χρόνια και γύρισαν στα Θεοδώριανα</h3>
-<p>Βεντισταίοι, Καραγεωργαίοι, Παγωναίοι, Παπαποστολαίοι, Μητσαίοι, Κολτουκαίοι και Παπαζαγκαίοι. Έφτιαξαν στο Σκαρπάρι ξυλοκάλυβα και πέτρινα σπίτια. Όταν έφυγαν, τα χωράφια τους τα πήραν οι Μακραίοι και οι Κουτσουκαίοι.</p>
-</section>
 <section id="families">
 <h2>Οι Κουτσουκαίοι</h2>
-<div class="clan-intro"><div><p>Το δέντρο έχει δύο κλαδιά: του Θανάση, που γεννήθηκε το 1836, και του Νάσιου, που γεννήθηκε το 1838.</p><p>Πατήστε ένα όνομα για να δείτε τους συγγενείς του ή παίξτε το κουίζ από τη θέση του. Κάτω από κάθε όνομα είναι η χρονιά που γεννήθηκε και με ποιον παντρεύτηκε.</p></div>
-<figure class="old-photo"><img loading="lazy" src="assets/koutsoukaioi.webp" width="640" height="880" alt="Πέντε άνδρες της οικογένειας Κουτσούκη, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Οι Κουτσουκαίοι στο Σκαρπάρι</figcaption></figure></div>
 <div id="parchment">
 <h3 id="familyTitle">Το δέντρο των Κουτσουκαίων</h3>
 <div id="tree"></div>
-<div aria-live="polite" id="relation"></div>
 </div>
-<div id="kinQuiz" aria-labelledby="kinHead" role="region">
-<div class="kinIntro"><div><h3 id="kinHead">Ποιος είναι ποιος;</h3></div>
-<label>Ποιο πρόσωπο είσαι;<select id="kinRole"></select></label>
-<button id="kinStart" type="button">Παίξε το κουίζ</button></div>
-<div id="kinGame" hidden><div id="kinCount"></div><h4 tabindex="-1" id="kinAsk"></h4><div id="kinAnswers"></div><div role="status" id="kinFeedback"></div><button id="kinNext" hidden>Συνέχεια</button></div>
-</div>
+<figure class="old-photo"><img loading="lazy" src="assets/koutsoukaioi.webp" width="640" height="880" alt="Πέντε άνδρες της οικογένειας Κουτσούκη, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Οι Κουτσουκαίοι στο Σκαρπάρι</figcaption></figure>
 </section>
 </div>
     </section>
@@ -1279,7 +1223,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                     <h4 class="font-serif font-bold text-lg text-gold-light">Πλοήγηση</h4>
                     <ul class="space-y-2 text-sm text-cream/80">
                         <li><button type="button" onclick="switchPage('home')" class="hover:text-white transition-colors">Αρχική &amp; Το Χωριό</button></li>
-                        <li><button type="button" onclick="switchPage('families')" class="hover:text-white transition-colors">Οικογένειες του Σκαρπαρίου</button></li>
+                        <li><button type="button" onclick="switchPage('families')" class="hover:text-white transition-colors">Οικογένειες</button></li>
                         <li><a href="#christmas-announcement" class="hover:text-white transition-colors">Στολισμός δέντρου</a></li>
                         <li><a href="#printable-announcement" class="hover:text-white transition-colors">Ανακοίνωση 6/12/2026</a></li>
                         <li><button type="button" onclick="switchPage('board')" class="hover:text-white transition-colors">Προσωρινό Δ.Σ.</button></li>
@@ -1544,67 +1488,49 @@ document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => 
 <script>
 (()=>{
 const get=id=>document.getElementById(id);
-/* Το δέντρο των Κουτσουκαίων: [όνομα, έτος γέννησης, φύλο, σύζυγος, γονέας, σημείωση] */
+/* Το δέντρο των Κουτσουκαίων: [όνομα, έτος γέννησης, σύζυγος, σημείωση, γονέας] */
 const clan=[
- ['Θανάσης',1836,'m','α΄ Ελ. Νταραγιάννη, β΄ Γάτα από τα Κάψαλα',-1,'Τον έλεγαν και «Χλέτση».'],
- ['Νάσιος',1838,'m','Δημ. Μακρή',-1,'Τον έλεγαν και «Πλατανιά».'],
- ['Νίκος',1859,'m','Ελένη Γ. Πλακιά',0],
- ['Δημήτρης',1876,'m','Κων/νιά Ιω. Μήτσιου',0],
- ['Φώτης',1879,'m','Βασ. Σερδενέ, Τετράκωμο',0],
- ['Βασίλης',1885,'m','Κων/νιά Σπ. Τλούπα',0],
- ['Κώστας','','m','Σαββ. Χρ. Διαμάντη',1,'Έφυγε πριν από το 1925 για τα Τρίκαλα. Απόγονοί του ζουν στα Βίλια.','Νάσιου'],
- ['Σταύρος',1898,'m','Βασ. Ηλ. Βασιλάκη, Κάψαλα',2],
- ['Γιώργος',1899,'m','Σπ. Λιάπη, Καπρό',2],
- ['Βασιλική',1904,'f','Θαν. Κουρεμένος, Καπρό',2],
- ['Αποστόλης',1907,'m','Ευθ. Χονδρού, Καπρό',2],
- ['Κώστας',1910,'m','Ευφ. Παντούλα, Τετράκωμο',2],
- ['Παναγιώτα','','f','Αναγνώστου, Καπρό',2,'','Νίκου'],
- ['Θανάσης',1905,'m','Αθ. Μπουργάνη, Κάψαλα',3],
- ['Γιώργος',1906,'m','Δήμητρα Μπουργάνη, Κάψαλα',3],
- ['Ελένη',1915,'f','Ηλ. Ζάχος, Νεράιδα',3],
- ['Χρυσαυγή',1917,'f','Θεοδόσης Γρ. Γαλάνης',3],
- ['Κυριακή',1914,'f','Μιχ. Β. Κόνιαρης',4],
- ['Ευαγγελή','','f','παντρεύτηκε στο Κουρνέσι Τρικάλων',5,'','Βασίλη'],
- ['Ουρανία','','f','Γ. Χονδρός, Καπρό',5,'','Βασίλη'],
- ['Κώστας','','m','',5,'Εγκαταστάθηκε στη Θεσσαλία πριν από το 1915.','Βασίλη'],
- ['Πάνος',1918,'m','Ελένη Σωτ. Πλακιά',6],
- ['Αγαθή',1921,'f','Ανδρ. Β. Κόνιαρης',6]
+ ['Θανάσης', 1836, 'α΄ Ελ. Νταραγιάννη, β΄ Γάτα από τα Κάψαλα', '', -1],
+ ['Νάσιος', 1838, 'Δημ. Μακρή', '', -1],
+ ['Νίκος', 1859, 'Ελένη Γ. Πλακιά', '', 0],
+ ['Δημήτρης', 1876, 'Κων/νιά Ιω. Μήτσιου', '', 0],
+ ['Φώτης', 1879, 'Βασ. Σερδενέ, Τετράκωμο', '', 0],
+ ['Βασίλης', 1885, 'Κων/νιά Σπ. Τλούπα', '', 0],
+ ['Κώστας', '', 'Σαββ. Χρ. Διαμάντη', '', 1],
+ ['Σταύρος', 1898, 'Βασ. Ηλ. Βασιλάκη, Κάψαλα', '', 2],
+ ['Γιώργος', 1899, 'Σπ. Λιάπη, Καπρό', '', 2],
+ ['Βασιλική', 1904, 'Θαν. Κουρεμένος, Καπρό', '', 2],
+ ['Αποστόλης', 1907, 'Ευθ. Χονδρού, Καπρό', '', 2],
+ ['Κώστας', 1910, 'Ευφ. Παντούλα, Τετράκωμο', '', 2],
+ ['Παναγιώτα', '', 'Αναγνώστου, Καπρό', '', 2],
+ ['Θανάσης', 1905, 'Αθ. Μπουργάνη, Κάψαλα', '', 3],
+ ['Γιώργος', 1906, 'Δήμητρα Μπουργάνη, Κάψαλα', '', 3],
+ ['Ελένη', 1915, 'Ηλ. Ζάχος, Νεράιδα', '', 3],
+ ['Χρυσαυγή', 1917, 'Θεοδόσης Γρ. Γαλάνης', '', 3],
+ ['Κυριακή', 1914, 'Μιχ. Β. Κόνιαρης', '', 4],
+ ['Ευαγγελή', '', 'παντρεύτηκε στο Κουρνέσι Τρικάλων', '', 5],
+ ['Ουρανία', '', 'Γ. Χονδρός, Καπρό', '', 5],
+ ['Κώστας', '', '', 'Εγκαταστάθηκε στη Θεσσαλία πριν από το 1915', 5],
+ ['Πάνος', 1918, 'Ελένη Σωτ. Πλακιά', '', 6],
+ ['Αγαθή', 1921, 'Ανδρ. Β. Κόνιαρης', '', 6]
 ];
-const ids=clan.map((_,i)=>i),up=i=>i<0?-1:clan[i][4];
-const kids=i=>ids.filter(j=>i>=0&&up(j)===i),sibs=i=>up(i)<0?[]:kids(up(i)).filter(j=>j!==i);
-const label=i=>clan[i][0]+(clan[i][1]?' ('+clan[i][1]+')':' του '+clan[i][6]);
-const ranks={parent:['Πατέρας','Μητέρα'],child:['Γιος','Κόρη'],sib:['Αδελφός','Αδελφή'],grand:['Παππούς','Γιαγιά'],great:['Προπάππους','Προγιαγιά'],grandchild:['Εγγονός','Εγγονή'],greatchild:['Δισέγγονός','Δισέγγονή'],uncle:['Θείος','Θεία'],nephew:['Ανιψιός','Ανιψιά'],cousin:['Πρώτος ξάδελφός','Πρώτη ξαδέλφη'],granduncle:['Αδελφός του παππού','Αδελφή του παππού']};
-const plural={parent:'Πατέρας',sib:'Αδέλφια',child:'Παιδιά',grand:'Παππούς',great:'Προπάππους',granduncle:'Αδέλφια του παππού',uncle:'Θείοι και θείες',cousin:'Πρώτα ξαδέλφια',nephew:'Ανίψια',grandchild:'Εγγόνια',greatchild:'Δισέγγονα'};
-function kin(i){
- const p=up(i),g=up(p),has=x=>x<0?[]:[x],grand=kids(i).flatMap(kids);
- return {parent:has(p),sib:sibs(i),child:kids(i),grand:has(g),great:has(up(g)),granduncle:g<0?[]:sibs(g),uncle:p<0?[]:sibs(p),cousin:p<0?[]:sibs(p).flatMap(kids),nephew:sibs(i).flatMap(kids),grandchild:grand,greatchild:grand.flatMap(kids)};
-}
-const tree=get('tree'),pick=get('kinRole'),game=get('kinGame');
+const ids=clan.map((_,i)=>i),up=i=>i<0?-1:clan[i][4],kids=i=>ids.filter(j=>i>=0&&up(j)===i);
+const tree=get('tree');
 function card(i){
- const [name,year,,mate]=clan[i],b=document.createElement('button');b.type='button';b.dataset.i=i;b.className='kin';b.setAttribute('aria-label',label(i));b.setAttribute('aria-pressed','false');
+ const [name,year,mate,note]=clan[i],b=document.createElement('div');b.dataset.i=i;b.className='kin';
  const n=document.createElement('b');n.textContent=name;b.append(n);
  if(year){const y=document.createElement('i');y.textContent=year;b.append(y)}
  if(mate){const m=document.createElement('span');m.textContent=mate.startsWith('παντρ')?mate:'⚭ '+mate;b.append(m)}
- b.onclick=()=>choose(i,true);return b
+ if(note){const m=document.createElement('span');m.textContent=note;b.append(m)}
+ return b
 }
 const box=c=>{const d=document.createElement('div');d.className=c;return d};
 (()=>{
  const sons=box('sons');
  ids.filter(i=>up(i)<0).forEach(i=>{const limb=box('limb'),row=box('row'),g=kids(i);limb.style.setProperty('--n',g.length);limb.append(card(i),row);
   g.forEach(j=>{const twig=box('twig'),young=box('young');young.append(...kids(j).map(card));twig.append(card(j),young);row.append(twig)});sons.append(limb)});
- tree.innerHTML='<svg aria-hidden="true"></svg>';tree.append(sons);
- ids.forEach(i=>pick.add(new Option(label(i),i)))
+ tree.innerHTML='<svg aria-hidden="true"></svg>';tree.append(sons)
 })();
-function choose(i,tapped){
- tree.querySelectorAll('.kin').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
- const title=document.createElement('strong');title.textContent=label(i);const out=[title];
- const line=(a,b)=>{const p=document.createElement('p'),x=document.createElement('b');x.textContent=a?a+': ':'';p.append(x,b);out.push(p)};
- if(clan[i][3])line('Σύζυγος',clan[i][3].replace('παντρεύτηκε στο Κουρνέσι Τρικάλων','από το Κουρνέσι Τρικάλων'));
- const k=kin(i);Object.keys(plural).forEach(r=>{if(k[r].length)line(k[r].length===1&&r!=='uncle'?ranks[r][+(clan[k[r][0]][2]==='f')].replace('Δισέγγονός','Δισέγγονος').replace('Δισέγγονή','Δισέγγονη').replace('ξάδελφός','ξάδελφος'):plural[r],k[r].map(label).join(', '))});
- if(clan[i][5])line('',clan[i][5]);
- get('relation').replaceChildren(...out);if(tapped){if(matchMedia('(max-width:910px)').matches)tree.querySelector('[data-i="'+i+'"]').after(get('relation'));else get('parchment').append(get('relation'))}pick.value=String(i);game.hidden=true;get('kinStart').textContent='Παίξε το κουίζ'
-}
-pick.onchange=()=>choose(+pick.value);
 function branches(){
  const R=tree.getBoundingClientRect();if(!R.width)return;
  const at=el=>{const r=el.getBoundingClientRect();return {x:r.left-R.left+r.width/2,t:r.top-R.top,b:r.bottom-R.top,l:r.left-R.left}};
@@ -1623,43 +1549,6 @@ function branches(){
  tree.querySelector('svg').innerHTML=art
 }
 new ResizeObserver(branches).observe(tree);document.fonts&&document.fonts.ready.then(branches);
-const shuffle=items=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const say=(r,j)=>ranks[r][+(clan[j][2]==='f')]+' μου';
-function questions(i){
- const sets=Object.entries(kin(i)).map(([r,js])=>shuffle(js).map(j=>({j,r})));
- const pool=[];while(sets.some(s=>s.length))shuffle(sets).forEach(s=>{if(s.length)pool.push(s.pop())});
- return pool.slice(0,6)
-}
-let deck,num,score,player;
-const ask=get('kinAsk'),feedback=get('kinFeedback'),choices=get('kinAnswers'),next=get('kinNext');
-function play(){player=+pick.value;deck=questions(player);num=score=0;game.hidden=false;get('kinStart').textContent='Από την αρχή';round()}
-get('kinStart').onclick=play;
-function round(){
- choices.replaceChildren();feedback.textContent='';next.hidden=true;
- const done=num===deck.length;
- get('kinCount').textContent=done?'Τέλος':'Ερώτηση '+(num+1)+' από '+deck.length+', σκορ '+score;
- if(done){
- ask.textContent=score+' σωστές από '+deck.length;
- feedback.textContent=score===deck.length?'Μπράβο! Ξέρεις καλά το δέντρο.':'Δες ξανά τα κλαδιά ή διάλεξε άλλο πρόσωπο.';
- next.textContent='Παίξε ξανά';next.hidden=false;next.onclick=play
- }else{
- const {j,r}=deck[num],good=say(r,j);
- ask.textContent=label(j)+': τι συγγένεια έχετε;';
- shuffle([good,...shuffle(Object.keys(ranks).filter(x=>x!==r)).slice(0,2).map(x=>say(x,j))]).forEach(a=>{
- const b=document.createElement('button');b.type='button';b.textContent=a;
- b.onclick=()=>{
- if(b.disabled)return;const ok=a===good;if(ok)score++;
- [...choices.children].forEach(c=>{c.disabled=true;if(c.textContent===good)c.classList.add('good')});
- if(!ok)b.classList.add('bad');
- feedback.textContent=ok?'Σωστά! '+good+'.':'Η σωστή απάντηση είναι «'+good+'».';
- next.textContent=num+1===deck.length?'Δες το σκορ':'Επόμενη ερώτηση';next.hidden=false;
- next.onclick=()=>{num++;round()};next.focus({preventScroll:true})
- };choices.append(b)
- })
- }
- ask.focus({preventScroll:true});get('kinQuiz').scrollIntoView({block:'nearest'})
-}
-choose(0);
 const contactForm=get('association-form');
 contactForm.oninput=()=>{
  get('form-feedback').hidden=true;
@@ -2049,7 +1938,7 @@ start();
    })
   }
  },{threshold:0,rootMargin:'0px 0px -24px 0px'});
- document.querySelectorAll('#weather,#memory>section:not(#weather)>h2,#tour .map-frame,#tour .album,#village .pair>*,#history .line>div,#parchment,#kinQuiz,#word-card,#archive article,#ideas article').forEach(node=>observer.observe(node))
+ document.querySelectorAll('#weather,#memory>section:not(#weather)>h2,#tour .map-frame,#tour .album,#village .pair>*,#history .line>div,#parchment,#word-card,#archive article,#ideas article').forEach(node=>observer.observe(node))
 })();
 </script>
 
