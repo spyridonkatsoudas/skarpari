@@ -649,7 +649,7 @@ body:has(#christmas-dialog[open]){overflow:hidden}
  body.print-christmas .christmas-main{grid-template-columns:1fr 1.15fr}
 }
 </style>
-<link rel="stylesheet" href="flight/film.css?v=5">
+<link rel="stylesheet" href="flight/film.css?v=6">
 <script defer src="flight/delaunay.js?v=2"></script>
 <script>window.skarpariStops=[["Περδικόβρυση",39.4018,21.255,"","Εδώ έρχονταν οι πέρδικες για να πιουν νερό, γι’ αυτό λέγεται Περδικόβρυση."],["Κομπλούλα",39.4089,21.2495,"Κορομυλουλιά","Πήρε το όνομά της από τις άγριες κορομηλιές που φύτρωναν εκεί."],["Πηγαδούλα",39.4098,21.24645,"","Λέγεται έτσι γιατί εκεί πηγάζει νερό."],["Ξέρακας",39.411,21.2351,"","Η κορυφή είναι γυμνή, χωρίς βλάστηση, γι’ αυτό λέγεται Ξέρακας."],["Φτέρη",39.4092,21.239,"","Η ράχη είναι γεμάτη φτέρες, γι’ αυτό λέγεται Φτέρη."],["Σελιό",39.4165,21.255,"","Όταν οι Σουλιώτες έφυγαν κυνηγημένοι από τον Αλή Πασά, οι Ηπειρώτες ονόμασαν τον τόπο Σελιό, επειδή οι κάτοικοί του ήταν από το Σούλι."],["Αβζιάς",39.4107,21.2603,"","Κατά την παράδοση, το όνομα προέρχεται από τις φωλιές των ασβών που υπήρχαν εκεί."],["Τσιούμα",39.4132,21.2604,"","Λέγεται έτσι επειδή το έδαφος σχηματίζει μυτερή, κωνική κορυφή."],["Κρανιές",39.40842,21.25924,"","Λέγεται έτσι επειδή εκεί φύτρωναν πολλές κρανιές."],["Σπηλιά",39.42104,21.25152,"","Πλαγιά πάνω από τον Αχελώο, προς την Αγία Παρασκευή."],["Ποτιστής",39.41246,21.263,"","Από εδώ κατέβαινε με αυλάκι το νερό του χωριού, γι’ αυτό λέγεται Ποτιστής."],["Σκάλα του Κουρλίγκα",39.3984,21.2693,"","Το απόκρημνο πέρασμα προς τα Κάψαλα και το Αθαμάνιο. Πήρε το όνομά του από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο."],["Καραγιώργη",39.41466,21.26533,"εικονίσματα","Η θέση με τα εικονίσματα δίπλα στον δρόμο, νότια του χωριού."],["Σμίξη",39.420965,21.260848,"","Εδώ ο Γκούρας σμίγει με τον Αχελώο, δίπλα στην Αγία Παρασκευή."],["Κακοπέτρι",39.41682,21.26549,"","Λέγεται έτσι επειδή ο τόπος είναι πετρώδης, με βράχους που προεξέχουν."],["Χιλιμόδου",39.412779,21.266965,"Χίλια μόδια","Η λωρίδα ανάμεσα στον δρόμο και τον Αχελώο, νότια του χωριού. Το μόδι ήταν παλιό μέτρο για τα σιτηρά."]];
 /* Illustrative focus rings in metres, not surveyed boundaries. */
@@ -657,9 +657,8 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
  const r=[95,85,80,80,100,75,60,85,90,70,55,60,28,54,38,43][j],long=j===11?260:r; /* Σκάλα του Κουρλίγκα: μακρόστενη λωρίδα */
  return Array.from({length:48},(_,k)=>{const angle=k*Math.PI/24;return [lat+long*Math.cos(angle)/111000,lng+r*Math.sin(angle)/86000]})
 });</script>
-<script defer src="flight/engine.js?v=20"></script>
-<script defer src="flight/film-data.js?v=2"></script>
-<script defer src="flight/film.js?v=20"></script>
+<script defer src="flight/film-data.js?v=3"></script>
+<script defer src="flight/film.js?v=21"></script>
 <style>
 #aerial:not([hidden]){position:absolute;inset:0;display:flex;flex-direction:column;z-index:18;background:#153e37;color:white}
 #aerial iframe{width:100%;height:100%;flex:1;min-height:0}
@@ -742,9 +741,9 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 </section>
 <section id="flight" aria-label="Η διαδρομή από την Άρτα στο Σκαρπάρι">
 <div class="fl-view">
-<picture class="fl-start"><source media="(max-aspect-ratio:1/1)" srcset="flight/start-tall.webp"><img src="flight/start.webp" width="1600" height="800" alt="Το γεφύρι της Άρτας πάνω από τον Άραχθο, εκεί που ξεκινά ο δρόμος για το Σκαρπάρι"></picture>
-<canvas role="img" aria-label="Πτήση πάνω από τον δρόμο Άρτας, Βουργαρελίου και Αθαμανίου, γύρω από το βουνό και μέσα στο Σκαρπάρι"></canvas>
-<img class="fl-end" alt="Το στενό με τα πέτρινα σπίτια στο Σκαρπάρι" hidden>
+<picture class="fl-start"><source media="(max-aspect-ratio:1/1)" srcset="flight/start-tall.webp?v=3"><img src="flight/start.webp?v=3" width="1440" height="720" alt="Το γεφύρι της Άρτας πάνω από τον Άραχθο, εκεί που ξεκινά ο δρόμος για το Σκαρπάρι"></picture>
+<video muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-label="Αετός πετά από το γεφύρι της Άρτας, πάνω από τον δρόμο, γύρω από το βουνό, μέσα από το τούνελ και ως την πλατεία του Σκαρπαρίου"></video>
+<img class="fl-end" alt="Η πλατεία του Σκαρπαρίου με τη βρύση και το χριστουγεννιάτικο δέντρο" hidden>
 <div class="fl-signs" aria-hidden="true"></div>
 <div class="fl-arrival" aria-hidden="true"><div class="fl-plate"><b>Σκαρπάρι</b><small lang="en">Skarpari</small></div><i></i></div>
 <details class="fl-note"><summary>Πηγές χαρτών</summary><div>Ο δρόμος και τα σπίτια: © OpenStreetMap contributors. Τα χρώματα του εδάφους: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), CC BY 4.0, επεξεργασμένα. Το ανάγλυφο: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</div></details>
