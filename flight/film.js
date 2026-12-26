@@ -5,7 +5,7 @@ const $=q=>root.querySelector(q),F=window.SkFilm,D=F.D,base='flight/',V='?v=6';
 const view=$('.fl-view'),film=$('video'),endPic=$('.fl-end'),arrival=$('.fl-arrival'),bPlay=$('#fl-play'),bGo=$('#fl-go'),lineBox=$('#fl-line'),ball=$('#fl-ball');
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const interp=(T,x,a=0,b=1)=>{if(x<=T[0][a])return T[0][b];for(let i=1;i<T.length;i++)if(x<=T[i][a]){const u=(x-T[i-1][a])/((T[i][a]-T[i-1][a])||1);return T[i-1][b]+(T[i][b]-T[i-1][b])*u}return T[T.length-1][b]};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{},thrifty=!!net.saveData||/(^|-)2g|3g/.test(net.effectiveType||'');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,net=navigator.connection||{},thrifty=!!net.saveData||/2g/.test(net.effectiveType||'');
 let played=false,t=0,mode='idle',raf=0,seen=false,wantPlay=false,source=null,waiting=false;       // idle, load, play, pause, end, still
 
 /* ---------- προφίλ διαδρομής ---------- */
@@ -38,10 +38,10 @@ const timeAt=x=>{const W=lineBox.clientWidth,u=clamp((x-6)/(W-12),0,1);if(u<F.xr
 
 /* ---------- πινακίδες ---------- */
 const layer=$('.fl-signs'),posts=F.signs.map(s=>{const p=document.createElement('div');p.className='fl-post';p.innerHTML='<div class="fl-plate"><b></b><small lang="en"></small></div>';p.querySelector('b').textContent=s.el;p.querySelector('small').textContent=s.la;layer.append(p);return p});
-const TE=74.4;let shift=.5;
-function frame(){ /* σε στενή οθόνη το κάδρο γέρνει προς τη βρύση στο τέλος */
- const w=view.clientWidth,h=view.clientHeight,k=Math.max(w/1440,h/720),x=w<h?.5-.2*ss(TE-2.5,TE+1.5,t):.5;if(x!==shift){shift=x;film.style.objectPosition=(x*100).toFixed(2)+'% 50%'}
- return {w,h,W:1440*k,H:720*k,x:(w-1440*k)*shift,y:(h-720*k)*.5}}
+const TE=74.4;let shift=.5,rise=.5;
+function frame(){ /* σε στενή οθόνη το κάδρο γέρνει προς τη βρύση στο τέλος, σε χαμηλή ακολουθεί τον αετό */
+ const w=view.clientWidth,h=view.clientHeight,k=Math.max(w/1440,h/720),x=w<h?.5-.2*ss(TE-2.5,TE+1.5,t):.5,q=Math.min(1,h/(720*k)),y=q>.985?.5:clamp((interp(F.cy,t)-.5*q)/(1-q),0,1)*(1-ss(TE-3.5,TE,t))+.55*ss(TE-3.5,TE,t);if(x!==shift||Math.abs(y-rise)>.0004){shift=x;rise=y;film.style.objectPosition=(x*100).toFixed(2)+'% '+(y*100).toFixed(2)+'%'}
+ return {w,h,W:1440*k,H:720*k,x:(w-1440*k)*shift,y:(h-720*k)*rise}}
 function signs(){const f=frame();F.signs.forEach((s,i)=>{const p=posts[i];let on=t>=s.a&&t<s.b&&mode!=='still';if(on){const q=(t-s.a)*10,n=s.k.length/3,j=Math.min(Math.floor(q),n-1),g=q-j,m=Math.min(j+1,n-1),v=[0,1,2].map(e=>s.k[j*3+e]*(1-g)+s.k[m*3+e]*g),X=f.x+v[0]*f.W,Y=f.y+v[1]*f.H;on=s.k[j*3]>=0&&s.k[m*3]>=0&&X>f.w*.05&&X<f.w*.95&&Y>f.h*.16&&Y<f.h*.98;p.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${v[2].toFixed(3)})`}p.classList.toggle('on',on)})}
 
 /* ---------- το βίντεο ---------- */
