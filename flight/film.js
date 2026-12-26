@@ -48,7 +48,7 @@ function signs(){const f=frame();F.signs.forEach((s,i)=>{const p=posts[i];let on
 const MS=window.ManagedMediaSource||window.MediaSource,small=Math.min(screen.width,screen.height)<640,mime=c=>'video/mp4; codecs="'+c+'"';
 async function choose(){
  const A=F.video.a,H=F.video.h;
- if(!small&&window.MediaSource&&MediaSource.isTypeSupported(mime(A.c))){let ok=true;try{const i=await navigator.mediaCapabilities.decodingInfo({type:'media-source',video:{contentType:mime(A.c),width:1440,height:720,bitrate:A.b,framerate:30}});ok=i.supported&&i.smooth}catch{}if(ok)return ['ms',A]}
+ if(!small&&!(net.downlink<7)&&window.MediaSource&&MediaSource.isTypeSupported(mime(A.c))){let ok=true;try{const i=await navigator.mediaCapabilities.decodingInfo({type:'media-source',video:{contentType:mime(A.c),width:1440,height:720,bitrate:A.b,framerate:30}});ok=i.supported&&i.smooth}catch{}if(ok)return ['ms',A]}
  if(!window.MediaSource&&film.canPlayType('application/vnd.apple.mpegurl'))return ['hls',H];
  if(MS&&MS.isTypeSupported(mime(H.c)))return ['ms',H];
  if(film.canPlayType('application/vnd.apple.mpegurl'))return ['hls',H];
