@@ -531,11 +531,6 @@ const bank=[
  ['μπχαρί','Η καμινάδα','Το προσάναμμα','Η στάχτη','Από εκεί βγαίνει έξω ο καπνός του τζακιού.',2,8]
 ];
 function source(link,q){link.textContent=''}
-for(const q of [...bank].sort((a,b)=>a[0].localeCompare(b[0],'el'))){
- const box=document.createElement('div'),word=document.createElement('dt'),meaning=document.createElement('dd'),link=document.createElement('small');
- word.textContent=q[0];meaning.textContent=q[1]+'. '+q[4];source(link,q);
- meaning.append(link);box.append(word,meaning);by('list').append(box)
-}
 function mix(a){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
@@ -544,6 +539,25 @@ function mix(a){
 const fresh=(window.skarpariWords||'').split('\n').filter(Boolean).map(l=>{const [kind,group,word,mean,note,a,b]=l.split('|');return [word,mean,a,b,note||'',kind,group]});
 const plain=t=>t.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const stems=t=>plain(t).split(/[^α-ω]+/).filter(w=>w.length>4).map(w=>w.slice(0,5));
+/* λεξικό: όλες οι λέξεις με αλφαβητική σειρά, γράμμα γράμμα, με αναζήτηση */
+{
+ const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+ const bare=t=>plain(t).replace(/ς/g,'σ').replace(/[^α-ω ]/g,''),list=by('list'),letters=by('letters'),find=by('find'),none=by('none');
+ const all=[...bank,...fresh].map(q=>({q,key:bare(q[0])})).sort((a,b)=>a.key.localeCompare(b.key,'el')),groups=[];
+ by('total').textContent=all.length;
+ for(const o of all){
+  let g=groups[groups.length-1];
+  if(!g||g.letter!==o.key[0]){
+   g={letter:o.key[0],box:make('section'),dl:make('dl'),rows:[]};groups.push(g);
+   const name=o.key[0].toLocaleUpperCase('el'),jump=make('button',name);jump.type='button';jump.setAttribute('aria-label','Λέξεις από '+name);
+   const box=g.box;jump.onclick=()=>{if(find.value){find.value='';filter()}box.scrollIntoView({block:'start'})};
+   g.box.append(make('h3',name),g.dl);list.append(g.box);letters.append(jump)
+  }
+  const row=make('div'),mean=o.q[1]+'.'+(o.q[4]?' '+o.q[4]:'');row.append(make('dt',o.q[0]),make('dd',mean));g.dl.append(row);g.rows.push({row,text:o.key+'|'+bare(mean)})
+ }
+ const filter=()=>{const t=bare(find.value).trim();let n=0;for(const g of groups){let m=0;for(const r of g.rows){const ok=r.text.includes(t);r.row.hidden=!ok;m+=ok}g.box.hidden=!m;n+=m}none.hidden=n>0};
+ find.oninput=filter
+}
 function wrong(q){
  if(q[2])return [q[2],q[3]];
  const mine=stems(q[1]),near=fresh.filter(o=>o!==q&&!o[2]&&o[5]===q[5]&&!(q[6]&&o[6]===q[6])&&!stems(o[1]).some(w=>mine.includes(w)))
