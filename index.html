@@ -11,7 +11,7 @@
 <link rel="preload" href="neo/eb-garamond-greek-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="neo/leaflet/leaflet.css">
 <link rel="stylesheet" href="flight/film.css?v=6">
-<link rel="stylesheet" href="neo/neo.css?v=2">
+<link rel="stylesheet" href="neo/neo.css?v=3">
 </head>
 <body>
 <header id="mast" class="no-print">
@@ -44,20 +44,12 @@
 <section class="hero" aria-labelledby="front-title">
 <div class="reel" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" srcset="neo/t1.jpg"><img src="neo/w1.jpg" width="1920" height="1080" alt="" fetchpriority="high"></picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video><video muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
 <div class="hero-text">
-<p class="pre">Κεντρικά Τζουμέρκα · Ήπειρος</p>
+<p class="pre">Κεντρικά Τζουμέρκα, Ήπειρος</p>
 <h1 id="front-title">Σκαρπάρι</h1>
 <p class="sub">Στις όχθες του <em>Αχελώου</em></p>
 <div class="acts"><a class="btn w" href="#tour">Χάρτης</a><button class="btn w" onclick="switchPage('families')">Οικογένειες</button></div>
 </div>
 <button class="reel-btn" type="button" aria-label="Παύση βίντεο" hidden><svg viewBox="0 0 16 16"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg></button>
-</section>
-
-<section class="wrap walk" id="walk" aria-label="Περιήγηση">
-<div><h2 class="thin">Περιήγηση στο χωριό</h2>
-<a class="shot above" href="tour/"><img loading="lazy" src="neo/above.webp" width="706" height="840" alt="Ο δρόμος του χωριού και τα βουνά γύρω"><div class="cap"><h3>Το χωριό από ψηλά</h3><span class="go">Άνοιξε τον χάρτη</span></div></a></div>
-<div><a class="shot big" href="tour/3d.html"><img loading="lazy" src="neo/walk.webp" width="1360" height="765" alt="Πέτρινα σπίτια του Σκαρπαρίου και τα βουνά κάτω από τα σύννεφα"><div class="cap"><h3>Περπάτησε στο Σκαρπάρι</h3><span class="go">Ξεκίνα τη βόλτα</span></div></a>
-<div class="txt"><p>Εκεί που ο Γκούρας σμίγει με τον Αχελώο, οι άνθρωποι του Σκαρπαρίου μοιράζονται τις ιστορίες τους και κρατούν ζωντανή τη μνήμη του χωριού.</p>
-<div class="icons"><a href="#village"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114"/><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/></svg>Ο τόπος</a><a href="#history"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>Ιστορία</a><a href="#families"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>Οικογένειες</a><a href="#words"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>Κουίζ λέξεων</a><button type="button" id="photo-open"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></svg>Φωτογραφίες</button><button type="button" id="video-open"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Βίντεο</button></div></div></div>
 </section>
 
 <section id="flight" aria-label="Η διαδρομή από την Άρτα στο Σκαρπάρι">
@@ -77,22 +69,27 @@
 <noscript><style>.fl-bar{display:none!important}</style></noscript>
 </section>
 
-<section class="wrap news" aria-label="Νέα του Συλλόγου">
-<a class="shot" href="#christmas-announcement"><img loading="lazy" src="neo/tree.webp" width="1500" height="950" alt="Το στολισμένο δέντρο στο Σκαρπάρι"><div class="cap"><time datetime="2026-12-22">22 Δεκεμβρίου 2026</time><h2>Το Σκαρπάρι φόρεσε τα γιορτινά του!</h2><p>Η ανακοίνωση του Συλλόγου και το φωτογραφικό άλμπουμ από τον στολισμό του δέντρου.</p><span class="go"><span class="plus" aria-hidden="true"></span>Δείτε την ανακοίνωση</span></div></a>
-<div class="stone fbbox"><img src="assets/syllogos-logo.webp" width="92" height="92" alt="" loading="lazy"><time datetime="2026-12-26">26 Δεκεμβρίου 2026</time><h3>Η ομάδα μας στο Facebook</h3><p>Δημιουργήθηκε η σελίδα του Συλλόγου στο Facebook. Ακολουθήστε μας για νέα, ανακοινώσεις και φωτογραφίες από το Σκαρπάρι.</p><a class="btn w" href="https://www.facebook.com/profile.php?id=61597957234312" target="_blank" rel="noopener">Βρείτε μας στο Facebook</a></div>
+<section class="wrap walk" id="walk" aria-label="Περιήγηση">
+<div><h2 class="thin">Περιήγηση στο χωριό</h2>
+<a class="shot above" href="tour/"><img loading="lazy" src="neo/above.webp" width="706" height="840" alt="Ο δρόμος του χωριού και τα βουνά γύρω"><div class="cap"><h3>Το χωριό από ψηλά</h3><span class="go">Άνοιξε τον χάρτη</span></div></a></div>
+<div><a class="shot big" href="tour/3d.html"><img loading="lazy" src="neo/walk2.webp" width="1360" height="765" alt="Το μονοπάτι προς τα πέτρινα σπίτια του Σκαρπαρίου"><div class="cap"><h3>Περπάτησε στο Σκαρπάρι</h3><span class="go">Ξεκίνα τη βόλτα</span></div></a>
+<div class="txt"><p>Εκεί που η Γκούρα σμίγει με τον Αχελώο, οι άνθρωποι του Σκαρπαρίου μοιράζονται τις ιστορίες τους και κρατούν ζωντανή τη μνήμη του χωριού.</p>
+<div class="icons"><a href="#village"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114"/><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/></svg>Ο τόπος</a><a href="#history"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>Ιστορία</a><a href="#families"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>Οικογένειες</a><a href="#words"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>Κουίζ λέξεων</a><button type="button" id="photo-open"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></svg>Φωτογραφίες</button><button type="button" id="video-open"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Βίντεο</button></div></div></div>
 </section>
+
+
 
 <section class="wrap sec" id="village" style="padding-top:0"><h2 class="thin">Το χωριό μας</h2><div class="lead"><p>Στη δεξιά όχθη του Αχελώου, λίγο πιο πέρα από τα Θεοδώριανα, τα σπίτια του Σκαρπαρίου κοιτάζουν προς το ποτάμι. Χαμηλά, κοντά στο νερό, η αυλή της Αγίας Παρασκευής είναι ο τόπος όπου ξαναβρισκόμαστε στο πανηγύρι. </p><p>Τα Θεοδώριανα βρίσκονται δυτικά, περίπου τέσσερα χιλιόμετρα σε ευθεία γραμμή. Από την Άρτα ο δρόμος περνά από το Βουργαρέλι, το Αθαμάνιο και τα Κάψαλα. </p></div>
 <div class="chapters">
-<button type="button" class="shot" aria-expanded="false" aria-controls="leaf0"><img loading="lazy" src="neo/t1.webp" width="760" height="640" alt=""><span class="cap"><span class="h3">Το Κλεφτοχώρι</span><span class="plus" aria-hidden="true"></span></span></button>
+<button type="button" class="shot" aria-expanded="false" aria-controls="leaf0"><img loading="lazy" src="neo/t1b.webp" width="760" height="640" alt=""><span class="cap"><span class="h3">Το Κλεφτοχώρι</span><span class="plus" aria-hidden="true"></span></span></button>
 <div class="leaf" id="leaf0" hidden><h4 class="caps">Το Κλεφτοχώρι</h4><p>Παλιά το Σκαρπάρι το έλεγαν Κλεφτοχώρι. Ήταν δύσκολο να φτάσει κανείς ως εδώ και οι κλεφταρματολοί της περιοχής έβρισκαν καταφύγιο. Για ένα διάστημα είχαν εδώ τα λημέρια τους οι Κατσαντωναίοι.</p><p>Μετά το 1912 κρύφτηκαν στο χωριό οι Τσεκουραίοι, ληστές από το Μυρόφυλλο. Οι χωροφύλακες έπιασαν τον Νίκο Κουτσούκη με την κατηγορία ότι τους έκρυβε και τους τάιζε. Το δικαστήριο στο Μεσολόγγι τον αθώωσε και γύρισε στο Σκαρπάρι με τα πόδια.</p><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
 <button type="button" class="shot" aria-expanded="false" aria-controls="leaf1"><img loading="lazy" src="neo/t2.webp" width="760" height="640" alt=""><span class="cap"><span class="h3">Χωράφια, κοπάδια και πέστροφες</span><span class="plus" aria-hidden="true"></span></span></button>
-<div class="leaf" id="leaf1" hidden><h4 class="caps">Χωράφια, κοπάδια και πέστροφες</h4><p>Το χώμα είναι εύφορο. Οι κάτοικοι έσπερναν καλαμπόκι, σιτάρι, φασόλια, φακές, ρεβίθια, πατάτες και ντομάτες και είχαν μεγάλα κοπάδια με γίδια, πρόβατα και αγελάδες. Τον χειμώνα κατέβαζαν εδώ τα κοπάδια τους και πολλοί Θεοδωριανίτες, γιατί το κλίμα είναι πιο ζεστό και πέφτει λίγο χιόνι.</p><p>Ψάρευαν πέστροφες στον Αχελώο και στον Γκούρα. Τα παιδιά ήξεραν το σημείο όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Ανάμεσα στα χαλίκια ζούσαν και χέλια.</p><p>Το νερό για το χωριό ερχόταν με αυλάκι από τον Ποτιστή. Σήμερα το αυλάκι είναι σκεπασμένο.</p><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
+<div class="leaf" id="leaf1" hidden><h4 class="caps">Χωράφια, κοπάδια και πέστροφες</h4><p>Το χώμα είναι εύφορο. Οι κάτοικοι έσπερναν καλαμπόκι, σιτάρι, φασόλια, φακές, ρεβίθια, πατάτες και ντομάτες και είχαν μεγάλα κοπάδια με γίδια, πρόβατα και αγελάδες. Τον χειμώνα κατέβαζαν εδώ τα κοπάδια τους και πολλοί Θεοδωριανίτες, γιατί το κλίμα είναι πιο ζεστό και πέφτει λίγο χιόνι.</p><p>Ψάρευαν πέστροφες στον Αχελώο και στην Γκούρα. Τα παιδιά ήξεραν το σημείο όπου μια μεγάλη πηγή έβγαινε χαμηλά στην όχθη του Αχελώου. Ανάμεσα στα χαλίκια ζούσαν και χέλια.</p><p>Το νερό για το χωριό ερχόταν με αυλάκι από τον Ποτιστή. Σήμερα το αυλάκι είναι σκεπασμένο.</p><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
 <button type="button" class="shot" aria-expanded="false" aria-controls="leaf2"><img loading="lazy" src="neo/t3.webp" width="760" height="640" alt=""><span class="cap"><span class="h3">Ο νερόμυλος και οι χελώνες-φαντάσματα</span><span class="plus" aria-hidden="true"></span></span></button>
-<div class="leaf" id="leaf2" hidden><h4 class="caps">Ο νερόμυλος και οι χελώνες-φαντάσματα</h4><p>Κοντά στη σμίξη του Γκούρα με τον Αχελώο δούλευε νερόμυλος με νεροτριβές και μαντάνια. Εκεί άλεθαν το σιτάρι και το καλαμπόκι τους και οι Θεοδωριανίτες, πριν φτιάξουν δικούς τους μύλους. Γύρω στο 1926 τον κατέστρεψε μια μεγάλη κατεβασιά του Γκούρα. Τον ξανάχτισαν πίσω από την Αγία Παρασκευή τα αδέλφια Σταύρος και Γιώργος Κουτσούκης. Τα ερείπιά του υπάρχουν ακόμα.</p><p>Τον μύλο τον είχε κάποτε ο Μάρκος Γαλάνης και ο Νίκος Κουτσούκης ήθελε να τον πάρει. Μια νύχτα έδεσε δύο χελώνες δίπλα στην εκκλησία, κόλλησε κεριά στο καβούκι τους και τα άναψε. Ύστερα πήγε στον Μάρκο και του είπε ότι γύρω από την εκκλησιά τριγυρίζουν φαντάσματα. Πήγαν μαζί στον μύλο, ο Μάρκος είδε τα φώτα να κουνιούνται και τρόμαξε. Του πούλησε τον μύλο κι έφυγε για τους Σελλάδες της Άρτας.</p><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
+<div class="leaf" id="leaf2" hidden><h4 class="caps">Ο νερόμυλος και οι χελώνες-φαντάσματα</h4><p>Κοντά στη σμίξη της Γκούρας με τον Αχελώο δούλευε νερόμυλος με νεροτριβές και μαντάνια. Εκεί άλεθαν το σιτάρι και το καλαμπόκι τους και οι Θεοδωριανίτες, πριν φτιάξουν δικούς τους μύλους. Γύρω στο 1926 τον κατέστρεψε μια μεγάλη κατεβασιά της Γκούρας. Τον ξανάχτισαν πίσω από την Αγία Παρασκευή τα αδέλφια Σταύρος και Γιώργος Κουτσούκης. Τα ερείπιά του υπάρχουν ακόμα.</p><p>Τον μύλο τον είχε κάποτε ο Μάρκος Γαλάνης και ο Νίκος Κουτσούκης ήθελε να τον πάρει. Μια νύχτα έδεσε δύο χελώνες δίπλα στην εκκλησία, κόλλησε κεριά στο καβούκι τους και τα άναψε. Ύστερα πήγε στον Μάρκο και του είπε ότι γύρω από την εκκλησιά τριγυρίζουν φαντάσματα. Πήγαν μαζί στον μύλο, ο Μάρκος είδε τα φώτα να κουνιούνται και τρόμαξε. Του πούλησε τον μύλο κι έφυγε για τους Σελλάδες της Άρτας.</p><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
 <button type="button" class="shot" aria-expanded="false" aria-controls="leaf3"><img loading="lazy" src="neo/t4.webp" width="760" height="640" alt=""><span class="cap"><span class="h3">Τα παλιά περάσματα</span><span class="plus" aria-hidden="true"></span></span></button>
-<div class="leaf" id="leaf3" hidden><h4 class="caps">Τα παλιά περάσματα</h4><p>Το χωριό ήταν αποκομμένο. Προς τη Θεσσαλία είχε τον Αχελώο, προς τα Θεοδώριανα τον Γκούρα και προς τα Κάψαλα και το Αθαμάνιο την απόκρημνη Σκάλα του Κουρλίγκα. Η Σκάλα πήρε το όνομά της από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο της περιοχής. Ληστές τον λήστεψαν και τον σκότωσαν στην καλύβα του.</p><p>Τη γέφυρα στον Γκούρα την έπαιρνε συχνά το ποτάμι με τα ορμητικά νερά. Οι κάτοικοι του Σκαρπαρίου την έφτιαχναν ξανά κάθε χρόνο για το πανηγύρι της Αγίας Κυριακής. Το ξύλινο πέρασμα το έλεγαν Λισιά.</p><p>Το μονοπάτι για τα Θεοδώριανα πήγαινε δίπλα στον Γκούρα, ακολουθούσε για λίγο το φαράγγι της Αγίας Τριάδας και ανέβαινε από τα Πλάγια. Εκεί που τελειώνει το φαράγγι είναι τα Καραχαλέικα, μια μικρή ομάδα σπιτιών. Ήταν δύσβατο και επικίνδυνο. Σήμερα έχει εγκαταλειφθεί.</p><figure class="old-photo"><img loading="lazy" src="assets/syrmatogefyra.webp" width="944" height="638" alt="Άνδρας περνά τον Αχελώο πάνω στη συρματογέφυρα, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Η συρματογέφυρα στον Αχελώο, από το Σκαρπάρι προς την Κορυφή. Το 1992 έγινε στη θέση της η σημερινή γέφυρα.</figcaption></figure><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
-<button type="button" class="shot" aria-expanded="false" aria-controls="leaf4"><img loading="lazy" src="neo/t5.webp" width="760" height="640" alt=""><span class="cap"><span class="h3">Το σχολείο</span><span class="plus" aria-hidden="true"></span></span></button>
+<div class="leaf" id="leaf3" hidden><h4 class="caps">Τα παλιά περάσματα</h4><p>Το χωριό ήταν αποκομμένο. Προς τη Θεσσαλία είχε τον Αχελώο, προς τα Θεοδώριανα την Γκούρα και προς τα Κάψαλα και το Αθαμάνιο την απόκρημνη Σκάλα του Κουρλίγκα. Η Σκάλα πήρε το όνομά της από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο της περιοχής. Ληστές τον λήστεψαν και τον σκότωσαν στην καλύβα του.</p><p>Τη γέφυρα στην Γκούρα την έπαιρνε συχνά το ποτάμι με τα ορμητικά νερά. Οι κάτοικοι του Σκαρπαρίου την έφτιαχναν ξανά κάθε χρόνο για το πανηγύρι της Αγίας Κυριακής. Το ξύλινο πέρασμα το έλεγαν Λισιά.</p><p>Το μονοπάτι για τα Θεοδώριανα πήγαινε δίπλα στην Γκούρα, ακολουθούσε για λίγο το φαράγγι της Αγίας Τριάδας και ανέβαινε από τα Πλάγια. Εκεί που τελειώνει το φαράγγι είναι τα Καραχαλέικα, μια μικρή ομάδα σπιτιών. Ήταν δύσβατο και επικίνδυνο. Σήμερα έχει εγκαταλειφθεί.</p><figure class="old-photo"><img loading="lazy" src="assets/syrmatogefyra.webp" width="944" height="638" alt="Άνδρας περνά τον Αχελώο πάνω στη συρματογέφυρα, παλιά ασπρόμαυρη φωτογραφία"><figcaption>Η συρματογέφυρα στον Αχελώο, από το Σκαρπάρι προς την Κορυφή. Το 1992 έγινε στη θέση της η σημερινή γέφυρα.</figcaption></figure><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
+<button type="button" class="shot" aria-expanded="false" aria-controls="leaf4"><img loading="lazy" src="neo/t5b.webp" width="760" height="640" alt=""><span class="cap"><span class="h3">Το σχολείο</span><span class="plus" aria-hidden="true"></span></span></button>
 <div class="leaf" id="leaf4" hidden><h4 class="caps">Το σχολείο</h4><p>Ως το 1956 τα παιδιά πήγαιναν σχολείο στα Κάψαλα, στο Καπρό και στη Λαφίνα. Εκείνη τη χρονιά άνοιξε σχολείο και στο Σκαρπάρι, με 30 μαθητές. Στεγάστηκε στο υπόγειο του σπιτιού του Κώστα Κουτσούκη, που το έδωσε δωρεάν. Το 1957–58 χτίστηκε το διδακτήριο με χρήματα του κράτους. Οι κάτοικοι πρόσφεραν υλικά και δουλειά.</p><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
 <button type="button" class="shot" aria-expanded="false" aria-controls="leaf5"><img loading="lazy" src="neo/t6.webp" width="760" height="640" alt=""><span class="cap"><span class="h3">Η Αγία Παρασκευή και το πανηγύρι</span><span class="plus" aria-hidden="true"></span></span></button>
 <div class="leaf" id="leaf5" hidden><h4 class="caps">Η Αγία Παρασκευή και το πανηγύρι</h4><p>Το εκκλησάκι το έχτισαν οι πρώτοι κάτοικοι του χωριού. Στην αυλή του γίνεται το πανηγύρι.</p><p>Κοντά στο σμίξιμο των δύο ποταμών ήταν το καφενείο κάτω από τα πλατάνια. Οι ταξιδιώτες του δρόμου Άρτας–Τρικάλων σταματούσαν εκεί για φρέσκια πέστροφα. Στο χωριό ο κόσμος μαζευόταν παλιά στο μαγαζί του Κώστα Κουτσούκη και αργότερα στου Ανδρέα Κόνιαρη.</p><button type="button" class="btn o" data-close>Κλείσιμο</button></div>
@@ -101,14 +98,14 @@
 <section class="slim sec" id="history" style="padding-top:20px"><div class="head"><p class="pre" style="color:var(--stone)">Χρονολόγιο</p><h2 class="thin" style="margin-top:12px">Από τα χειμαδιά στον αμαξιτό δρόμο</h2></div>
 <div class="line">
 <div><div class="when">Γύρω στο 1866</div><div><h3 class="caps">Ο βρος του Μακρή</h3><p>Ο Γιώργος Μακρής ήταν από τους πρώτους που έμειναν μόνιμα στο Σκαρπάρι και οι Τούρκοι τον είχαν ορίσει τοποτηρητή. Οι παλιοί διηγούνται ότι θέλησε να πουλήσει το Σκαρπάρι στους Αθαμανιώτες. Οι Θεοδωριανίτες το έμαθαν, κατέβηκαν οπλισμένοι και τον έπνιξαν στον Αχελώο. Το σημείο λέγεται από τότε «ο βρος του Μακρή».</p></div></div>
-<div><div class="when">Γύρω στο 1926</div><div><h3 class="caps">Η κατεβασιά</h3><p>Ο Γκούρας φούσκωσε και κατέστρεψε τον νερόμυλο με τις νεροτριβές, κοντά στη σμίξη.</p></div></div>
+<div><div class="when">Γύρω στο 1926</div><div><h3 class="caps">Η κατεβασιά</h3><p>Η Γκούρα φούσκωσε και κατέστρεψε τον νερόμυλο με τις νεροτριβές, κοντά στη σμίξη.</p></div></div>
 <div><div class="when">1940</div><div><h3 class="caps">Οικισμός της Κοινότητας Θεοδωριάνων</h3><p>Το Σκαρπάρι αναγνωρίστηκε ως οικισμός και μπήκε στην Κοινότητα Θεοδωριάνων.</p></div></div>
 <div><div class="when">1956</div><div><h3 class="caps">Το πρώτο σχολείο</h3><p>Άνοιξε με 30 μαθητές στο υπόγειο ενός σπιτιού. Δύο χρόνια αργότερα το χωριό είχε δικό του διδακτήριο.</p></div></div>
 <div><div class="when">1965–1985</div><div><h3 class="caps">Τηλέφωνο, ρεύμα και δρόμος</h3><p>Το τηλέφωνο ήρθε το 1965. Το ρεύμα της ΔΕΗ έφτασε το 1981–82. Το 1985 ενώθηκε με δρόμο με τα Θεοδώριανα.</p></div></div>
 <div><div class="when">1992</div><div><h3 class="caps">Η γέφυρα προς την Κορυφή</h3><p>Η παλιά συρματογέφυρα στον Αχελώο έδωσε τη θέση της στη σημερινή γέφυρα.</p></div></div>
 <div><div class="when">2009</div><div><h3 class="caps">Τρία ζωγραφισμένα δέντρα</h3><p>Το φθινόπωρο μια άγνωστη ζωγράφος στόλισε τα τσιμεντένια στοιχεία του δρόμου με τρία γυμνά δέντρα. Την άνοιξη τους πρόσθεσε φύλλα και λουλούδια.</p></div></div>
 <div><div class="when">2010</div><div><h3 class="caps">Δήμος Κεντρικών Τζουμέρκων</h3><p>Ο οικισμός εντάσσεται στον νέο Δήμο με το ΦΕΚ 87 Α΄ της 7ης Ιουνίου.</p></div></div>
-<div><div class="when">6 Δεκεμβρίου 2026</div><div><h3 class="caps">Ο Σύλλογός μας</h3><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου. <button class="link" onclick="switchPage('announcements')">Η ανακοίνωση</button></p></div></div>
+<div><div class="when">6 Δεκεμβρίου 2026</div><div><h3 class="caps">Ο Σύλλογός μας</h3><p>Στους Αγίους Αναργύρους Άρτας πραγματοποιήθηκε η ιδρυτική συνέλευση του Συλλόγου.</p></div></div>
 </div></section>
 
 <section id="tour" aria-labelledby="tour-heading"><div class="wrap">
@@ -134,20 +131,15 @@
 <div id="wd-feedback" role="status"></div>
 <div id="wd-actions"><span id="wd-source" hidden></span><button type="button" id="wd-next" hidden></button></div>
 </div></div>
-<details id="wd-book"><summary class="caps">Μικρό λεξικό · 17 λέξεις</summary><p>Οι τύποι και οι σημασίες διαφέρουν από χωριό σε χωριό.</p><dl id="wd-list"></dl></details>
+<details id="wd-book"><summary class="caps">Μικρό λεξικό, 17 λέξεις</summary><p>Οι τύποι και οι σημασίες διαφέρουν από χωριό σε χωριό.</p><dl id="wd-list"></dl></details>
 </section>
 
-<section id="club"><div class="wrap"><h2 class="thin">Ο Σύλλογός μας</h2>
-<img class="banner" loading="lazy" src="assets/syllogos-banner.webp" width="2576" height="1104" alt="Πολιτιστικός και Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας: το ποτάμι, η γέφυρα, ο πλάτανος, η εκκλησία και τα βουνά"></div>
-<div class="slim rows">
-<div><img loading="lazy" src="neo/s1.webp" width="180" height="135" alt=""><div><time datetime="2026-12-06">6 Δεκεμβρίου 2026</time><h3 class="caps">Ιδρυτική Συνέλευση</h3><p>Δείτε την επίσημη ανακοίνωση για την έγκριση του Καταστατικού, την υπογραφή της Ιδρυτικής Πράξης και τα πρώτα βήματα του Συλλόγου μας.</p></div><div class="side"><a class="link" href="#printable-announcement">Ανάγνωση Εγγράφου</a></div></div>
-<div><img loading="lazy" src="neo/s2.webp" width="180" height="135" alt=""><div><small>Διοικούσα Επιτροπή</small><h3 class="caps">Προσωρινό Δ.Σ.</h3><p>Γνωρίστε τα πέντε μέλη της Προσωρινής Διοικούσας Επιτροπής που ανέλαβαν την οργάνωση και εκπροσώπηση του Συλλόγου.</p></div><div class="side"><button class="link" type="button" onclick="switchPage('board')">Προβολή Μελών Δ.Σ.</button></div></div>
-</div></section>
 </main>
 
 <section id="page-announcements" class="page-section hidden">
 <div class="cover"><img src="neo/b-news.webp" width="1920" height="640" alt="" loading="lazy"><div><p class="pre">Επίσημο Αρχείο Συλλόγου</p><h2>Ανακοινώσεις</h2></div></div>
 <div class="wrap page">
+<article class="stone fbbar no-print" id="facebook"><img src="assets/syllogos-logo.webp" width="92" height="92" alt="" loading="lazy"><div><time datetime="2026-12-26">26 Δεκεμβρίου 2026</time><h2>Η ομάδα μας στο Facebook</h2><p>Δημιουργήθηκε η σελίδα του Συλλόγου στο Facebook. Ακολουθήστε μας για νέα, ανακοινώσεις και φωτογραφίες από το Σκαρπάρι.</p></div><a class="btn w" href="https://www.facebook.com/profile.php?id=61597957234312" target="_blank" rel="noopener">Βρείτε μας στο Facebook</a></article>
 <article id="christmas-announcement">
 <header class="art-head"><time datetime="2026-12-22">22 Δεκεμβρίου 2026</time><h2>Το Σκαρπάρι φόρεσε τα γιορτινά του!</h2><p>Στολισμός χριστουγεννιάτικου δέντρου στο Σκαρπάρι Άρτας</p></header>
 <div class="xmas">
@@ -177,7 +169,7 @@
 </article>
 
 <article id="printable-announcement" class="founding">
-<header class="art-head"><p class="date">Ανακοίνωση Ιδρυτικής Συνέλευσης &bull; 6 Δεκεμβρίου 2026</p><h2>Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας</h2></header>
+<header class="art-head"><p class="date">Ανακοίνωση Ιδρυτικής Συνέλευσης, 6 Δεκεμβρίου 2026</p><h2>Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας</h2></header>
 <div class="letter">
 <p class="hello">Αγαπητά ιδρυτικά μέλη,</p>
 <p>Με μεγάλη χαρά και ενθουσιασμό σας ενημερώνουμε ότι η Ιδρυτική Συνέλευση του συλλόγου <strong>«ΠΟΛΙΤΙΣΤΙΚΟΣ &amp; ΕΞΩΡΑΪΣΤΙΚΟΣ ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ ΑΡΤΑΣ»</strong>, που πραγματοποιήθηκε στις <strong>6/12/2026</strong>, στους Αγίους Αναργύρους Άρτας, ολοκληρώθηκε με απόλυτη επιτυχία!</p>
@@ -204,16 +196,15 @@
 </section>
 
 <section id="page-board" class="page-section hidden">
-<div class="cover"><img src="neo/b-board.webp" width="1920" height="640" alt="" loading="lazy"><div><p class="pre">Ιδρυτική Συνέλευση 6 Δεκεμβρίου 2026</p><h2>Προσωρινό Διοικητικό Συμβούλιο</h2></div></div>
+<div class="cover"><img src="neo/b-board2.webp" width="1920" height="640" alt="" loading="lazy"><div><p class="pre">Ιδρυτική Συνέλευση 6 Δεκεμβρίου 2026</p><h2>Προσωρινό Διοικητικό Συμβούλιο</h2></div></div>
 <div class="wrap page">
-<div class="board-top"><p>Η πενταμελής Προσωρινή Διοικούσα Επιτροπή που συγκροτήθηκε ομόφωνα κατά την Ιδρυτική Συνέλευση του Πολιτιστικού &amp; Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας.</p>
-<button type="button" id="toggle-edit-bios-btn" class="btn o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span id="edit-bios-label">Επεξεργασία Βιογραφικών</span></button></div>
+<div class="board-top"><p>Η πενταμελής Προσωρινή Διοικούσα Επιτροπή που συγκροτήθηκε ομόφωνα κατά την Ιδρυτική Συνέλευση του Πολιτιστικού &amp; Εξωραϊστικού Συλλόγου Σκαρπαρίου Άρτας.</p></div>
 <div id="board-grid"></div>
-<div class="note"><p>Μπορείτε να προσαρμόσετε ή να εμπλουτίσετε τα σύντομα βιογραφικά των μελών πατώντας «Επεξεργασία Βιογραφικών». Οι αλλαγές αποθηκεύονται αυτόματα στον φυλλομετρητή σας.</p><button type="button" class="btn" onclick="switchPage('announcements');document.getElementById('printable-announcement').scrollIntoView()">Ανακοίνωση Ιδρυτικής Συνέλευσης</button></div>
+<img class="banner end" loading="lazy" src="neo/drawing.webp" width="1788" height="766" alt="Πολιτιστικός και Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας: το ποτάμι, η γέφυρα, ο πλάτανος, η εκκλησία και τα βουνά">
 </div></section>
 
 <section id="page-events" class="page-section hidden">
-<div class="cover"><img src="neo/b-events.webp" width="1920" height="640" alt="" loading="lazy"><div><h2>Δράσεις</h2></div></div>
+<div class="cover"><img src="neo/b-events2.webp" width="1920" height="640" alt="" loading="lazy"><div><h2>Δράσεις</h2></div></div>
 <div class="wrap page"><div class="soon"><p class="thin">Θα ανακοινωθούν.</p></div></div></section>
 
 <section id="page-families" class="page-section hidden">
@@ -250,10 +241,9 @@
 <div class="foot-main"><div class="wrap foot-grid">
 <div class="foot-brand"><img src="assets/syllogos-logo.webp" width="86" height="86" alt="Έμβλημα του Συλλόγου Σκαρπαρίου" loading="lazy"><div><h3 class="caps">Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας</h3><p>Σκαρπάρι Θεοδωριάνων, Δήμος Κεντρικών Τζουμέρκων, Άρτα.</p></div></div>
 <div><h4>Πλοήγηση</h4><ul>
-<li><button type="button" onclick="switchPage('home')">Αρχική &amp; Το Χωριό</button></li><li><button type="button" onclick="switchPage('families')">Οικογένειες</button></li><li><a href="#christmas-announcement">Στολισμός δέντρου</a></li><li><a href="#printable-announcement">Ανακοίνωση 6/12/2026</a></li><li><button type="button" onclick="switchPage('board')">Προσωρινό Δ.Σ.</button></li><li><button type="button" onclick="switchPage('events')">Δράσεις</button></li><li><button type="button" onclick="switchPage('contact')">Επικοινωνία &amp; Εγγραφή</button></li></ul></div>
-<div><h4>Σύνδεση &amp; Ενημέρωση</h4><p style="font-size:15.5px;margin-bottom:14px">Ακολουθήστε τις ανακοινώσεις του Συλλόγου μας για το Σκαρπάρι Άρτας.</p><button class="link" onclick="switchPage('announcements')">Ανακοινώσεις Συλλόγου</button></div>
+<li><button type="button" onclick="switchPage('home')">Αρχική &amp; Το Χωριό</button></li><li><button type="button" onclick="switchPage('families')">Οικογένειες</button></li><li><button type="button" onclick="switchPage('board')">Προσωρινό Δ.Σ.</button></li><li><button type="button" onclick="switchPage('events')">Δράσεις</button></li><li><button type="button" onclick="switchPage('contact')">Επικοινωνία &amp; Εγγραφή</button></li></ul></div>
 </div></div>
-<div class="foot-end"><span>&copy; 2026–2027 Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας.</span><span>Σκαρπάρι Άρτας &bull; Ήπειρος</span></div>
+<div class="foot-end"><span>&copy; 2026–2027 Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας.</span><span>Σκαρπάρι Άρτας, Ήπειρος</span></div>
 </footer>
 
 <dialog id="album-dialog" aria-labelledby="album-title"><div class="viewer">
@@ -262,7 +252,7 @@
 <div class="view-foot"><button id="back-item" aria-label="Προηγούμενο" type="button">←</button><div aria-live="polite"><h3 id="album-title"></h3><span id="media-source"></span></div><button id="next-item" aria-label="Επόμενο" type="button">→</button></div>
 </div></dialog>
 <div id="toast-notification" class="hidden no-print" role="status"><span id="toast-message">Η ενέργεια ολοκληρώθηκε!</span></div>
-<script defer src="neo/site.js?v=1"></script>
+<script defer src="neo/site.js?v=2"></script>
 <script defer src="flight/film-data.js?v=5"></script>
 <script defer src="flight/film.js?v=23"></script>
 </body></html>
