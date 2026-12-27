@@ -102,7 +102,7 @@ a{color:inherit;text-decoration:none}
 .icons>*:hover{color:var(--navy)}
 
 /* ---------- ταινία του αετού ---------- */
-#flight{height:min(calc(100svh - 68px),780px)!important;min-height:480px;margin-bottom:34px;background:#1d3550!important;--thread:#c4161c}
+#flight{height:min(calc(100svh - 68px),780px)!important;min-height:480px;background:#1d3550!important;--thread:#c4161c}
 #flight .fl-bar{background:#fff;color:var(--navy);box-shadow:none;border-bottom:1px solid var(--hair)}
 #flight .fl-bar button{font:750 12.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
 #flight .fl-bar button:hover{color:var(--stone)}
@@ -110,23 +110,15 @@ a{color:inherit;text-decoration:none}
 #flight #fl-go.arrived:hover{background:var(--deep);color:#fff}
 #fl-line .ground{fill:#e9e6e0!important}#fl-line .peak{fill:#dedad2!important}#fl-line text{fill:var(--ink)!important}#fl-line .last{fill:var(--navy)!important}
 
-/* ---------- νέα ---------- */
-.news{display:grid;grid-template-columns:750fr 403fr;gap:32px;padding-bottom:104px}
-.news .shot{min-height:474px}
-.news .shot:before{background:rgba(42,45,86,.6)}.news .shot:hover:before{opacity:.86}
-.news .cap{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:34px}
-.news .cap p{max-width:29em;line-height:1.6}
-.news time{font:700 12.5px/1.4 var(--sans);letter-spacing:.15em;text-transform:uppercase}
-.news .go{border:0;display:flex;flex-direction:column;align-items:center;gap:12px;margin:4px 0 0}
+/* ---------- πλαίσια ---------- */
 .plus{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:4px double #fff;transition:transform .3s}
 .plus:before{content:'';width:14px;height:14px;background:linear-gradient(#fff 0 0) center/100% 1.6px no-repeat,linear-gradient(#fff 0 0) center/1.6px 100% no-repeat}
 .shot:hover .plus{transform:rotate(90deg)}
 .stone{position:relative;isolation:isolate;overflow:hidden;background:var(--stone);color:#fff}
 .stone:before{content:'';position:absolute;inset:-6% -30% -10% -4%;background:url(contours.svg) center/cover;opacity:.2;z-index:-1}
-.fbbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:40px 34px}
-.fbbox img{width:92px;height:92px;border-radius:50%;background:#fff}
-.fbbox h3{font:300 clamp(25px,2.4vw,33px)/1.25 var(--sans);letter-spacing:-.01em}
-.fbbox .btn{align-self:stretch;margin-top:8px}
+.fbbar{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:30px;padding:32px 38px;margin-bottom:84px}
+.fbbar img{width:92px;height:92px;border-radius:50%;background:#fff}
+.fbbar time{font:600 14px/1.5 var(--sans)}.fbbar h2{font:300 clamp(23px,2.2vw,30px)/1.25 var(--sans);letter-spacing:-.01em;margin:2px 0 6px}.fbbar p{font-size:16px;line-height:1.6;max-width:36em}
 
 /* ---------- το χωριό ---------- */
 .sec{padding:104px 0}
@@ -226,16 +218,7 @@ a{color:inherit;text-decoration:none}
 #wd-list>div{border-top:1px solid var(--hair);padding:14px 0}
 #wd-list dt{font:italic 600 23px/1.4 var(--serif);color:var(--navy)}#wd-list dd{font-size:15.5px;line-height:1.65}
 
-/* ---------- ο Σύλλογος ---------- */
-#club{padding:0 0 110px}
-#club .thin{text-align:center;margin-bottom:40px}
-.banner{width:100%;height:auto}
-.rows{margin-top:34px}
-.rows>div{display:grid;grid-template-columns:180px minmax(0,1fr) 230px;gap:16px 48px;padding:40px 0;border-bottom:1px solid var(--hair);align-items:start}
-.rows img{width:180px;height:135px;object-fit:cover}
-.rows time,.rows small{display:block;font:600 14px/1.5 var(--sans);color:var(--stone);margin-bottom:6px}
-.rows p{margin-top:10px}
-.rows .side{padding-top:28px}
+.banner{width:100%;height:auto}.banner.end{margin-top:54px}
 
 /* ---------- εσωτερικές σελίδες ---------- */
 .cover{position:relative;height:clamp(380px,37vw,470px);display:grid;place-items:center;color:#fff;isolation:isolate;background:#3b4a5e;overflow:hidden}
@@ -274,8 +257,6 @@ a{color:inherit;text-decoration:none}
 .member:first-child .ini{background:var(--navy)}
 .member .role{font:300 21px/1.3 var(--sans);color:var(--stone)}.member .caps{margin:6px 0 2px}
 .member .bio{margin-top:16px;font-size:16px;line-height:1.7}.member .foot{margin-top:16px;font-size:13.5px;color:#767780}
-.member textarea{width:100%;margin-top:8px}
-.note{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:44px;background:var(--mist);padding:28px 34px}.note p{max-width:44em;font-size:15.5px}.note .btn{flex:none}
 .soon{text-align:center;padding:40px 0 60px}
 #families .old-photo{width:min(420px,100%);margin:64px auto 0;text-align:center}
 #families .thin{text-align:center;margin-bottom:44px}
@@ -303,7 +284,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);outline-of
 
 /* ---------- κάτω μέρος ---------- */
 .foot-main{border-top:1px solid var(--hair);padding:58px 0 50px}
-.foot-grid{display:grid;grid-template-columns:5fr 4fr 3fr;gap:44px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 90px}
 .foot-brand{display:flex;gap:20px;align-items:flex-start}.foot-brand img{width:86px;height:86px;border-radius:50%}
 .foot-brand .caps{font-size:16px}.foot-brand p{margin-top:8px;font-size:15.5px}
 .foot-main h4{font:300 23px/1.3 var(--sans);color:var(--stone);margin-bottom:14px}
@@ -335,13 +316,11 @@ body:has(dialog[open]){overflow:hidden}
 #mobile-menu>button:after,#mobile-menu summary:after{right:auto;width:44px;bottom:-1px}
 #explore div{position:static;box-shadow:none;padding:6px 0 10px;min-width:0}#explore div a{padding:10px 18px}
 .sig small{display:block}
-.news,.words,.contact,.xmas{grid-template-columns:1fr}.words .stone{padding:44px 34px}
+.words,.contact,.xmas{grid-template-columns:1fr}.words .stone{padding:44px 34px}
 .chapters{grid-template-columns:1fr 1fr;gap:22px}
 .foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}
 #wx-data{flex-direction:column;align-items:stretch;gap:18px}#wx-now{justify-content:center}
-.rows>div{grid-template-columns:150px 1fr;gap:12px 28px}.rows img{width:150px;height:112px}.rows .side{grid-column:2;padding:0}
 .member{flex-basis:calc(50% - 16px)}
-.note{flex-direction:column;align-items:flex-start}
 #tree{max-width:460px;margin:auto}
 #tree .sons{grid-template-columns:1fr;gap:38px}
 #tree .row{grid-template-columns:1fr;margin-top:36px;gap:26px;padding-left:18px}
@@ -358,18 +337,16 @@ body{font-size:16.5px}
 .walk{grid-template-columns:1fr;padding:72px 0 60px;gap:18px}.walk h2.thin{margin-bottom:24px}.walk .above{height:360px}.walk .big{height:300px}.walk .txt{padding:26px 0 0}
 .icons{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
 #flight{height:min(calc(100svh - 68px),620px)!important}
-.news{gap:18px;padding-bottom:72px}.news .shot{min-height:430px}
 .sec{padding:74px 0}.chapters{grid-template-columns:1fr;gap:16px;margin-top:40px}.chapters .shot{height:220px}.leaf{padding:30px 20px 34px}
 .line>div{grid-template-columns:1fr;gap:8px;padding:26px 0}
 #tour{padding:74px 0 40px}.area-tabs{display:grid;grid-template-columns:1fr 1fr}.area-tabs button{padding:11px 8px}#tour-map{min-height:500px;height:72svh;margin-inline:-18px}
 #weather{padding-bottom:72px}#wx-now{gap:14px;flex-wrap:wrap}#wx-days{font-size:12.5px}
 .words{gap:0}.words .stone{padding:38px 24px}#word-card{min-height:0}#wd-options,#wd-list{grid-template-columns:1fr}
-#club{padding-bottom:74px}.rows>div{grid-template-columns:1fr;padding:30px 0}.rows .side{grid-column:auto}.rows img{width:100%;height:190px}
 .page{padding:52px 0 76px}.cover{height:340px}.cover>div{padding-top:126px}.cover h2{letter-spacing:.06em}
 .tools{flex-direction:column}.tools .btn{width:100%}
 .christmas-grid{grid-template-columns:1fr 1fr;gap:10px}.christmas-grid button:last-child{grid-column:1/-1;aspect-ratio:16/8}
 .crew{padding:20px 18px;margin-left:-26px}.crew dl>div,.two{grid-template-columns:1fr}
-.member{flex-basis:100%}.note{padding:24px 20px}
+.member{flex-basis:100%}.fbbar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:18px;padding:32px 22px;margin-bottom:60px}.fbbar .btn{width:100%}
 .foot-grid{grid-template-columns:1fr;gap:34px}.foot-end{padding:18px}
 }
 /* χαμηλές οθόνες (μικρά laptop) */

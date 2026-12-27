@@ -1,56 +1,18 @@
 /* Σκαρπάρι Άρτας: λειτουργίες της σελίδας */
-window.skarpariStops=[["Περδικόβρυση",39.4018,21.255,"","Εδώ έρχονταν οι πέρδικες για να πιουν νερό, γι’ αυτό λέγεται Περδικόβρυση."],["Κομπλούλα",39.4089,21.2495,"Κορομυλουλιά","Πήρε το όνομά της από τις άγριες κορομηλιές που φύτρωναν εκεί."],["Πηγαδούλα",39.4098,21.24645,"","Λέγεται έτσι γιατί εκεί πηγάζει νερό."],["Ξέρακας",39.411,21.2351,"","Η κορυφή είναι γυμνή, χωρίς βλάστηση, γι’ αυτό λέγεται Ξέρακας."],["Φτέρη",39.4092,21.239,"","Η ράχη είναι γεμάτη φτέρες, γι’ αυτό λέγεται Φτέρη."],["Σελιό",39.4165,21.255,"","Όταν οι Σουλιώτες έφυγαν κυνηγημένοι από τον Αλή Πασά, οι Ηπειρώτες ονόμασαν τον τόπο Σελιό, επειδή οι κάτοικοί του ήταν από το Σούλι."],["Αβζιάς",39.4107,21.2603,"","Κατά την παράδοση, το όνομα προέρχεται από τις φωλιές των ασβών που υπήρχαν εκεί."],["Τσιούμα",39.4132,21.2604,"","Λέγεται έτσι επειδή το έδαφος σχηματίζει μυτερή, κωνική κορυφή."],["Κρανιές",39.40842,21.25924,"","Λέγεται έτσι επειδή εκεί φύτρωναν πολλές κρανιές."],["Σπηλιά",39.42104,21.25152,"","Πλαγιά πάνω από τον Αχελώο, προς την Αγία Παρασκευή."],["Ποτιστής",39.41246,21.263,"","Από εδώ κατέβαινε με αυλάκι το νερό του χωριού, γι’ αυτό λέγεται Ποτιστής."],["Σκάλα του Κουρλίγκα",39.3984,21.2693,"","Το απόκρημνο πέρασμα προς τα Κάψαλα και το Αθαμάνιο. Πήρε το όνομά του από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο."],["Καραγιώργη",39.41466,21.26533,"εικονίσματα","Η θέση με τα εικονίσματα δίπλα στον δρόμο, νότια του χωριού."],["Βάτα",39.40606,21.26516,"","Στην πλαγιά του βουνού, πάνω από τον δρόμο προς τη σήραγγα."],["Κούτσουρα",39.40105,21.26058,"","Ψηλά στο βουνό, στη ρεματιά ανατολικά από την Περδικόβρυση."],["Δεντράκια",39.41005,21.26298,"","Στην πλαγιά ανάμεσα στον Αβζιά και τον δρόμο."],["Σμίξη",39.420965,21.260848,"","Εδώ ο Γκούρας σμίγει με τον Αχελώο, δίπλα στην Αγία Παρασκευή."],["Κακοπέτρι",39.41682,21.26549,"","Λέγεται έτσι επειδή ο τόπος είναι πετρώδης, με βράχους που προεξέχουν."],["Χιλιμόδου",39.412779,21.266965,"Χίλια μόδια","Η λωρίδα ανάμεσα στον δρόμο και τον Αχελώο, νότια του χωριού. Το μόδι ήταν παλιό μέτρο για τα σιτηρά."],["Ο βρός του Μακρή",39.41106,21.26726,"","Στη στροφή του Αχελώου, νότια από τη Χιλιμόδου."],["Ποτιστικό",39.40867,21.26994,"","Στο δάσος ανάμεσα στον δρόμο και τον Αχελώο."]];
+window.skarpariStops=[["Περδικόβρυση",39.4018,21.255,"","Εδώ έρχονταν οι πέρδικες για να πιουν νερό, γι’ αυτό λέγεται Περδικόβρυση."],["Κομπλούλα",39.4089,21.2495,"Κορομυλουλιά","Πήρε το όνομά της από τις άγριες κορομηλιές που φύτρωναν εκεί."],["Πηγαδούλα",39.4098,21.24645,"","Λέγεται έτσι γιατί εκεί πηγάζει νερό."],["Ξέρακας",39.411,21.2351,"","Η κορυφή είναι γυμνή, χωρίς βλάστηση, γι’ αυτό λέγεται Ξέρακας."],["Φτέρη",39.4092,21.239,"","Η ράχη είναι γεμάτη φτέρες, γι’ αυτό λέγεται Φτέρη."],["Σελιό",39.4165,21.255,"","Όταν οι Σουλιώτες έφυγαν κυνηγημένοι από τον Αλή Πασά, οι Ηπειρώτες ονόμασαν τον τόπο Σελιό, επειδή οι κάτοικοί του ήταν από το Σούλι."],["Αβζιάς",39.4107,21.2603,"","Κατά την παράδοση, το όνομα προέρχεται από τις φωλιές των ασβών που υπήρχαν εκεί."],["Τσιούμα",39.4132,21.2604,"","Λέγεται έτσι επειδή το έδαφος σχηματίζει μυτερή, κωνική κορυφή."],["Κρανιές",39.40842,21.25924,"","Λέγεται έτσι επειδή εκεί φύτρωναν πολλές κρανιές."],["Σπηλιά",39.42104,21.25152,"","Πλαγιά πάνω από τον Αχελώο, προς την Αγία Παρασκευή."],["Ποτιστής",39.41246,21.263,"","Από εδώ κατέβαινε με αυλάκι το νερό του χωριού, γι’ αυτό λέγεται Ποτιστής."],["Σκάλα του Κουρλίγκα",39.3984,21.2693,"","Το απόκρημνο πέρασμα προς τα Κάψαλα και το Αθαμάνιο. Πήρε το όνομά του από τον μηχανικό Κουρλίγκα, που χάραξε τον πρώτο δρόμο."],["Καραγιώργη",39.41466,21.26533,"εικονίσματα","Η θέση με τα εικονίσματα δίπλα στον δρόμο, νότια του χωριού."],["Βάτα",39.40606,21.26516,"","Στην πλαγιά του βουνού, πάνω από τον δρόμο προς τη σήραγγα."],["Κούτσουρα",39.40105,21.26058,"","Ψηλά στο βουνό, στη ρεματιά ανατολικά από την Περδικόβρυση."],["Δεντράκια",39.41005,21.26298,"","Στην πλαγιά ανάμεσα στον Αβζιά και τον δρόμο."],["Σμίξη",39.420965,21.260848,"","Εδώ η Γκούρα σμίγει με τον Αχελώο, δίπλα στην Αγία Παρασκευή."],["Κακοπέτρι",39.41682,21.26549,"","Λέγεται έτσι επειδή ο τόπος είναι πετρώδης, με βράχους που προεξέχουν."],["Χιμιλοδού",39.412779,21.266965,"Χίλια μόδια","Η λωρίδα ανάμεσα στον δρόμο και τον Αχελώο, νότια του χωριού. Το μόδι ήταν παλιό μέτρο για τα σιτηρά."],["Ο βρός του Μακρή",39.41106,21.26726,"","Στη στροφή του Αχελώου, νότια από τη Χιμιλοδού."],["Ποτιστικό",39.40867,21.26994,"","Στο δάσος ανάμεσα στον δρόμο και τον Αχελώο."]];
 /* Illustrative focus rings in metres, not surveyed boundaries. */
 window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
  const r=[95,85,80,80,100,75,60,85,90,70,55,60,28,45,70,36,54,38,43,45,55][j],long=j===11?260:r; /* Σκάλα του Κουρλίγκα: μακρόστενη λωρίδα */
  return Array.from({length:48},(_,k)=>{const angle=k*Math.PI/24;return [lat+long*Math.cos(angle)/111000,lng+r*Math.sin(angle)/86000]})
 });
 
-        const defaultBoardMembers = [
-            {
-                id: 'board-1',
-                role: 'Πρόεδρος',
-                name: 'ΚΟΥΤΣΟΥΚΗΣ Βασίλειος',
-                fatherName: 'του Αθανασίου',
-                initials: 'ΚΒ',
-                bio: 'Με βαθιές ρίζες στο Σκαρπάρι Άρτας και αδιάλειπτη αγάπη για τον τόπο καταγωγής του, ανέλαβε την προεδρία της Προσωρινής Διοικούσας Επιτροπής με όραμα να ενώσει όλους τους απανταχού Σκαρπαριώτες και να αναδείξει την ιστορία, τις υποδομές και την πολιτιστική κληρονομιά του χωριού.'
-            },
-            {
-                id: 'board-2',
-                role: 'Αντιπρόεδρος',
-                name: 'ΜΑΚΡΗΣ Σωτήριος',
-                fatherName: 'του Ανδρέα',
-                initials: 'ΜΣ',
-                bio: 'Ενεργό μέλος της τοπικής κοινωνίας με έμπρακτο ενδιαφέρον για τα κοινά και την προστασία του φυσικού περιβάλλοντος της περιοχής. Συμβάλλει καθοριστικά στον συντονισμό των εξωραϊστικών παρεμβάσεων, των μονοπατιών και των καλοκαιρινών δράσεων του Συλλόγου.'
-            },
-            {
-                id: 'board-3',
-                role: 'Γενικός Γραμματέας',
-                name: 'ΚΑΤΣΟΥΔΑΣ Σπυρίδων',
-                fatherName: 'του Χαριλάου',
-                initials: 'ΚΣ',
-                bio: 'Υπεύθυνος για την οργανωτική συγκρότηση, την τήρηση των πρακτικών και την επικοινωνία του Συλλόγου. Με μεθοδικότητα και αφοσίωση φροντίζει για τις διαδικασίες σύστασης, την ενημέρωση των μελών και τον προγραμματισμό των πολιτιστικών πρωτοβουλιών.'
-            },
-            {
-                id: 'board-4',
-                role: 'Ταμίας',
-                name: 'ΚΟΥΤΣΟΥΚΗ Ευθυμία',
-                fatherName: 'του Αθανασίου',
-                initials: 'ΚΕ',
-                bio: 'Με αίσθημα ευθύνης και διαφάνειας διαχειρίζεται τους πόρους του Συλλόγου από τα πρώτα βήματα της σύστασής του, στηρίζοντας κάθε προσπάθεια που στοχεύει στην ανάπτυξη, τη φιλοξενία και τη ζωντάνια του Σκαρπαρίου Άρτας.'
-            },
-            {
-                id: 'board-5',
-                role: 'Μέλος',
-                name: 'ΚΟΝΙΑΡΗ Κυριακή',
-                fatherName: 'του Σπυρίδωνος',
-                initials: 'ΚΚ',
-                bio: 'Με αγάπη για τα ηπειρώτικα έθιμα, τη λαογραφία και τη συμμετοχή της νέας γενιάς, συμμετέχει ενεργά στον σχεδιασμό των πολιτιστικών εκδηλώσεων, των παιδικών εργαστηρίων και των παραδοσιακών ανταμωμάτων του χωριού.'
-            }
-        ];
-
-        let boardMembers = JSON.parse(localStorage.getItem('skarpari_board_bios_v2') || 'null') || defaultBoardMembers;
-        let isEditingBios = false;
+        const boardMembers = [
+ {role:'Πρόεδρος',name:'ΚΟΥΤΣΟΥΚΗΣ Βασίλειος',fatherName:'του Αθανασίου',initials:'ΚΒ',bio:'Υπηρετεί ως αστυνομικός πάνω από 30 χρόνια.'},
+ {role:'Αντιπρόεδρος',name:'ΜΑΚΡΗΣ Σωτήριος',fatherName:'του Ανδρέα',initials:'ΜΣ',bio:'Είναι ξυλουργός.'},
+ {role:'Γενικός Γραμματέας',name:'ΚΑΤΣΟΥΔΑΣ Σπυρίδων',fatherName:'του Χαριλάου',initials:'ΚΣ',bio:'Είναι μαθηματικός, MSc από το Τμήμα Μαθηματικών του Πανεπιστημίου Ιωαννίνων και υποψήφιος διδάκτορας, με 10+ επιστημονικές εργασίες σε έγκριτα περιοδικά. Είναι υπάλληλος της ΜΟΔΙΠ του Πανεπιστημίου Ιωαννίνων.'},
+ {role:'Ταμίας',name:'ΚΟΥΤΣΟΥΚΗ Ευθυμία',fatherName:'του Αθανασίου',initials:'ΚΕ',bio:'Είναι απόφοιτος της Φιλοσοφικής Σχολής του Πανεπιστημίου Ιωαννίνων και διατηρεί φροντιστήριο μέσης εκπαίδευσης στην Άρτα.'},
+ {role:'Μέλος',name:'ΚΟΝΙΑΡΗ Κυριακή',fatherName:'του Σπυρίδωνος',initials:'ΚΚ',bio:'Είναι ιδιωτική υπάλληλος.'}
+ ];
 
         function switchPage(pageId) {
             if(location.hash) history.replaceState(null,'',location.pathname+location.search);
@@ -112,16 +74,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
             const grid = document.getElementById('board-grid');
             if (!grid) return;
 
-            grid.innerHTML = boardMembers.map(member => `<article class="member"><div class="ini" aria-hidden="true">${member.initials}</div><div class="role">${member.role}</div><h3 class="caps">${member.name}</h3><div>${member.fatherName}</div>${isEditingBios ? `<div class="bio"><label for="bio-${member.id}">Σύντομο Βιογραφικό:</label><textarea id="bio-${member.id}" onchange="updateMemberBio('${member.id}', this.value)" rows="6">${member.bio}</textarea></div>` : `<p class="bio">${member.bio}</p>`}<p class="foot">Προσωρινή Διοικούσα Επιτροπή, 6/12/2026</p></article>`).join('');
-        }
-
-        function updateMemberBio(memberId, newBio) {
-            const idx = boardMembers.findIndex(m => m.id === memberId);
-            if (idx > -1) {
-                boardMembers[idx].bio = newBio.trim();
-                localStorage.setItem('skarpari_board_bios_v2', JSON.stringify(boardMembers));
-                showToast('Το βιογραφικό ενημερώθηκε!');
-            }
+            grid.innerHTML = boardMembers.map(member => `<article class="member"><div class="ini" aria-hidden="true">${member.initials}</div><div class="role">${member.role}</div><h3 class="caps">${member.name}</h3><div>${member.fatherName}</div><p class="bio">${member.bio}</p></article>`).join('');
         }
 
         {
@@ -154,14 +107,8 @@ explore.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
  closeNavigation();
  if(document.getElementById('page-home').classList.contains('hidden'))switchPage('home');
 }));
-document.getElementById('toggle-edit-bios-btn').addEventListener('click', () => {
-                isEditingBios = !isEditingBios;
-                document.getElementById('edit-bios-label').textContent = isEditingBios ? 'Ολοκλήρωση Επεξεργασίας' : 'Επεξεργασία Βιογραφικών';
-                renderBoardMembers();
-            });
-
             document.getElementById('copy-announcement-btn').addEventListener('click', () => {
-                const text = `ΑΝΑΚΟΙΝΩΣΗ ΙΔΡΥΤΙΚΗΣ ΣΥΝΕΛΕΥΣΗΣ • 6 ΔΕΚΕΜΒΡΙΟΥ 2026
+                const text = `ΑΝΑΚΟΙΝΩΣΗ ΙΔΡΥΤΙΚΗΣ ΣΥΝΕΛΕΥΣΗΣ, 6 ΔΕΚΕΜΒΡΙΟΥ 2026
 ΠΟΛΙΤΙΣΤΙΚΟΣ & ΕΞΩΡΑΪΣΤΙΚΟΣ ΣΥΛΛΟΓΟΣ ΣΚΑΡΠΑΡΙΟΥ ΑΡΤΑΣ
 
 Αγαπητά ιδρυτικά μέλη,
@@ -223,7 +170,7 @@ function card(i){
  const [name,year,mate,note]=clan[i],b=document.createElement('div');b.dataset.i=i;b.className='kin';
  const n=document.createElement('b');n.textContent=name;b.append(n);
  if(year){const y=document.createElement('i');y.textContent=year;b.append(y)}
- if(mate){const m=document.createElement('span');m.textContent=mate.startsWith('παντρ')?mate:'⚭ '+mate;b.append(m)}
+ if(mate){const m=document.createElement('span');m.textContent=mate.startsWith('παντρ')?mate:(mate.includes('β΄')?'σύζυγοι ':'σύζυγος ')+mate;b.append(m)}
  if(note){const m=document.createElement('span');m.textContent=note;b.append(m)}
  return b
 }
@@ -301,17 +248,17 @@ const gallery=[
  {title:'Δημοτικό Σχολείο',kind:'photo',thumb:'photos/stone-small.jpg',full:'photos/stone.jpg'}
 ];
 const river=[
- {title:'Αχελώος · Σκαρπάρι',kind:'video',thumb:'photos/river-poster.jpg',full:'photos/river.mp4'},
+ {title:'Ο Αχελώος στο Σκαρπάρι',kind:'video',thumb:'photos/river-poster.jpg',full:'photos/river.mp4'},
  {title:'Στις όχθες του Αχελώου',kind:'photo',thumb:'photos/river7-small.jpg',full:'photos/river7.jpg'},
  {title:'Τα νερά του Αχελώου',kind:'photo',thumb:'photos/river8-small.jpg',full:'photos/river8.jpg'}
 ];
-gallery.push(...river,{title:'Θεοδώριανα Άρτας',kind:'video',yt:'ytLqmWCvg7M',credit:'Ελληνικός Ήλιος · 2018',place:1,thumb:'https://i.ytimg.com/vi/ytLqmWCvg7M/hqdefault.jpg'});
+gallery.push(...river,{title:'Θεοδώριανα Άρτας',kind:'video',yt:'ytLqmWCvg7M',credit:'Ελληνικός Ήλιος, 2018',place:1,thumb:'https://i.ytimg.com/vi/ytLqmWCvg7M/hqdefault.jpg'});
 const recent=[
  ['path','Στενό','Στο στενό με τα πέτρινα σπίτια',[39.41612855234166, 21.262851646982046],[-70,72]],
  ['stone','Δημοτικό Σχολείο','Δημοτικό Σχολείο',[39.41684068679678, 21.262932398620954],[-40,17]],
  ['balcony','Μπαλκόνι','Τα βουνά από το μπαλκόνι',[39.41604603866601, 21.26342090481249],[70,72]],
  ['garden','Κήπος','Από τον κήπο στην απέναντι πλαγιά',[39.41608907038135, 21.263318670295018],[0,76]],
- ['petrino','Το Πέτρινο<br>Εστιατόριο','Το Πέτρινο του Αχελώου · Εστιατόριο',[39.41998963083383,21.25878756837392],[0,-59],'png'],
+ ['petrino','Το Πέτρινο<br>Εστιατόριο','Το Πέτρινο του Αχελώου, εστιατόριο',[39.41998963083383,21.25878756837392],[0,-59],'png'],
  ['christmas-tree','Στολισμένο<br>δέντρο','Χριστουγεννιάτικο δέντρο στο Σκαρπάρι',[39.41588888888889,21.263694444444443],[0,-64]],
  ['agia-paraskevi','Αγία Παρασκευή','Η εκκλησία της Αγίας Παρασκευής',[39.41971,21.2619],[24,-66],'jpg'],
 ].map(([file,label,title,point,offset,ext='jpg',more=[]])=>{
@@ -325,11 +272,11 @@ const dialog=by('album-dialog'),stage=by('media-stage');
 let sequence=gallery,idx=0;
 function show(){
  const item=sequence[idx];
- by('album-count').textContent=(item.place?'Θεοδώριανα':'Σκαρπάρι')+'　·　'+(idx+1)+' / '+sequence.length;
+ by('album-count').textContent=(item.place?'Θεοδώριανα':'Σκαρπάρι')+', '+(idx+1)+' από '+sequence.length;
  by('album-title').textContent=item.title;
  const source=by('media-source');
  source.href=item.yt?'https://www.youtube.com/watch?v='+item.yt:article;
- source.textContent=item.yt?item.credit+' · YouTube':'';
+ source.textContent=item.yt?item.credit+', YouTube':'';
  if(item.point||river.includes(item)){
   source.href=item.full;
   source.textContent='';
@@ -422,7 +369,7 @@ function startMap(){
  const inside=o=>o.p.x>=0&&o.p.x<=W&&o.p.y>=0&&o.p.y<=H;
  const free=[],dots=list.map(o=>o.p);
  list.forEach(o=>{if(!inside(o)||o.j===focused)used.push([o.p.x-12,o.p.x-12+o.w,o.p.y-12,o.p.y+12]);else free.push(o)});
- /* υποψήφιες θέσεις για κάθε ταμπέλα· το άκρο της γραμμής είναι το πιο κοντινό σημείο της ταμπέλας */
+ /* υποψήφιες θέσεις για κάθε ταμπέλα, το άκρο της γραμμής είναι το πιο κοντινό σημείο της ταμπέλας */
  const cross=(p,e,q,f)=>{const d=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);return d(p,e,q)*d(p,e,f)<0&&d(q,f,p)*d(q,f,e)<0};
  const lap=(l,y,w,[a,b,c,d])=>Math.max(0,Math.min(l+w+3,b)-Math.max(l-3,a))*Math.max(0,Math.min(y+26,d)-Math.max(y-2,c));
  const clear=(p,e,[a,b,c,d])=>{for(let t=.12;t<1;t+=.11){const x=p.x+(e.x-p.x)*t,y=p.y+(e.y-p.y)*t;if(x>a&&x<b&&y>c&&y<d)return 0}return 1};
@@ -486,7 +433,7 @@ function startMap(){
  pins.forEach(({label,point,ids,offset})=>{
  const set=ids.map(i=>gallery[i]);
  const exact=!!set[0].point;
- const title=exact?set[0].title:label+' · ενδεικτική περιοχή';
+ const title=exact?set[0].title:label+', ενδεικτική περιοχή';
  const [x,y]=offset||[0,0];
  const line=offset?'<i style="width:'+Math.hypot(x,y)+'px;transform:rotate('+Math.atan2(y,x)+'rad)"></i><em></em>':'';
  const twoLines=['Δημοτικό Σχολείο','Αγία Παρασκευή','Πέτρινα κτίσματα'].includes(label)||label.includes('<br>');
@@ -495,7 +442,7 @@ function startMap(){
  html:(offset?'<span class="anchor" style="left:'+(32-x)+'px;top:'+(29-y)+'px">'+line+'</span>':'')+
  '<span class="pin-pictures">'+set.slice(0,exact?1:2).map(x=>'<img alt="" src="'+x.thumb+'">').join('')+(set[0].kind==='video'?'<b>▶</b>':'')+'</span><span class="pin-name">'+label+'</span>'});
  const m=L.marker(point,{icon,title,keyboard:true,riseOnHover:true}).addTo(photos);
- m.getElement().setAttribute('aria-label',title+' · '+(set[0].kind==='video'?'βίντεο και δύο φωτογραφίες':set.length===1?'φωτογραφία':'δύο φωτογραφίες'));
+ m.getElement().setAttribute('aria-label',title+', '+(set[0].kind==='video'?'βίντεο και δύο φωτογραφίες':set.length===1?'φωτογραφία':'δύο φωτογραφίες'));
  m.on('click',()=>exact&&set.length===1?openSet(recent,recent.indexOf(set[0])):openSet(set))
  });
  showNames('all');
@@ -539,8 +486,8 @@ function render({current:c,daily:d}){
  return '<div role="listitem">'+(i?days[day.getUTCDay()]+' '+day.getUTCDate():'Σήμερα')+icon(condition(code))+'<b title="Μέγιστη">'+round(hi)+'°</b> <span title="Ελάχιστη">'+round(lo)+'°</span></div>'
  }).join('');
  el('days').innerHTML=forecast;
- el('now').innerHTML='<div>'+icon(now)+'<strong>'+round(c.temperature_2m)+'°C</strong></div><div><b>'+now[0]+'</b><span>Αίσθηση '+round(c.apparent_temperature)+'°C · Υγρασία '+round(c.relative_humidity_2m)+'%</span><span>Άνεμος '+round(c.wind_speed_10m)+' χλμ./ώρα</span></div>';
- el('time').textContent='Εκτίμηση για '+c.time.slice(8,10)+'/'+c.time.slice(5,7)+' · '+c.time.slice(11)+' ώρα Ελλάδας';
+ el('now').innerHTML='<div>'+icon(now)+'<strong>'+round(c.temperature_2m)+'°C</strong></div><div><b>'+now[0]+'</b><span>Αίσθηση '+round(c.apparent_temperature)+'°C, υγρασία '+round(c.relative_humidity_2m)+'%</span><span>Άνεμος '+round(c.wind_speed_10m)+' χλμ./ώρα</span></div>';
+ el('time').textContent='Εκτίμηση για '+c.time.slice(8,10)+'/'+c.time.slice(5,7)+', '+c.time.slice(11)+' ώρα Ελλάδας';
  document.getElementById('top-temp').textContent=round(c.temperature_2m)+'°';el('data').hidden=false;el('status').textContent='';
 }
 let last=0;
@@ -565,13 +512,13 @@ setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh)
 (()=>{
 const by=id=>document.getElementById('wd-'+id);
 const sources=[
- ['Σκαρπάρι · Δ. Στεργιούλης','https://theodoriana.com/3022/'],
- ['Κυψέλη Άρτας · Ντοπιολαλιά','https://kypseliartas.gr/ντοπιολαλιά/'],
- ['Θεοδώριανα · Δ. Στεργιούλης','https://theodoriana.com/wp-content/uploads/2015/05/glosikadaneia.pdf#page=']
+ ['Σκαρπάρι','https://theodoriana.com/3022/'],
+ ['Κυψέλη Άρτας','https://kypseliartas.gr/ντοπιολαλιά/'],
+ ['Θεοδώριανα','https://theodoriana.com/wp-content/uploads/2015/05/glosikadaneia.pdf#page=']
 ];
 const bank=[
  ['χειμαδιά','Μέρη όπου περνούσαν τον χειμώνα','Αποθήκες για το σανό','Μονοπάτια για τις κορφές','Στο Σκαρπάρι κατέβαιναν τον χειμώνα οικογένειες από τα Θεοδώριανα, γιατί εκεί το κρύο ήταν ηπιότερο.',0],
- ['κατεβασιές','Ορμητικά νερά που κατεβαίνουν','Μετακινήσεις κοπαδιών','Απότομες κατηφόρες','Όταν φούσκωνε ο Γκούρας τον χειμώνα, το πέρασμα προς το Σκαρπάρι γινόταν αδιάβατο.',0],
+ ['κατεβασιές','Ορμητικά νερά που κατεβαίνουν','Μετακινήσεις κοπαδιών','Απότομες κατηφόρες','Όταν φούσκωνε η Γκούρα τον χειμώνα, το πέρασμα προς το Σκαρπάρι γινόταν αδιάβατο.',0],
  ['π’νάου','Πεινάω','Πονάω','Περνάω','Χάνεται ο άτονος ήχος «ει» και το τελικό «ω» ακούγεται σαν «ου».',1],
  ['μπλάρ’','Μουλάρι','Κριάρι','Μοσχάρι','Στη λέξη «μουλάρι» χάνονται φωνήεντα και δίπλα στο μ ακούγεται π.',1],
  ['σ’κώνουμι','Σηκώνομαι','Σκεπάζομαι','Σκύβω','Αν ξαναβάλεις το «η» μετά το σ, ακούς πιο εύκολα το «σηκώνομαι».',1],
@@ -615,8 +562,8 @@ function show(){
  if(index===round.length){
  const missed=round.filter((_,i)=>!results[i]);
  by('count').textContent='Τέλος γύρου';
- title.textContent=missed.length?'Σωστές απαντήσεις · '+(round.length-missed.length)+' / '+round.length:'Έξι στα έξι!';
- note.textContent=missed.length?'Για να τις θυμάσαι — '+missed.map(q=>q[0]+' → '+q[1].toLocaleLowerCase('el')).join(' · '):'Μπράβο! Τα βρήκες όλα.';
+ title.textContent=missed.length?'Σωστές απαντήσεις '+(round.length-missed.length)+' / '+round.length:'Έξι στα έξι!';
+ note.textContent=missed.length?'Για να τις θυμάσαι: '+missed.map(q=>q[0]+' → '+q[1].toLocaleLowerCase('el')).join(', '):'Μπράβο! Τα βρήκες όλα.';
  next.textContent='Νέος γύρος';next.hidden=false;return
  }
  const q=round[index];by('count').textContent='Λέξη '+(index+1)+' από '+round.length;title.textContent='«'+q[0]+'»';
@@ -647,7 +594,7 @@ start();
  let index=0;
  function show(){
   const item=items[index].querySelector('img');
-  by('christmas-dialog-count').textContent='Στολισμός Δένδρου · '+(index+1)+' / '+items.length;
+  by('christmas-dialog-count').textContent='Στολισμός Δένδρου, '+(index+1)+' από '+items.length;
   const pic=by('christmas-dialog-img');
   pic.src=item.src;pic.alt=item.alt;
   by('christmas-dialog-title').textContent=item.alt;
@@ -667,12 +614,12 @@ start();
  });
 })();
 
-/* Αρχικό βίντεο: τέσσερις φωτογραφίες με πολύ ελαφριά κίνηση, η μία σβήνει μέσα στην άλλη */
+/* Αρχικό βίντεο: τρεις φωτογραφίες με πολύ ελαφριά κίνηση, η μία σβήνει μέσα στην άλλη */
 (()=>{
 const reel=document.querySelector('.reel'),btn=document.querySelector('.reel-btn');if(!reel)return;
 const still=reel.querySelector('img'),V=[...reel.querySelectorAll('video')],tall=matchMedia('(max-aspect-ratio:4/5)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,thrifty=!!(navigator.connection||{}).saveData;
-const N=4,FADE=1500,ver='?v=1';let cur=0,on=0,paused=false,seen=true,fading=false,photos=0,timer=0;
-const src=i=>'neo/'+(tall.matches?'t':'w')+(i%N+1)+'.mp4'+ver;
+const SHOTS=[1,2,4],N=SHOTS.length,FADE=1500,ver='?v=2';let cur=0,on=0,paused=false,seen=true,fading=false,photos=0,timer=0;
+const src=i=>'neo/'+(tall.matches?'t':'w')+SHOTS[i%N]+'.mp4'+ver;
 const PAUSE='<path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/>',PLAY='<path d="M4 1.800v12.400L14 8z"/>';
 function load(v,i){v.src=src(i);v.preload='auto';v.load()}
 function next(){
@@ -691,7 +638,7 @@ V.forEach(v=>{
 /* αν ο browser δεν αφήνει βίντεο να ξεκινήσει μόνο του: οι ίδιες φωτογραφίες, μία μία */
 function slides(){
  reel.classList.add('still');
- const go=()=>{if(paused||!seen)return;photos++;const n=new Image();n.alt='';n.onload=()=>{n.style.opacity=0;reel.append(n);n.offsetWidth;n.style.transition='opacity '+FADE+'ms linear';n.style.opacity=1;setTimeout(()=>{reel.querySelectorAll(':scope>img').forEach(x=>{if(x!==n)x.remove()})},FADE+60)};n.src='neo/'+(tall.matches?'t':'w')+(photos%N+1)+'.jpg'};
+ const go=()=>{if(paused||!seen)return;photos++;const n=new Image();n.alt='';n.onload=()=>{n.style.opacity=0;reel.append(n);n.offsetWidth;n.style.transition='opacity '+FADE+'ms linear';n.style.opacity=1;setTimeout(()=>{reel.querySelectorAll(':scope>img').forEach(x=>{if(x!==n)x.remove()})},FADE+60)};n.src='neo/'+(tall.matches?'t':'w')+SHOTS[photos%N]+'.jpg'+ver};
  timer=setInterval(go,7000)
 }
 function run(){
