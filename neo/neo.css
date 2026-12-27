@@ -208,7 +208,7 @@ a{color:inherit;text-decoration:none}
 #wd-options button:before{content:attr(data-key);flex:none;width:28px;line-height:28px;border-radius:50%;text-align:center;font-weight:700;font-size:14px;background:#e8edf3;color:var(--navy)}
 #wd-options button:enabled:hover{background:var(--sun)}#wd-options button:disabled{cursor:default}
 #wd-options .correct{background:#d5efd0}#wd-options .miss{background:#fbd3c9}
-#wd-feedback:not(:empty){margin-top:22px}#wd-feedback div{margin-top:5px}#wd-actions:not(:has(button[hidden])){margin-top:18px}
+#wd-feedback:not(:empty){margin-top:22px}#wd-feedback .missed{columns:2 250px;column-gap:28px;margin-top:6px}#wd-feedback .missed div{break-inside:avoid;padding:3px 0}#wd-actions:not(:has(button[hidden])){margin-top:18px}
 #wd-next{margin-left:auto;min-height:46px;padding:12px 28px;border-radius:30px;background:#fff;color:var(--navy);font:750 13px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase}#wd-next:hover{background:var(--sun)}
 #wd-book{margin-top:32px;border-block:1px solid var(--hair)}
 #wd-book summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 0;cursor:pointer;list-style:none}

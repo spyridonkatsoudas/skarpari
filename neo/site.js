@@ -554,8 +554,8 @@ function wrong(q){
 let deck=[],round,index,results;
 const opts=by('options'),title=by('term'),note=by('feedback'),link=by('source'),next=by('next');
 function start(){
- if(deck.length<6)deck=mix([...bank,...fresh]);
- round=deck.splice(0,6);index=0;results=[];show()
+ if(deck.length<10)deck=mix([...bank,...fresh]);
+ round=deck.splice(0,10);index=0;results=[];show()
 }
 function progress(){
  by('score').textContent='Σκορ '+results.filter(Boolean).length+' / '+round.length;
@@ -568,9 +568,10 @@ function show(){
  if(index===round.length){
  const missed=round.filter((_,i)=>!results[i]);
  by('count').textContent='Τέλος γύρου';
- title.textContent=missed.length?'Σωστές απαντήσεις '+(round.length-missed.length)+'\u00a0/\u00a0'+round.length:'Έξι στα έξι!';
+ title.textContent=missed.length?'Σωστές απαντήσεις '+(round.length-missed.length)+'\u00a0/\u00a0'+round.length:'Δέκα στα δέκα!';
  note.textContent=missed.length?'Για να τις θυμάσαι:':'Μπράβο! Τα βρήκες όλα.';
- missed.forEach(q=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=q[0];d.append(b,' → '+q[1][0].toLocaleLowerCase('el')+q[1].slice(1));note.append(d)});
+ const all=document.createElement('div');all.className='missed';note.append(all);
+ missed.forEach(q=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=q[0];d.append(b,' → '+q[1][0].toLocaleLowerCase('el')+q[1].slice(1));all.append(d)});
  next.textContent='Νέος γύρος';next.hidden=false;return
  }
  const q=round[index];by('count').textContent='Λέξη '+(index+1)+' από '+round.length;title.textContent='«'+q[0]+'»';
