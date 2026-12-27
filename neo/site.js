@@ -511,11 +511,6 @@ setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh)
 
 (()=>{
 const by=id=>document.getElementById('wd-'+id);
-const sources=[
- ['Σκαρπάρι','https://theodoriana.com/3022/'],
- ['Κυψέλη Άρτας','https://kypseliartas.gr/ντοπιολαλιά/'],
- ['Θεοδώριανα','https://theodoriana.com/wp-content/uploads/2015/05/glosikadaneia.pdf#page=']
-];
 const bank=[
  ['χειμαδιά','Μέρη όπου περνούσαν τον χειμώνα','Αποθήκες για το σανό','Μονοπάτια για τις κορφές','Στο Σκαρπάρι κατέβαιναν τον χειμώνα οικογένειες από τα Θεοδώριανα, γιατί εκεί το κρύο ήταν ηπιότερο.',0],
  ['κατεβασιές','Ορμητικά νερά που κατεβαίνουν','Μετακινήσεις κοπαδιών','Απότομες κατηφόρες','Όταν φούσκωνε η Γκούρα τον χειμώνα, το πέρασμα προς το Σκαρπάρι γινόταν αδιάβατο.',0],
@@ -545,11 +540,22 @@ function mix(a){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
-let pools,round,index,results;
+/* νέες λέξεις: [λέξη, σημασία, λάθος, λάθος, σημείωση, είδος, ομάδα], οι λάθος απαντήσεις βγαίνουν από άλλες λέξεις του ίδιου είδους */
+const fresh=(window.skarpariWords||'').split('\n').filter(Boolean).map(l=>{const [kind,group,word,mean,note,a,b]=l.split('|');return [word,mean,a,b,note||'',kind,group]});
+const plain=t=>t.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const stems=t=>plain(t).split(/[^α-ω]+/).filter(w=>w.length>4).map(w=>w.slice(0,5));
+function wrong(q){
+ if(q[2])return [q[2],q[3]];
+ const mine=stems(q[1]),near=fresh.filter(o=>o!==q&&!o[2]&&o[5]===q[5]&&!(q[6]&&o[6]===q[6])&&!stems(o[1]).some(w=>mine.includes(w)))
+ .sort((a,b)=>Math.abs(a[1].length-q[1].length)-Math.abs(b[1].length-q[1].length));
+ const pool=mix(near.slice(0,Math.max(10,Math.ceil(near.length*.6)))),one=pool[0],two=pool.find(o=>o!==one&&!(one[6]&&o[6]===one[6])&&!stems(o[1]).some(w=>stems(one[1]).includes(w)))||pool[1];
+ return [one[1],two[1]]
+}
+let deck=[],round,index,results;
 const opts=by('options'),title=by('term'),note=by('feedback'),link=by('source'),next=by('next');
 function start(){
- if(!pools||!pools[0].length)pools=sources.map((_,i)=>mix(bank.filter(q=>q[5]===i)));
- round=mix(pools.flatMap((p,i)=>p.splice(0,i+1)));index=0;results=[];show()
+ if(deck.length<6)deck=mix([...bank,...fresh]);
+ round=deck.splice(0,6);index=0;results=[];show()
 }
 function progress(){
  by('score').textContent='Σκορ '+results.filter(Boolean).length+' / '+round.length;
@@ -562,12 +568,13 @@ function show(){
  if(index===round.length){
  const missed=round.filter((_,i)=>!results[i]);
  by('count').textContent='Τέλος γύρου';
- title.textContent=missed.length?'Σωστές απαντήσεις '+(round.length-missed.length)+' / '+round.length:'Έξι στα έξι!';
- note.textContent=missed.length?'Για να τις θυμάσαι: '+missed.map(q=>q[0]+' → '+q[1].toLocaleLowerCase('el')).join(', '):'Μπράβο! Τα βρήκες όλα.';
+ title.textContent=missed.length?'Σωστές απαντήσεις '+(round.length-missed.length)+'\u00a0/\u00a0'+round.length:'Έξι στα έξι!';
+ note.textContent=missed.length?'Για να τις θυμάσαι:':'Μπράβο! Τα βρήκες όλα.';
+ missed.forEach(q=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=q[0];d.append(b,' → '+q[1][0].toLocaleLowerCase('el')+q[1].slice(1));note.append(d)});
  next.textContent='Νέος γύρος';next.hidden=false;return
  }
  const q=round[index];by('count').textContent='Λέξη '+(index+1)+' από '+round.length;title.textContent='«'+q[0]+'»';
- mix(q.slice(1,4)).forEach((answer,i)=>{
+ mix([q[1],...wrong(q)]).forEach((answer,i)=>{
  const b=document.createElement('button');b.type='button';b.dataset.key='ΑΒΓ'[i];b.textContent=answer;
  b.onclick=()=>{
  if(results.length!==index)return;
