@@ -212,7 +212,7 @@ contactForm.onsubmit=e=>{
  const body=['Προς τον Σύλλογο Σκαρπαρίου Άρτας','','Ονοματεπώνυμο — '+name,'Επικοινωνία — '+contact,'',message].join('\r\n');
  get('mail-copy').value=subject+'\n\n'+body;
  get('form-feedback').hidden=false;
- window.location.href='mailto:skarpari@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ window.location.href='mailto:skarpariartas@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 };
 get('copy-mail').onclick=async()=>{
  const field=get('mail-copy');

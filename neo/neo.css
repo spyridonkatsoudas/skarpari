@@ -371,3 +371,13 @@ body{font-size:12pt;color:#222}.page{padding:0}
 body.print-christmas .founding,body:not(.print-christmas) #christmas-announcement{display:none}
 .founding{border:0;margin:0;padding:0}.xmas{grid-template-columns:1fr 1fr}
 }
+
+/* Τίτλος αρχικής: GFS Olga, Greek Font Society, SIL OFL 1.1 (gfs-olga-OFL.txt) */
+@font-face{font-family:'GFS Olga';src:url(gfs-olga.woff2) format('woff2');font-display:swap}
+.hero h1,.hero .sub,.hero .sub em{font-family:'GFS Olga',var(--serif);font-weight:400;font-style:normal;text-transform:none;letter-spacing:0}
+.hero h1{font-size:clamp(72px,12vw,172px);line-height:1;margin:10px 0 0}
+.hero .sub{font-size:clamp(28px,4.4vw,62px);line-height:1.15;margin-top:.42em;-webkit-text-stroke:.012em currentColor}
+.hero .sub em{font-size:1em;margin:0;display:inline;white-space:normal}
+.hero h1,.hero .sub{text-shadow:0 2px 26px #0d18308c,0 1px 4px #0d183073}
+@media(max-width:700px){.hero h1{font-size:clamp(60px,20vw,96px);margin-right:0}.hero .sub{font-size:clamp(25px,7.6vw,36px);line-height:1.2;margin-top:.5em}.hero .sub em{display:inline;font-size:1em;margin-top:0}}
+@media(max-height:640px) and (min-width:701px){.hero h1{font-size:min(12vw,23vh)}.hero .sub{font-size:min(4.4vw,8.8vh);margin-top:.5em}}
