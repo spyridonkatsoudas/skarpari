@@ -385,3 +385,11 @@ body.print-christmas .founding,body:not(.print-christmas) #christmas-announcemen
 @media(min-width:701px){.christmas-grid .wide{grid-column:span 2;aspect-ratio:auto;position:relative}.christmas-grid .wide img{position:absolute;inset:0}}
 /* Περιήγηση: έμεινε μόνο «Το χωριό από ψηλά», το κείμενο στέκεται δίπλα του */
 @media(min-width:701px){.walk{align-items:center}.walk .txt{padding:64px 8px 0 28px}.walk .txt p{font-size:clamp(18px,1.6vw,22px);line-height:1.65}}
+/* ΔΣ: απλός πίνακας με θέση και ονοματεπώνυμο, χωρίς περιγραφές */
+.board-table{width:100%;max-width:820px;border-collapse:collapse;margin:0 auto 70px;font:400 18px/1.5 var(--sans);color:var(--ink)}
+.board-table th,.board-table td{padding:19px 22px;text-align:left;border-bottom:1px solid var(--hair);vertical-align:baseline}
+.board-table thead th{font:700 12.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);border-bottom:2px solid var(--navy);padding-block:12px}
+.board-table tbody th{width:40%;font-weight:600;color:var(--slate)}
+.board-table td strong{font-weight:700;color:var(--deep)}
+.board-table tbody tr:first-child th,.board-table tbody tr:first-child td strong{color:var(--navy)}
+@media(max-width:700px){.board-table{font-size:16px}.board-table th,.board-table td{padding:15px 10px}.board-table td span{display:block}}

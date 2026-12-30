@@ -7,11 +7,11 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
 });
 
         const boardMembers = [
- {role:'Πρόεδρος',name:'ΚΟΥΤΣΟΥΚΗΣ Βασίλειος',fatherName:'του Αθανασίου',initials:'ΚΒ',bio:'Υπηρετεί ως αστυνομικός πάνω από 30 χρόνια.'},
- {role:'Αντιπρόεδρος',name:'ΜΑΚΡΗΣ Σωτήριος',fatherName:'του Ανδρέα',initials:'ΜΣ',bio:'Είναι ξυλουργός.'},
- {role:'Γενικός Γραμματέας',name:'ΚΑΤΣΟΥΔΑΣ Σπυρίδων',fatherName:'του Χαριλάου',initials:'ΚΣ',bio:'Είναι μαθηματικός, MSc από το Τμήμα Μαθηματικών του Πανεπιστημίου Ιωαννίνων και υποψήφιος διδάκτορας, με 10+ επιστημονικές εργασίες σε έγκριτα περιοδικά. Είναι υπάλληλος της ΜΟΔΙΠ του Πανεπιστημίου Ιωαννίνων.'},
- {role:'Ταμίας',name:'ΚΟΥΤΣΟΥΚΗ Ευθυμία',fatherName:'του Αθανασίου',initials:'ΚΕ',bio:'Είναι απόφοιτος της Φιλοσοφικής Σχολής του Πανεπιστημίου Ιωαννίνων και διατηρεί φροντιστήριο μέσης εκπαίδευσης στην Άρτα.'},
- {role:'Μέλος',name:'ΚΟΝΙΑΡΗ Κυριακή',fatherName:'του Σπυρίδωνος',initials:'ΚΚ',bio:'Είναι ιδιωτική υπάλληλος.'}
+ {role:'Πρόεδρος',name:'ΚΟΥΤΣΟΥΚΗΣ Βασίλειος',fatherName:'του Αθανασίου',initials:'ΚΒ'},
+ {role:'Αντιπρόεδρος',name:'ΜΑΚΡΗΣ Σωτήριος',fatherName:'του Ανδρέα',initials:'ΜΣ'},
+ {role:'Γενικός Γραμματέας',name:'ΚΑΤΣΟΥΔΑΣ Σπυρίδων',fatherName:'του Χαριλάου',initials:'ΚΣ'},
+ {role:'Ταμίας',name:'ΚΟΥΤΣΟΥΚΗ Ευθυμία',fatherName:'του Αθανασίου',initials:'ΚΕ'},
+ {role:'Μέλος',name:'ΚΟΝΙΑΡΗ Κυριακή',fatherName:'του Σπυρίδωνος',initials:'ΚΚ'}
  ];
 
         function switchPage(pageId) {
@@ -74,7 +74,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
             const grid = document.getElementById('board-grid');
             if (!grid) return;
 
-            grid.innerHTML = boardMembers.map(member => `<article class="member"><div class="ini" aria-hidden="true">${member.initials}</div><div class="role">${member.role}</div><h3 class="caps">${member.name}</h3><div>${member.fatherName}</div><p class="bio">${member.bio}</p></article>`).join('');
+            grid.innerHTML = `<table class="board-table"><thead><tr><th scope="col">Θέση</th><th scope="col">Ονοματεπώνυμο</th></tr></thead><tbody>${boardMembers.map(m => `<tr><th scope="row">${m.role}</th><td><strong>${m.name}</strong> <span>${m.fatherName}</span></td></tr>`).join('')}</tbody></table>`;
         }
 
         {
