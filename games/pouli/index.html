@@ -1,50 +1,28 @@
 <!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Φτερά στο Σκαρπάρι</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#091915;color:#fff4d8;display:grid;place-items:center;height:100dvh;overflow:hidden;font-family:Georgia,serif}main{position:relative;width:min(100vw,177.77vh);aspect-ratio:16/9;container-type:inline-size}canvas{width:100%;display:block;cursor:pointer}section{position:absolute;inset:0;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#04161390,#0b20193b 45%,#061a17c9);text-shadow:0 3px 14px #000;pointer-events:none}section[hidden]{display:none}h1{font-size:5.7cqw;margin:1cqw 0 16cqw;letter-spacing:-.25cqw}p{font:600 1.65cqw system-ui;margin:1.4cqw 0}button{border:none;border-radius:4cqw;color:#10271f;background:#ffda88;padding:1cqw 3cqw;font:bold 1.7cqw system-ui;cursor:pointer;pointer-events:auto}button:hover{background:#ffedc3}nav{position:absolute;right:6%;top:3%;display:flex;gap:.5cqw}nav button{font-size:1.5cqw;padding:.5cqw 1cqw;background:#092920dd;color:white}aside{position:absolute;top:3%;left:3%;background:#092920dd;border-radius:2cqw;padding:.7cqw 1.5cqw;font:600 1.5cqw system-ui}b{color:#ffdc94}</style>
-<main><canvas id="village" width="1600" height="900" style="position:absolute;inset:0"></canvas><canvas style="position:relative" id="bird" width="1440" height="810"></canvas><section><h1>Φτερά στο Σκαρπάρι</h1><p>Ακολούθησε τον δρόμο του χωριού και πέτα μέσα από τους χρυσούς κύκλους.</p><button id="go">Φόρτωση…</button><p>↑ Άνοδος　 ↓ Κάθοδος　 Κενό ή κλικ για φτερούγισμα</p></section><aside>Σκορ <b>0</b>　Ρεκόρ <b>0</b></aside><nav><button id="pause" aria-label="Παύση">Ⅱ</button><button id="full" aria-label="Πλήρης οθόνη">⛶</button></nav></main>
-<script src="../../tour/street-data.js"></script><script src="../../tour/street.js"></script><script>
+<main><canvas id="village" width="1152" height="648" style="position:absolute;inset:0"></canvas><canvas style="position:relative" id="bird" width="1440" height="810"></canvas><section><h1>Φτερά στο Σκαρπάρι</h1><p>Ακολούθησε τον δρόμο του χωριού και πέτα μέσα από τους χρυσούς κύκλους.</p><button id="go">Φόρτωση…</button><p>↑ Άνοδος　 ↓ Κάθοδος　 Κενό ή κλικ για φτερούγισμα</p></section><aside>Σκορ <b>0</b>　Ρεκόρ <b>0</b></aside><nav><button id="pause" aria-label="Παύση">Ⅱ</button><button id="full" aria-label="Πλήρης οθόνη">⛶</button></nav></main>
+<script src="../../flight/delaunay.js"></script><script src="../../tour/world.js"></script><script src="../../tour/flora.js"></script><script src="../../tour/engine.js"></script><script src="../../tour/street-data.js"></script><script>
 const $=q=>document.querySelector(q),c=$('#bird'),g=c.getContext('2d'),[count,record]=document.querySelectorAll('b'),panel=$('section'),go=$('#go')
 let best=0;try{best=Number(localStorage.skarpariRoute)||0}catch{}record.textContent=best
-const images=['hawk.webp'].map(src=>{let i=new Image;i.src=src;return i})
+const images=['trail.webp','hawk.webp','oak.webp'].map(src=>{let i=new Image;i.src=src;return i})
 let mode='load',y=422,v=0,t=0,m=0,score=0,keys={},gates=[],next=0,flash=0,last=0,wing=0
-const embedded={};let world=$('#village'),R=window.SkStreetData||[];
-const ids=[8187,8186,8183,8182,8178,8140,8135,8130,8127,8123,8121,8118],nodes=ids.map(id=>R.find(n=>n.id===id)),base='../../tour/street/',rad=Math.PI/180
-let E,dist=9,height=0,index=0,marks=[],bank=0,end=9,flat,photos=[],focus=-1
-const cl=(a,b,c)=>Math.max(b,Math.min(c,a)),smooth=a=>{a=cl(a,0,1);return a*a*(3-2*a)},wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
-nodes.forEach((p,i)=>{p.d=end;if(i){let a=nodes[i-1];p.arr=(p.go.find(v=>v[0]===a.id)[1]+180)*rad}
-if(i<nodes.length-1){let b=nodes[i+1];p.out=p.go.find(v=>v[0]===b.id)[1]*rad;p.len=Math.hypot(p.p[0]-b.p[0],p.p[1]-b.p[1]);end+=p.len}
-else p.out=p.arr
-p.arr??=p.out;p.turn=wrap(p.out-p.arr)})
-for(let i=0;i<18;i++)marks.push({d:9+(end-9)*(i+1)/18.4,h:[0,1.52,-1.34,.4,1.65,-.8,-1.58,1.1][i%8]})
-function photo(u){return new Promise((ok,no)=>{let a=new Image;a.onload=()=>ok(a);a.onerror=no;a.src=embedded[u]||base+u})}
-function strip(im,n,yaw,pitch,fov,shift,alpha){
-let W=world.width,H=world.height,F=H*.5/Math.tan(fov*.5),mid=W/2-shift*8
-flat.globalAlpha=alpha
-for(let x=0;x<W;x+=3){let a=Math.atan((x-mid)/F),u=((yaw+a)/(2*Math.PI)%1+1)%1,s=F/Math.cos(a),top=H*.5+s*(pitch-n.tt)
-flat.drawImage(im,u*(im.width-3),0,3,im.height,x,top,3.3,s*(n.tt-n.tb))}
-flat.globalAlpha=1}
-function streetFrame(){
-let i=0;while(i<ids.length-2&&dist>nodes[i+1].d)i++
-let a=nodes[i],b=nodes[i+1],u=cl((dist-a.d)/a.len,0,1),blend=smooth((u-.34)/.32)
-let shift=-a.turn*.5*(1-smooth(u/.48))+b.turn*.5*smooth((u-.52)/.48)
-let ya=a.out+shift,yb=b.arr+shift
-bank=cl(.36*(a.turn*(1-u)+b.turn*u),-.32,.32)
-let pitch=-.034+height*.037+.006*Math.sin(t*2),fov=1.04-.048*Math.sin(Math.PI*u)
-if(focus!==i){focus=i;if(E)for(let k=i;k<=Math.min(i+2,11);k++)E.sharp(ids[k],nodes[k].out)}
-if(E){
-let da=Math.min(a.len*.48,E.free(a.id,a.out)*.54,8.5)*u,db=-Math.min(a.len*.48,E.free(b.id,b.arr+Math.PI)*.54,8.5)*(1-u)
-E.draw({id:a.id,yaw:ya,x:da*Math.sin(a.out),z:-da*Math.cos(a.out)},{id:b.id,yaw:yb,x:db*Math.sin(b.arr),z:-db*Math.cos(b.arr)},blend,pitch,fov)
-}else{
-flat.fillStyle='#ada798';flat.fillRect(0,0,world.width,world.height)
-strip(photos[i],a,ya,pitch,fov-.14*u,shift,1)
-if(blend>0)strip(photos[i+1],b,yb,pitch,fov+.14*(1-u),shift,blend)}
-return bank*320}
-async function loadVillage(){
-try{
-E=new SkStreet(world,{base});if(Object.keys(embedded).length)E.pic=u=>embedded[u]?photo(u):Promise.reject()
-let loaded=0;await Promise.all(ids.map(async id=>{await E.load(id);go.textContent='Φόρτωση '+(++loaded)+' / 12'}));streetFrame()
-}catch(e){E=null;let copy=world.cloneNode();world.replaceWith(copy);world=copy;flat=world.getContext('2d');photos=await Promise.all(ids.map(id=>photo(id+'_s.webp')))}
+let world=$('#village'),R=window.SkStreetData||[],route=[[136,119],[126,109],...[8187,8186,8183,8182,8178,8140,8135,8130,8127,8123,8121,8118].map(id=>R.find(n=>n.id===id).p),[-126,1],[-141,-6]]
+let E,dist=0,height=0,speed=6,index=0,marks=[],points=[],line=0,bank=0
+for(let j=0;j<route.length-1;j++){
+let A=route[j-1]||route[j],B=route[j],C=route[j+1],D=route[j+2]||C
+for(let k=0;k<80;k++){
+let u=k/80,[x,z]=B.map((b,i)=>b+.5*u*(C[i]-A[i]+u*(2*A[i]-5*b+4*C[i]-D[i]+u*(3*b-A[i]-3*C[i]+D[i]))))
+let a=points.at(-1);if(a)line+=Math.hypot(x-a.x,z-a.z);points.push({x,z,d:line})
+}}
+const end=line-9,cl=(a,b,c)=>Math.max(b,Math.min(c,a))
+function at(d){let l=0,r=points.length-1;while(r-l>1){let i=(l+r)>>1;if(points[i].d<d)l=i;else r=i}
+let a=points[l],b=points[r],f=cl((d-a.d)/(b.d-a.d),0,1)
+return {x:a.x+(b.x-a.x)*f,z:a.z+(b.z-a.z)*f,y:a.y+(b.y-a.y)*f}}
+function prepare(){for(let p of points)p.y=E.ground(p.x,p.z)+6.4
+let raw=points.map(p=>p.y)
+points.forEach((p,i)=>{let sum=0;for(let j=-24;j<=24;j++)sum+=raw[cl(i+j,0,raw.length-1)];p.y=Math.max(p.y-.7,sum/49)})
+marks=[];for(let d=29;d<end-3;d+=17)marks.push({d,h:[0,1.52,-1.34,.4,1.65,-.8,-1.58,1.1][marks.length%8]})
 }
-
 function begin(){if(mode==='load')return;if(mode!=='pause'){dist=9;index=score=height=v=flash=0;count.textContent=0}mode='play';panel.hidden=true;keys={};$('#pause').textContent='Ⅱ'}
 function stop(paused,won=false){if(mode!=='play')return;mode=paused?'pause':'over';panel.hidden=false;$('h1').textContent=paused?'Παύση':(won?'Έφτασες! ':'Περάσματα ')+score+' / '+marks.length;go.textContent=paused?'Συνέχεια':'Νέα πτήση';$('#pause').textContent='▶'}
 function step(dt){if(mode!=='play')return
@@ -56,17 +34,49 @@ if(a&&dist>=a.d){if(Math.abs(height-a.h)>1.21)return stop(false)
 index++;count.textContent=++score;flash=.55;if(score>best){best=score;record.textContent=score;try{localStorage.skarpariRoute=best}catch{}}}
 if(dist>=end)stop(false,true)}
 function render(){
-let turn=streetFrame();g.clearRect(0,0,1440,810);let x=720+turn,y=480-height*93;if(mode!=='menu'){
+let p=at(dist),cam=at(dist-6.2),ahead=at(dist+3.4),yaw=Math.atan2(ahead.x-cam.x,cam.z-ahead.z),turn=Math.atan2(ahead.x-p.x,p.z-ahead.z)-yaw
+bank=Math.sin(turn)*.76
+let cy=cam.y+1.65+height*.48,pitch=Math.atan2(p.y-cy,6.2)+.133
+E.draw({x:cam.x,y:cy,z:cam.z,yaw,pitch,fov:64,t,near:.12,cur:null})
+g.clearRect(0,0,1440,810)
+let [x,y]=E.project(p.x,p.y+height,p.z)||[.5,.6];x*=1440;y*=810
+if(mode!=='menu'){
 for(let i=Math.min(index+2,marks.length-1);i>=index;i--){
-let a=marks[i],delta=a.d-dist;if(delta>26)continue
-let k=6.2/(6.2+delta),r=115*k;g.save();g.translate(x+turn*(1-k)*1.6,405+(75-a.h*93)*k);g.globalAlpha=i===index?.94:.33;g.shadowColor='#502900';g.shadowBlur=6;g.lineWidth=cl(.07*r,2,8);g.strokeStyle='#ffcf51';g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();g.shadowBlur=0;g.strokeStyle='#fff9d1';g.lineWidth=2;g.stroke()
+let a=marks[i],q=at(a.d),uv=E.project(q.x,q.y+a.h,q.z);if(!uv||uv[2]>43)continue
+let r=790/uv[2];g.save();g.translate(1440*uv[0],810*uv[1]);g.globalAlpha=i===index?.94:.33;g.shadowColor='#502900';g.shadowBlur=6;g.lineWidth=cl(.07*r,2,8);g.strokeStyle='#ffcf51';g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();g.shadowBlur=0;g.strokeStyle='#fff9d1';g.lineWidth=2;g.stroke()
 for(let j=0;j<8;j++){g.rotate(Math.PI/4);g.fillStyle='#ffef9f';g.fillRect(-3,r-4,6,8)}g.restore()}
 let a=marks[index];if(a){let diff=a.h-height;g.fillStyle='#12271ed9';g.fillRect(585,22,270,51);g.fillStyle='#ffe28a';g.textAlign='center';g.font='bold 24px Arial';g.fillText((diff>1?'↑ Ανέβα':diff< -1?'↓ Κατέβα':'Κράτα ύψος')+'   '+Math.ceil(a.d-dist)+' μ.',720,56)}
 g.fillStyle='#fff3c6';g.fillRect(0,804,1440*(dist-9)/(end-9),6)}
-let pose=[0,1,2,1][Math.floor(t*(v>0?8:2))%4],fr=[[110,0,730,423],[0,430,950,260],[70,700,795,307]][pose],w=mode==='menu'?365:217,h=w*fr[3]/fr[2]
-g.save();g.translate(x,y+4*Math.sin(t*4));g.rotate(bank);g.shadowColor='#12171270';g.shadowBlur=6;g.drawImage(images[0],...fr,-w/2,-h*[.72,.5,.26][pose],w,h);g.restore()
+let pose=[0,1,2,1][Math.floor(t*(v>0?10:4))%4],fr=[[110,0,730,423],[0,430,950,260],[70,700,795,307]][pose],w=mode==='menu'?395:244,h=w*fr[3]/fr[2]
+g.save();g.translate(x,y+4*Math.sin(t*4));g.rotate(bank);g.shadowColor='#fff4c399';g.shadowBlur=9;g.drawImage(images[1],...fr,-w/2,-h*[.72,.5,.26][pose],w,h);g.restore()
 if(flash>0){g.fillStyle='#fff6bf';g.font='bold 48px Georgia';g.fillText('+1',x+150,y-70)}
 }
+function simple(){
+let b=world.getContext('2d'),U,V,F
+function project(x,y,z){let dx=x-U.x,dz=z-U.z,Y=y-U.y,Z=dx*Math.sin(U.yaw)-dz*Math.cos(U.yaw),d=Z*Math.cos(U.pitch)+Y*Math.sin(U.pitch)
+if(d<.3)return null
+return [.5+(dx*Math.cos(U.yaw)+dz*Math.sin(U.yaw))*648/d/1440,.5-(Y*Math.cos(U.pitch)-Z*Math.sin(U.pitch))*648/d/810,d]}
+function side(d,w,h){let a=at(d),q=at(d+.1),r=Math.atan2(q.x-a.x,a.z-q.z);return project(a.x+w*Math.cos(r),h,a.z+w*Math.sin(r))}
+function poly(color,...vs){if(vs.some(x=>!x))return;b.fillStyle=color;b.beginPath();vs.forEach(p=>b.lineTo(1440*p[0],810*p[1]));b.fill()}
+function draw(u){U=u;b.drawImage(images[0],0,0,1440,810);b.fillStyle='#847860';b.fillRect(0,320,1440,490)
+for(let j=Math.floor(dist)+65;j>=Math.floor(dist)-7;j--){
+for(let k of [-1,1]){
+let p=(d,w,h)=>side(j+d,k*w,h)
+poly(j%2?'#bca98e':'#c6b59d',p(0,0,0),p(1,0,0),p(1,3,0),p(0,3,0))
+poly('#78713d',p(0,3,0),p(1,3,0),p(1,22,0),p(0,22,0))
+if((j+3*k)%12===0){
+let h=5+Math.abs(j%4)
+poly('#b9a58b',p(0,5,0),p(7,5,0),p(7,5,h),p(0,5,h))
+poly('#ead8ad',p(0,5,0),p(0,12,0),p(0,12,h),p(0,5,h))
+poly('#d5b882',p(0,5,h),p(0,8.5,h+2),p(0,12,h))
+poly('#a84d2e',p(-.3,4.6,h),p(7,4.6,h),p(7,8.5,h+2),p(-.3,8.5,h+2))
+for(let n of [1,4])poly('#3b3830',p(n,4.98,h-3),p(n+1.5,4.98,h-3),p(n+1.5,4.98,h-1),p(n,4.98,h-1))
+for(let n of [6,9])poly('#624337',p(-.01,n,h-3),p(-.01,n+1.6,h-3),p(-.01,n+1.6,h-1),p(-.01,n,h-1))
+}
+if((j+k)%9===0){let a=p(0,4,0);if(a&&a[2]>2){let s=648/a[2];b.fillStyle='#56402c';b.fillRect(a[0]*1440,a[1]*810-5*s,.32*s,5*s);b.drawImage(images[2],a[0]*1440-2.7*s,a[1]*810-7*s,5.6*s,4*s)}}
+}}}
+return {ground:()=>0,draw,project}}
+
 function run(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(mode!=='pause')t+=dt;while(dt>0){step(Math.min(dt,.01));dt-=.01}render();requestAnimationFrame(run)}
 function flap(){if(mode==="play")v=8;else begin()}
 function pause(){if(mode==='pause')begin();else stop(true)}
@@ -75,6 +85,8 @@ onkeydown=e=>{if(!['Space','ArrowUp','ArrowDown','KeyP','Enter'].includes(e.code
 onkeyup=e=>keys[e.code]=false;onblur=()=>stop(true)
 async function boot(){
 await Promise.all(images.map(i=>i.decode()))
-await loadVillage();mode='menu';go.textContent='Πέταξε';requestAnimationFrame(run)}
+try{E=await window.SkTour.boot(world,{base:'../../tour/',flight:'../../flight/',v:'?v=3',low:true,noaa:true,photos:'../../photos/',progress:p=>go.textContent='Φόρτωση '+Math.round(p*100)+'%'});prepare();render()}
+catch(err){console.warn(err);let copy=world.cloneNode();world.replaceWith(copy);world=copy;world.width=1440;world.height=810;E=simple();prepare()}
+mode='menu';go.textContent='Πέταξε';requestAnimationFrame(run)}
 boot().catch(()=>go.textContent='Ανανέωσε τη σελίδα')
 </script></html>
