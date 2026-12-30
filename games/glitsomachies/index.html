@@ -94,29 +94,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  --><style>@font-face{font-family:Village;src:url(f/33e6a451.ttf)}body{font-family:Village,sans-serif!important}kbd{background:#283d3e;color:#ffe1a0;border-radius:6px;padding:2px 6px;font:inherit}span{margin:0 6px}p{font-size:clamp(11px,1.08vw,16px)}body{background:#071112;color:#ffefcd;margin:0;display:grid;place-content:center;min-height:100vh;font:16px/1.7 system-ui;text-align:center}canvas{width:min(100vw,144vh,1600px);display:block;cursor:pointer}b{color:#ffd07e}p{margin:8px}</style><div id="msg" style="position:fixed;top:24%;left:5%;width:90%;background:#102729;color:#ffdf91;padding:18px 0;z-index:5">Γκλιτσομαχίες<br>Φόρτωση…</div><canvas tabindex="0" width="1440" height="810"></canvas><p><b>Παίκτης 1</b>　 A D κίνηση　 W άλμα　 S άμυνα　 C σκύψιμο　 F γρήγορο　 G δυνατό　 H ειδική<br><b>Παίκτης 2</b>　 ← → κίνηση　 ↑ άλμα　 ↓ άμυνα　 I σκύψιμο　 K γρήγορο　 L δυνατό　 O ειδική<br>Esc παύση ή μενού　 M ήχος　 Πρωτάθλημα με αυτόματη επιλογή πίστας και δυσκολίας</p><script>
 (()=>{
 const clips=["f/61fa15ce.mp3","f/de18aaf5.mp3","f/6dfa569f.mp3","f/37536a4f.mp3","f/710ad127.mp3"],sources=["f/b6e50ee0.webp","f/fcca3730.webp","f/86b9b0ea.webp","f/74801230.webp","f/fac70a77.webp","f/43874acc.webp","f/fb89e58e.webp","f/a348e350.webp","f/5ae8c8d8.webp","f/81070e9c.webp","f/20c38049.webp","f/fa10d63b.webp","f/afe3c7c4.webp","f/4893162a.webp","f/17c5a629.webp","f/a348e350.webp","f/6c332b0d.webp","f/524e97b6.webp"];const imgs=sources.map(()=>new Image());
-const sticks=[['Κέρατο του Κριαριού','#ffbd5b','Ω'],['Δίνη του Αχελώου','#57edff','≈'],['Αστραπή της Ράχης','#fff28c','ϟ'],['Ρόδο της Βάβως','#ff80b5','✽'],['Έλατο του Βουνού','#76efa8','▲'],['Φεγγάρι της Γκούρας','#c5a5ff','☾']]
-let gear=[0,1],musicNode,musicVolume,decoding=false
+let musicNode,musicVolume,decoding=false
 function soundtrack(){
 if(!ac||decoding||!ac.decodeAudioData)return
 decoding=true
 fetch(clips[0]).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(buf=>{
 musicNode=ac.createBufferSource();musicNode.buffer=buf;musicNode.loop=true;musicVolume=ac.createGain();musicNode.connect(musicVolume);musicVolume.connect(ac.destination);musicNode.start();sync()
 }).catch(()=>{decoding=false;sync()})}
-function stickUI(i,x){
-let [name,col,s]=sticks[gear[i]]
-box(x,136,653,66,14,side===i?'#435455':'#16292b')
-txt((i?cpu?'CPU':'2':'1')+'  '+names[picks[i]],x+16,169,22,colors[i],'left',true)
-hit(x,136,234,66,()=>side=i)
-box(x+236,141,410,56,12,'#071719');txt('‹',x+256,166,35,col);txt(s+'  '+name,x+441,169,20,col);txt('›',x+624,166,35,col)
-for(let j=0;j<2;j++)hit(x+236+j*205,141,205,56,()=>{gear[i]=(gear[i]+(j?1:5))%6;side=i})}
-function ornament(id,pose,l,t,w,b,anchor,s){
-if(state==='menu'||pose===3||s*b<300&&pose===0)return
-let idx=gear[picks.indexOf(id)]??0,[name,col,symbol]=sticks[idx]
-let x=pose===1?w*.93:pose===2?w*.39:w*.81,y=pose===1?b*.16:b*.066
-g.save();g.translate((x-anchor)*s,(y-b)*s);g.rotate(pose===1?1.44:pose===2?-.31:.28)
-g.shadowColor=col;g.shadowBlur=10;g.lineCap='round';g.beginPath();g.moveTo(-11,46);g.lineTo(-11,1);g.bezierCurveTo(-11,-25,26,-18,14,6);g.lineWidth=11;g.strokeStyle='#442616';g.stroke();g.lineWidth=5;g.strokeStyle=col;g.stroke()
-for(let k=0;k<3;k++)box(-19,25+k*7,16,4,2,col)
-g.rotate(pose===1?-1.44:0);disk(0,0,15,col);disk(0,0,12,ink);g.shadowBlur=0;txt(symbol,0,0,17,col);g.restore()}
 function fallen(p,x,y){
 let age=time-endAt
 if(age<.18){if(p.id>=6)person(p.id,3,x,y,p.dir,286);else figure(low,p.id,x,y,220,p.dir,0);return}
@@ -221,15 +205,15 @@ let [cx,cy]=[[.81,.15],[.81,.17],[.8,.14],[.8,.15]][id-6],shade=['#2871ab','#057
 g.save();g.translate((cx*w-anchor)*s,(cy-1)*b*s);g.scale(s,s);g.rotate(.26)
 for(let j=0;j<4;j++)box(-6,j*4,12,4,2,j%2?shade:'#ffcd6a')
 g.rotate(-.25+.13*Math.cos(time*4));box(-5,12,8,24,3,shade);disk(-1,37,4,gold);g.restore()}
-ornament(id,pose,l,t,w,b,anchor,s);g.restore()}
+if(id>=2&&id<5)wrap(id,pose,l,t,anchor,b,s);g.restore()}
 function menu(){
 crop(imgs[stage<4?stage:stage+5],0,0,W,H);rect(0,0,W,H,'#071516e8')
 logo('Γκλιτσομαχίες',298,62,59)
 btn(780,38,343,60,'Με τον υπολογιστή',cpu,()=>cpu=true);btn(1131,38,249,60,'Δύο παίκτες',!cpu,()=>cpu=false)
-stickUI(0,60);stickUI(1,727)
+for(let i=0;i<2;i++){let x=60+667*i;box(x,140,653,59,15,side===i?'#33403f':'#152022');txt(i===0?'Παίκτης 1':cpu?'Υπολογιστής':'Παίκτης 2',x+20,169,22,colors[i],'left');txt(names[picks[i]],x+626,169,26,cream,'right',true);hit(x,140,653,59,()=>side=i)}
 roster()
 if(cpu){txt('Δυσκολία',60,727,24,cream,'left');labels.forEach((s,i)=>btn(217+i*206,698,194,60,s,level===i,()=>level=i))}else txt('Διάλεξε δύο μαχητές και πίστα',60,726,24,cream,'left')
-btn(870,694,244,62,'Πρωτάθλημα',false,beginCup);btn(1128,694,252,62,'Μονομαχία',true,start);btn(580,38,172,60,'Οδηγός',false,trainingStart);txt('Διάλεξε γκλίτσα με τα βελάκια δίπλα στο όνομά της',720,786,18,cream)}
+btn(870,694,244,62,'Πρωτάθλημα',false,beginCup);btn(1128,694,252,62,'Μονομαχία',true,start);btn(580,38,172,60,'Οδηγός',false,trainingStart);txt('Κάθε μαχητής έχει τη δική του γκλίτσα',720,786,18,cream)}
 function start(){wins=[0,0];round()}
 function round(){zoom=1;dust=[];winner=-1;until=callAt=0;burst=null;players=picks.map((id,i)=>({id,x:i?1010:430,energy:0,hp:100,trail:100,h:0,v:0,cool:0,dx:0,attack:0,stun:0,guard:false,walk:0,dir:i?-1:1}));clock=60;particles=[];keys={};think=0;freeze=0;bot={};state='ready';delay=1.2;message='Γύρος '+(wins[0]+wins[1]+1)}
 function noise(guard){if(!sound||!ac)return;let n=ac.createBuffer(1,ac.sampleRate*.15,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(.35*(Math.random()*2-1)+Math.sin(i*(guard?.13:.052))*.6)*Math.exp(-i/1080);let a=ac.createBufferSource();a.buffer=n;a.connect(ac.destination);a.start()}
@@ -261,7 +245,7 @@ a.x=Math.max(152,Math.min(a.x,1040));b.x=Math.min(1288,Math.max(b.x,400));if(b.x
 for(let i of hits){let p=players[i],q=players[1-i];if(q.duck&&!p.heavy&&!p.air||p.special&&p.id===3&&q.h>35||q.h-p.h>106||p.h-q.h>128&&!p.air||b.x-a.x>(p.special?[370,355,362,395,385,407,360,382,338,376][p.id]:p.heavy?342:p.air?326:302))continue
 let guard=q.guard&&!(p.special&&p.id===3);if(!p.special)p.energy=Math.min(100,p.energy+(guard?7:22));q.energy=Math.min(100,q.energy+(guard?9:16));if(!training&&time>until+4&&Math.random()<.22)speak(2+Math.floor(Math.random()*2),q.id);q.hp=Math.max(0,q.hp-(guard?(p.special?6:p.heavy?4:0):p.special?[30,12,35,25,32,38,31,29,36,32][p.id]:p.heavy?21:p.air?15:11));if(!guard){q.stun=p.special&&p.id===2?.62:p.heavy?.32:.18;if(!hits.includes(1-i))q.attack=0}
 burst={x:q.x-p.dir*(guard?54:25),y:(stage===2?455:438)-q.h,t:time,heavy:p.heavy,guard};q.x=Math.max(152,Math.min(1288,q.x+p.dir*(p.special&&p.id===1?0:guard?12:p.heavy?65:26)));noise(guard);freeze=.05;shake=guard?2:6
-for(let j=0;j<20;j++)particles.push({x:q.x-p.dir*(guard?65:35),y:452-q.h,u:Math.random()*620-310,v:Math.random()*560-380,life:.13+Math.random()*.18,color:guard?'#b3faff':sticks[gear[i]][1]})}
+for(let j=0;j<20;j++)particles.push({x:q.x-p.dir*(guard?65:35),y:452-q.h,u:Math.random()*620-310,v:Math.random()*560-380,life:.13+Math.random()*.18,color:guard?'#b3faff':gold})}
 if(clock<=0||!a.hp||!b.hp){let i=a.hp>b.hp?0:1;message='Ισοπαλία';if(a.hp!==b.hp){wins[i]++;message=names[picks[i]]+' κερδίζει!'}state='end';shake=0;finish(a.hp===b.hp?-1:i)}
 }
 const cells=[[[12,1,374,497,185],[421,42,665,456,240],[1150,1,330,496,150]],
