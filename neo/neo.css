@@ -381,3 +381,5 @@ body.print-christmas .founding,body:not(.print-christmas) #christmas-announcemen
 .hero h1,.hero .sub{text-shadow:0 2px 26px #0d18308c,0 1px 4px #0d183073}
 @media(max-width:700px){.hero h1{font-size:clamp(60px,20vw,96px);margin-right:0}.hero .sub{font-size:clamp(25px,7.6vw,36px);line-height:1.2;margin-top:.5em}.hero .sub em{display:inline;font-size:1em;margin-top:0}}
 @media(max-height:640px) and (min-width:701px){.hero h1{font-size:min(12vw,23vh)}.hero .sub{font-size:min(4.4vw,8.8vh);margin-top:.5em}}
+/* Άλμπουμ γιορτινών: η φαρδιά ομαδική φωτογραφία πιάνει δύο στήλες */
+@media(min-width:701px){.christmas-grid .wide{grid-column:span 2;aspect-ratio:auto;position:relative}.christmas-grid .wide img{position:absolute;inset:0}}
