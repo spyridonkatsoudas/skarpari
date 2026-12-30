@@ -1143,7 +1143,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                             </div>
                             <div>
 <h3>Email του Συλλόγου</h3>
-<p><a class="underline" href="mailto:skarpari@gmail.com">skarpari@gmail.com</a></p><button class="underline" onclick="switchPage('board')">Δείτε τα μέλη</button>
+<p><a class="underline" href="mailto:skarpariartas@gmail.com">skarpariartas@gmail.com</a></p><button class="underline" onclick="switchPage('board')">Δείτε τα μέλη</button>
                             </div>
                         </div>
                     </div>
@@ -1155,7 +1155,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                             Φόρμα Εγγραφής Μέλους ή Πρότασης Δράσης
                         </h3>
                         <p class="text-sm text-charcoal/80 mt-1.5 mb-6">
-Η φόρμα ανοίγει ένα έτοιμο μήνυμα προς το skarpari@gmail.com. Ελέγξτε τα στοιχεία και πατήστε «Αποστολή» στην εφαρμογή email. Η αίτηση δεν αποτελεί αυτόματη εγγραφή.
+Η φόρμα ανοίγει ένα έτοιμο μήνυμα προς το skarpariartas@gmail.com. Ελέγξτε τα στοιχεία και πατήστε «Αποστολή» στην εφαρμογή email. Η αίτηση δεν αποτελεί αυτόματη εγγραφή.
                         </p>
 
                         <form id="association-form" class="space-y-4" novalidate>
@@ -1191,7 +1191,7 @@ window.skarpariRings=window.skarpariStops.map(([,lat,lng],j)=>{
                             </button>
 
                             <div id="form-feedback" hidden class="p-4 rounded-xl text-sm font-medium bg-cream">
-<p role="status">Αν δεν άνοιξε η εφαρμογή email, αντιγράψτε το κείμενο σε νέο μήνυμα προς <strong>skarpari@gmail.com</strong>.</p>
+<p role="status">Αν δεν άνοιξε η εφαρμογή email, αντιγράψτε το κείμενο σε νέο μήνυμα προς <strong>skarpariartas@gmail.com</strong>.</p>
 <textarea id="mail-copy" aria-label="Κείμενο για αντιγραφή" readonly rows="7" class="w-full p-3 mt-2 rounded-xl border border-forest/20"></textarea>
 <button type="button" class="underline mt-2" id="copy-mail">Αντιγραφή κειμένου</button>
 <span id="copy-result" role="status"></span>
@@ -1564,7 +1564,7 @@ contactForm.onsubmit=e=>{
  const body=['Προς τον Σύλλογο Σκαρπαρίου Άρτας','','Ονοματεπώνυμο — '+name,'Επικοινωνία — '+contact,'',message].join('\r\n');
  get('mail-copy').value=subject+'\n\n'+body;
  get('form-feedback').hidden=false;
- window.location.href='mailto:skarpari@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ window.location.href='mailto:skarpariartas@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 };
 get('copy-mail').onclick=async()=>{
  const field=get('mail-copy');

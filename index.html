@@ -9,14 +9,15 @@
 <link rel="icon" href="assets/skarpari-logo.jpg">
 <link rel="preload" href="neo/commissioner-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="neo/eb-garamond-greek-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="neo/gfs-olga.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="neo/leaflet/leaflet.css">
 <link rel="stylesheet" href="flight/film.css?v=6">
-<link rel="stylesheet" href="neo/neo.css?v=6">
+<link rel="stylesheet" href="neo/neo.css?v=7">
 </head>
 <body>
 <header id="mast" class="no-print">
 <div class="top"><div>
-<a class="mail" href="mailto:skarpari@gmail.com" aria-label="skarpari@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>skarpari@gmail.com</span></a>
+<a class="mail" href="mailto:skarpariartas@gmail.com" aria-label="skarpariartas@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>skarpariartas@gmail.com</span></a>
 <a class="fb" href="https://www.facebook.com/profile.php?id=61597957234312" target="_blank" rel="noopener" aria-label="Η ομάδα μας στο Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.6c0-.8.5-1.1 1-1.1h2V2h-2.9C11 2 10 4.2 10 6.2v2.3H7.500V12H10v10h4V12h2.800l.5-3.500H14Z"/></svg></a>
 </div><div class="r">
 <a href="#weather" aria-label="Ο καιρός στο Σκαρπάρι"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6"/></svg><span class="t">Σκαρπάρι</span> <b id="top-temp"></b></a>
@@ -226,9 +227,9 @@
 <div class="wrap page contact">
 <div><p>Ο Πολιτιστικός &amp; Εξωραϊστικός Σύλλογος Σκαρπαρίου Άρτας απευθύνεται σε όλους τους κατοίκους, τους καταγόμενους και τους φίλους του χωριού. Εγγραφείτε ως μέλος ή καταθέστε τις προτάσεις σας στην Προσωρινή Διοικούσα Επιτροπή.</p>
 <div class="facts"><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><div><h3 class="caps">Έδρα &amp; Οικισμός</h3><p>Σκαρπάρι Άρτας, Ήπειρος</p></div></div>
-<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><div><h3 class="caps">Email του Συλλόγου</h3><p><a class="link" href="mailto:skarpari@gmail.com">skarpari@gmail.com</a></p><p><button class="link" onclick="switchPage('board')">Δείτε τα μέλη</button></p></div></div></div></div>
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><div><h3 class="caps">Email του Συλλόγου</h3><p><a class="link" href="mailto:skarpariartas@gmail.com">skarpariartas@gmail.com</a></p><p><button class="link" onclick="switchPage('board')">Δείτε τα μέλη</button></p></div></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><div><h3 class="caps">Επικοινωνία</h3><p>Βασίλης Κουτσούκης, Πρόεδρος</p><p><a class="link" href="tel:+306949802474">6949802474</a></p></div></div></div></div>
 <div class="form"><h3 class="thin">Φόρμα Εγγραφής Μέλους ή Πρότασης Δράσης</h3>
-<p style="margin-top:14px">Η φόρμα ανοίγει ένα έτοιμο μήνυμα προς το skarpari@gmail.com. Ελέγξτε τα στοιχεία και πατήστε «Αποστολή» στην εφαρμογή email. Η αίτηση δεν αποτελεί αυτόματη εγγραφή.</p>
+<p style="margin-top:14px">Η φόρμα ανοίγει ένα έτοιμο μήνυμα προς το skarpariartas@gmail.com. Ελέγξτε τα στοιχεία και πατήστε «Αποστολή» στην εφαρμογή email. Η αίτηση δεν αποτελεί αυτόματη εγγραφή.</p>
 <form id="association-form" novalidate>
 <div class="two"><div><label for="member-name">Ονοματεπώνυμο *</label><input type="text" id="member-name" required placeholder="π.χ. Γεώργιος Παπαδόπουλος" autocomplete="name"></div>
 <div><label for="member-contact">Τηλέφωνο ή Email *</label><input type="text" id="member-contact" required placeholder="π.χ. 69XXXXXXXX ή email"></div></div>
@@ -240,7 +241,7 @@
                                 </select></div>
 <div><label for="member-message">Μήνυμα / Πρόταση</label><textarea id="member-message" rows="5" placeholder="Γράψτε εδώ το μήνυμα ή την πρότασή σας..."></textarea></div>
 <button type="submit" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Άνοιγμα email προς τον Σύλλογο</button>
-<div id="form-feedback" hidden><p role="status">Αν δεν άνοιξε η εφαρμογή email, αντιγράψτε το κείμενο σε νέο μήνυμα προς <strong>skarpari@gmail.com</strong>.</p><textarea id="mail-copy" aria-label="Κείμενο για αντιγραφή" readonly rows="7"></textarea><button type="button" class="link" id="copy-mail">Αντιγραφή κειμένου</button> <span id="copy-result" role="status"></span></div>
+<div id="form-feedback" hidden><p role="status">Αν δεν άνοιξε η εφαρμογή email, αντιγράψτε το κείμενο σε νέο μήνυμα προς <strong>skarpariartas@gmail.com</strong>.</p><textarea id="mail-copy" aria-label="Κείμενο για αντιγραφή" readonly rows="7"></textarea><button type="button" class="link" id="copy-mail">Αντιγραφή κειμένου</button> <span id="copy-result" role="status"></span></div>
 </form></div>
 </div></section>
 
@@ -260,7 +261,7 @@
 </div></dialog>
 <div id="toast-notification" class="hidden no-print" role="status"><span id="toast-message">Η ενέργεια ολοκληρώθηκε!</span></div>
 <script defer src="neo/words.js?v=1"></script>
-<script defer src="neo/site.js?v=5"></script>
+<script defer src="neo/site.js?v=6"></script>
 <script defer src="flight/film-data.js?v=5"></script>
 <script defer src="flight/film.js?v=23"></script>
 </body></html>
