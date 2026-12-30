@@ -12,7 +12,7 @@
 <link rel="preload" href="neo/gfs-olga.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="neo/leaflet/leaflet.css">
 <link rel="stylesheet" href="flight/film.css?v=6">
-<link rel="stylesheet" href="neo/neo.css?v=8">
+<link rel="stylesheet" href="neo/neo.css?v=9">
 </head>
 <body>
 <header id="mast" class="no-print">
@@ -21,7 +21,7 @@
 <a class="fb" href="https://www.facebook.com/profile.php?id=61597957234312" target="_blank" rel="noopener" aria-label="Η ομάδα μας στο Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.6c0-.8.5-1.1 1-1.1h2V2h-2.9C11 2 10 4.2 10 6.2v2.3H7.500V12H10v10h4V12h2.800l.5-3.500H14Z"/></svg></a>
 </div><div class="r">
 <a href="#weather" aria-label="Ο καιρός στο Σκαρπάρι"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6"/></svg><span class="t">Σκαρπάρι</span> <b id="top-temp"></b></a>
-<a href="tour/3d.html" aria-label="Περιήγηση στο χωριό"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="t">Περιήγηση</span></a>
+<a href="tour/" aria-label="Περιήγηση στο χωριό"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="t">Περιήγηση</span></a>
 <button class="sun" onclick="switchPage('announcements')" aria-label="Ανακοινώσεις"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span class="t">Ανακοινώσεις</span></button>
 <button class="nav" onclick="switchPage('contact')" aria-label="Επικοινωνία και εγγραφή"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg><span class="t">Εγγραφή</span></button>
 </div></div>
@@ -30,7 +30,7 @@
 <nav id="mobile-menu" class="hidden" aria-label="Κύρια πλοήγηση">
 <button data-page="home" class="page-nav-btn active" onclick="switchPage('home')">Αρχική</button>
 <details id="explore"><summary>Το χωριό</summary>
-<div><a href="tour/3d.html">Περιήγηση στο χωριό</a><a href="#tour">Χάρτης</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#words">Ξέρεις τι σημαίνει;</a></div></details>
+<div><a href="tour/">Περιήγηση στο χωριό</a><a href="#tour">Χάρτης</a><a href="#village">Ο τόπος μας</a><a href="#history">Ιστορία</a><a href="#words">Ξέρεις τι σημαίνει;</a></div></details>
 <button data-page="families" class="page-nav-btn" onclick="switchPage('families')">Οικογένειες</button>
 <button data-page="announcements" class="page-nav-btn" onclick="switchPage('announcements')">Ανακοινώσεις</button>
 <button data-page="board" class="page-nav-btn" onclick="switchPage('board')">Διοίκηση</button>
@@ -73,7 +73,7 @@
 <section class="wrap walk" id="walk" aria-label="Περιήγηση">
 <div><h2 class="thin">Περιήγηση στο χωριό</h2>
 <a class="shot above" href="tour/"><img loading="lazy" src="neo/above.webp" width="706" height="840" alt="Ο δρόμος του χωριού και τα βουνά γύρω"><div class="cap"><h3>Το χωριό από ψηλά</h3><span class="go">Άνοιξε τον χάρτη</span></div></a></div>
-<div><a class="shot big" href="tour/3d.html"><img loading="lazy" src="neo/walk2.webp" width="1360" height="765" alt="Το μονοπάτι προς τα πέτρινα σπίτια του Σκαρπαρίου"><div class="cap"><h3>Περπάτησε στο Σκαρπάρι</h3><span class="go">Ξεκίνα τη βόλτα</span></div></a>
+<div>
 <div class="txt"><p>Εκεί που η Γκούρα σμίγει με τον Αχελώο, οι άνθρωποι του Σκαρπαρίου μοιράζονται τις ιστορίες τους και κρατούν ζωντανή τη μνήμη του χωριού.</p>
 <div class="icons"><a href="#village"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114"/><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/></svg>Ο τόπος</a><a href="#history"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>Ιστορία</a><a href="#families"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>Οικογένειες</a><a href="#words"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>Κουίζ λέξεων</a><button type="button" id="photo-open"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></svg>Φωτογραφίες</button><button type="button" id="video-open"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Βίντεο</button></div></div></div>
 </section>
