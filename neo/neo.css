@@ -383,3 +383,5 @@ body.print-christmas .founding,body:not(.print-christmas) #christmas-announcemen
 @media(max-height:640px) and (min-width:701px){.hero h1{font-size:min(12vw,23vh)}.hero .sub{font-size:min(4.4vw,8.8vh);margin-top:.5em}}
 /* Άλμπουμ γιορτινών: η φαρδιά ομαδική φωτογραφία πιάνει δύο στήλες */
 @media(min-width:701px){.christmas-grid .wide{grid-column:span 2;aspect-ratio:auto;position:relative}.christmas-grid .wide img{position:absolute;inset:0}}
+/* Περιήγηση: έμεινε μόνο «Το χωριό από ψηλά», το κείμενο στέκεται δίπλα του */
+@media(min-width:701px){.walk{align-items:center}.walk .txt{padding:64px 8px 0 28px}.walk .txt p{font-size:clamp(18px,1.6vw,22px);line-height:1.65}}
