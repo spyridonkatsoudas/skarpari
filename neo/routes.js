@@ -1,10 +1,11 @@
 /* Σκαρπάρι Άρτας: δική τους διεύθυνση για Ανακοινώσεις, ΔΣ και Οικογένειες.
-   Οι σελίδες /anakoinoseis/, /ds/, /oikogeneies/ είναι αντίγραφα της αρχικής με δικό τους τίτλο.
+   Οι σελίδες /istoria/, /anakoinoseis/, /ds/, /oikogeneies/ είναι αντίγραφα της αρχικής με δικό τους τίτλο.
    Αν η αρχική αλλάξει και το αντίγραφο μείνει πίσω, ανοίγει αυτόματα η φρέσκια αρχική στη σωστή σελίδα. */
 (() => {
-  const ROUTES = { announcements: 'anakoinoseis', board: 'ds', families: 'oikogeneies' };
+  const ROUTES = { story: 'istoria', announcements: 'anakoinoseis', board: 'ds', families: 'oikogeneies' };
   const HOME_TITLE = 'Σκαρπάρι Άρτας | Το χωριό και ο Πολιτιστικός & Εξωραϊστικός Σύλλογος';
   const TITLES = {
+    story: 'Η ιστορία του χωριού | Σύλλογος Σκαρπαρίου Άρτας',
     announcements: 'Ανακοινώσεις | Σύλλογος Σκαρπαρίου Άρτας',
     board: 'Διοικητικό Συμβούλιο | Σύλλογος Σκαρπαρίου Άρτας',
     families: 'Οικογένειες του Σκαρπαρίου | Σύλλογος Σκαρπαρίου Άρτας'
